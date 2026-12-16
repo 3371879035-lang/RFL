@@ -1,0 +1,197 @@
+split D/positive/repeated positive 55 22 13
+observed joint events 165 roots 64
+split D/positive/repeated positive 55 22 13
+observed joint events 165 roots 64
+split D/positive/repeated positive 55 22 13
+observed joint events 165 roots 64
+samples 4096
+samples 4096
+samples 4096
+{'arm': 's', 'align': True, 'params': 240496, 'updates': 1250, 'seed': 501, 'n': 4096, 'gradient': 0.022349247708916664, 'identical': 240496, 'gap': 2.220446049250313e-15, 'raw32gap': 1.430511474609375e-06, 'prob_cost_gap': 4.76837158203125e-07, 'loss': 1.422410249710083, 'loop_steps': 1250, 'loop_loss': [0.540493553519249, 0.003807081702398136], 'loop_menus': 850, 'mixed_gap': 1.043081283569336e-07, 'scope_bce': 0.29828131647109984, 'local_steps': 0, 'local_mse': None, 'scope_steps': 1250, 'scope_weight': 0.1}
+{'arm': 'r', 'align': True, 'params': 240496, 'updates': 1250, 'seed': 501, 'n': 4096, 'gradient': 0.02977677248418331, 'identical': 240496, 'gap': 1.7763568394002505e-15, 'raw32gap': 5.7220458984375e-06, 'prob_cost_gap': 2.384185791015625e-07, 'loss': 1.677996277809143, 'loop_steps': 1250, 'loop_loss': [0.5609583127260208, 0.003703739588661119], 'loop_menus': 850, 'mixed_gap': 1.1175870895385742e-07, 'scope_bce': 0.2968571554660797, 'local_steps': 0, 'local_mse': None, 'scope_steps': 1250, 'scope_weight': 0.1}
+{'arm': 'd', 'align': True, 'params': 240496, 'updates': 1250, 'seed': 501, 'n': 4096, 'gradient': 0.006644253619015217, 'identical': 240496, 'gap': 1.7763568394002505e-15, 'raw32gap': 1.430511474609375e-06, 'prob_cost_gap': 7.152557373046875e-07, 'loss': 1.7997870445251465, 'loop_steps': 1250, 'loop_loss': [0.5502473962068558, 0.002822353355237283], 'loop_menus': 850, 'mixed_gap': 1.043081283569336e-07, 'scope_bce': 0.3120260390281677, 'local_steps': 0, 'local_mse': None, 'scope_steps': 1250, 'scope_weight': 0.1}
+20:43:39 ('contrast534.py',)
+propose 128
+propose 256
+propose 384
+propose 512
+propose 640
+propose 768
+propose 896
+propose 1024
+propose 1152
+propose 1280
+propose 1408
+propose 1536
+propose 1664
+propose 1792
+propose 1920
+propose 2048
+propose 2176
+propose 2304
+propose 2432
+propose 2560
+propose 2688
+propose 2816
+propose 2944
+propose 3072
+propose 3200
+propose 3328
+propose 3456
+propose 3584
+propose 3712
+propose 3840
+propose 3968
+propose 4096
+cv balanced menu count Counter({('r', 0): 356, ('s', 0): 356, ('d', 0): 356, ('r', 1): 286, ('s', 1): 286, ('d', 1): 286})
+prepare 128
+prepare 256
+prepare 384
+prepare 512
+prepare 640
+prepare 768
+prepare 896
+prepare 1024
+prepare 1152
+prepare 1280
+prepare 1408
+prepare 1536
+prepare 1664
+prepare 1792
+prepare 1920
+measure 128
+measure 256
+measure 384
+measure 512
+measure 640
+measure 768
+measure 896
+measure 1024
+measure 1152
+measure 1280
+measure 1408
+measure 1536
+measure 1664
+measure 1792
+measure 1920
+20:45:54 ('private534.py',)
+s [356, 286] 8.940696716308594e-08
+r [356, 286] 8.940696716308594e-08
+d [356, 286] 1.341104507446289e-07
+20:46:16 ('verifyCV.py',)
+{'hashes': {'cv.lock': '57e1155d2352048a1f77bb917056c515ea131849e4d8823c48d064f782c834f3', 'cv.seal': 'a45c42afbb728084e525a4fddc734af7ed0af417b30710854e2fbdf225167493', 'cv.open': '50ce744159b20b0e8c826a287b3b74f575f8d20e3b43813eeaa111a68d5a3ea9', 'cv.finish': 'a1e9e4e3a69826295e005992f21cd8e7943ac585190e6dae77b394e313b9d4fe'}, 'arms': {'r': {'entry': 801, 'attempts': 2403, 'initial_steps': 55929, 'first_steps': 33529, 'eligible': [365, 233, 237], 'multi_available': 244, 'retained': [356, 135, 151], 'multi_used': 160, 'axis': [54, 588], 'folds': [161, 156, 168, 157], 'unique_roots': 452, 'strict': 111, 'menus': 642, 'steps': 4524731}, 's': {'entry': 801, 'attempts': 2403, 'initial_steps': 55929, 'first_steps': 33517, 'eligible': [357, 230, 221], 'multi_available': 233, 'retained': [356, 138, 148], 'multi_used': 165, 'axis': [62, 580], 'folds': [161, 156, 168, 157], 'unique_roots': 444, 'strict': 120, 'menus': 642, 'steps': 4507859}, 'd': {'entry': 801, 'attempts': 2403, 'initial_steps': 55929, 'first_steps': 33585, 'eligible': [372, 129, 157], 'multi_available': 193, 'retained': [356, 129, 157], 'multi_used': 188, 'axis': [37, 605], 'folds': [161, 156, 168, 157], 'unique_roots': 424, 'strict': 98, 'menus': 642, 'steps': 4529281}}, 'selection': {'counts': {'s': [356, 286], 'r': [356, 286], 'd': [356, 286]}, 'choice': 'A', 'identical': 5856, 'updates_per_fit': 360, 'gap': {'s': 8.940696716308594e-08, 'r': 8.940696716308594e-08, 'd': 1.341104507446289e-07}}}
+20:46:48 ('post534.py',)
+propose 128
+propose 256
+propose 384
+propose 512
+propose 640
+propose 768
+propose 896
+propose 1024
+propose 1152
+propose 1280
+propose 1408
+propose 1536
+propose 1664
+propose 1792
+propose 1920
+propose 2048
+propose 2176
+propose 2304
+propose 2432
+propose 2560
+propose 2688
+propose 2816
+propose 2944
+propose 3072
+propose 3200
+propose 3328
+propose 3456
+propose 3584
+propose 3712
+propose 3840
+propose 3968
+propose 4096
+propose 4224
+propose 4352
+propose 4480
+propose 4608
+propose 4736
+propose 4864
+propose 4992
+propose 5120
+propose 5248
+propose 5376
+propose 5504
+propose 5632
+propose 5760
+propose 5888
+propose 6016
+propose 6144
+propose 6272
+propose 6400
+propose 6528
+propose 6656
+propose 6784
+propose 6912
+propose 7040
+propose 7168
+propose 7296
+propose 7424
+propose 7552
+propose 7680
+propose 7808
+propose 7936
+propose 8064
+propose 8192
+post balanced menu count Counter({('r', 0): 730, ('s', 0): 730, ('d', 0): 730})
+prepare 128
+prepare 256
+prepare 384
+prepare 512
+prepare 640
+prepare 768
+prepare 896
+prepare 1024
+prepare 1152
+prepare 1280
+prepare 1408
+prepare 1536
+prepare 1664
+prepare 1792
+prepare 1920
+prepare 2048
+prepare 2176
+actual 128
+actual 256
+actual 384
+actual 512
+actual 640
+actual 768
+actual 896
+actual 1024
+actual 1152
+actual 1280
+actual 1408
+actual 1536
+actual 1664
+actual 1792
+actual 1920
+actual 2048
+actual 2176
+post menus 2190
+20:49:37 ('sample534.py', '3')
+calibrate 128
+r 5129 1.02 0.5665854797267483 0.5665425933756144
+s 5126 0.99 0.5683845086164141 0.5683806901309848
+d 5126 1.13 0.5969335020053832 0.5956449398612413
+20:50:23 ('summary534.py',)
+plan 128
+plan 256
+plan 384
+grade 128
+grade 256
+grade 384
+20:50:57 ('verifyCross.py', 'summary')
+{'relative': {'n': 384, 'mean': np.float64(0.001492952327735795), 'sd': np.float64(0.005213606792185377), 'lo': np.float64(0.0009698395657512063), 'hi': np.float64(0.0020160650897203835)}, 'changed': 128, 'internal_changed': 137, 'gain': {'n': 384, 'mean': np.float64(0.0234375), 'sd': np.float64(0.1048768220804272), 'lo': np.float64(0.012914572926003688), 'hi': np.float64(0.03396042707399631)}, 'wins': array([2902, 3118]), 'internal': {'n': 384, 'mean': np.float64(0.9819392370108835), 'sd': np.float64(0.028616886616114445), 'lo': np.float64(0.9790679313689633), 'hi': np.float64(0.9848105426528037)}, 'external': {'n': 384, 'mean': np.float64(0.6035188461700886), 'sd': np.float64(0.153632704845965), 'lo': np.float64(0.5881039459356486), 'hi': np.float64(0.6189337464045285)}}
