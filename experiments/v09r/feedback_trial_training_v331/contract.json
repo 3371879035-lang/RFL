@@ -1,0 +1,58 @@
+{
+  "version": 331,
+  "design": "One small paired training experiment; do not tune or extend after looking at outcomes.",
+  "source_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed_start": 33110000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "world_by_index": "ordinary on even, thermal_change on odd; same within a paired life",
+  "bank_offsets": {
+    "warm": 33100000,
+    "development": 33200000,
+    "witness": 33300000,
+    "panel": 33400000,
+    "held": 33500000
+  },
+  "per_zone": {
+    "warm": 36,
+    "development": 4,
+    "witness": 4,
+    "panel": 8,
+    "held": 16
+  },
+  "arms": [
+    "hand",
+    "gru",
+    "gru_qwen"
+  ],
+  "warm": "two distinct origin-policy interventions drawn uniformly in advance of using any terminal outcome; no success-triggered diagnosis. Common physical warm paths and exactly the same new receipts are charged to each arm.",
+  "online": "Every ordinary reference enters natural learning. Only actual failed reference with reachable legal alternative: two trials per arm, full routes. Slot 1 native greedy; slot 2 native greedy among remaining versus local Qwen in C. Same slots, menu and initial history, different later acquired facts. Invalid model answer means unused slot, no fallback.",
+  "sequence": "Train GRU32 on chronological observed prefix summaries (previous/origin/previous/current, identical timestamps coalesced), frozen incumbent forecasts and paid outcomes. Reference distribution from ordinary episodes; paired direction conditional on actual completed reference result. At acting time marginalize unknown reference end. No evaluator labels, no gradient from panel or held.",
+  "fit": {
+    "seed": 33101,
+    "hidden": 32,
+    "initial_adam_steps": 180,
+    "initial_lr": 0.004,
+    "online_sgd_lr": 0.035
+  },
+  "retention": "Full current vs after-development draft on separate panel, same previous Pareto selector; held executes incumbent, warm-only draft, final draft, selected whole policy. Panel/held/witness feedback never enters learning.",
+  "inference": "frozen official Qwen2.5-0.5B-Instruct GGUF Q4_K_M SHA256 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db; local offline Ollama; max 96 calls; no generation retries. Prompt all legal reached edits and own factual episodes; state expected direction before doing. Predicted class falsified by any different observed class.",
+  "primary": "paired actual next-witness first action divergence and gain/harm/trade/same after exactly one slot-2 receipt; held draft vs warm-only and actually retained vs incumbent; realized checks and paid steps incl trial cost, no forced winner.",
+  "limits": {
+    "max_new_logical_episodes_per_arm_per_life": 624,
+    "max_episode_steps": 14
+  },
+  "execution": "single prospective run; retain partials and errors. No protected previous experiment, training service or automation is changed."
+}

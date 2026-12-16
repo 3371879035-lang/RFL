@@ -1,0 +1,30 @@
+{
+  "version": "weight_program_core_v234",
+  "purpose": "Frozen written weights, factual memory, actual action adaptation; component verification, not a trained-model comparison",
+  "seeds": [401, 409, 419, 421, 431, 433, 439, 443],
+  "tasks": ["contextual", "continuous", "stochastic", "delayed", "rule_reversal", "goal_reversal", "hidden_context"],
+  "variants": ["full", "one_step", "context_blind", "no_history"],
+  "episodes_per_run": 128,
+  "first_and_last_window": 32,
+  "reversal_episode": 64,
+  "actual_episode_budget": 28672,
+  "actual_action_budget": 32768,
+  "parameter_updates": 0,
+  "model": {
+    "observation_dim": 5,
+    "actions": 3,
+    "outcomes": 2,
+    "distance_scale": 4.0,
+    "memory_time_constant": 32.0,
+    "prior_mass": 0.1,
+    "discount": 0.95,
+    "depth": 4,
+    "temperature": 0.15,
+    "exploration": 0.15
+  },
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "run_directory": "run1",
+  "retry_policy": "No automatic retry or effect-driven extension",
+  "limits": ["Structured numerical inputs", "Finite empirical model lookahead", "No learned semantic representation", "No calibrated causal probabilities", "No weight consolidation", "No claim against trained RL", "No claim of universal transfer"]
+}

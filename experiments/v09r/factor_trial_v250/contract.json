@@ -1,0 +1,54 @@
+{
+  "version": "v250",
+  "world": "Four binary actions per reset, no intermediate outcome; last action yields success/failure. No oracle info to policy.",
+  "worlds": [
+    "single",
+    "either",
+    "joint",
+    "null_noise",
+    "parity"
+  ],
+  "seeds": "250001 + 1000*family_index + k, k=0..63; independent worlds; shared draws and menus within world",
+  "n": 64,
+  "arms": [
+    "v235_age",
+    "short4",
+    "v249",
+    "ordinary",
+    "random",
+    "balanced",
+    "info",
+    "value"
+  ],
+  "controls": 4,
+  "prefix": 16,
+  "practice": "all 16 legal; if no prefix failure all factor arms greedy; random uniform with replacement, balanced visits all 8 of opposite incumbent parity without replacement, info maximum structure mutual information, value maximum J with horizon 32",
+  "deployment": "32 legal menus, all arms continue actual learning, no extra trial budget. Legacy policy uses only actions still feasible in its menu.",
+  "workers": 8,
+  "threads": 1,
+  "episodes_total": 143360,
+  "steps_total": 573440,
+  "distribution": {
+    "success_safe": [
+      0.75,
+      0.9
+    ],
+    "success_risky": [
+      0.1,
+      0.35
+    ],
+    "null": "midpoint of world rates",
+    "positions": "uniform distinct",
+    "harmful_levels": "uniform independent",
+    "common_history": "8 each incumbent and complement shuffled, incumbent uniform independent",
+    "focal": "actual failed prefix plan with most prefix failures; ties first observed failed plan",
+    "menus": "uniform unordered pair of distinct plans, independent episode and action; visible before acting",
+    "streams": "independent child streams: world, order, terminal uniforms, menus, balanced permutation, random practice, common tie/soft action draws, diagnostic ties"
+  },
+  "diagnosis": "Before and after eight practices; all actual prefix incidents; signed contrast MAE averaged over 10 possibilities; at most two positive guesses and hit@2 on oracle-repairable incidents, null positive count and max predicted benefit; no minimum effect tuning; ties in estimated scores at 1e-12 ordered by independent common diagnostic tie permutation",
+  "endpoints": "Main: after-practice all-incident contrast MAE and actual successes in the 40 paid postprefix episodes, separately 8+32 and all 56; compare info/value to same-net ordinary/random/balanced. Outcome quantification not first-event blame.",
+  "interval": "Paired seed bootstrap descriptive 95% percentile; 6000 bootstrap replicates, fixed seed 250991, stratified by family for the equal-weight five-family benchmark. Not a confirmatory test. All five shown.",
+  "run": "single local CPU matrix, exclusive run1 output, no tuning, no old experiment reruns, no gradient training, no chase or external service",
+  "tiebreak": "policy ties to 12 decimal places using common per-episode uniforms; local action ties per step. Replays of prefix forced equally.",
+  "example": "first oracle-repairable joint-family incident in ascending seed order (irrespective of outcome or arm results)."
+}

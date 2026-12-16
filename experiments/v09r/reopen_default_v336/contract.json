@@ -1,0 +1,80 @@
+{
+  "stage": 336,
+  "question": "Can feedback govern default actions previously unconditionally executed, keeping real rescues and replacing harmful actions rather than merely rejecting more?",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 33671000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "world": "ordinary even; thermal_change odd; continuing V335 information-practice cohort, not its uninstalled draft as reference",
+  "banks": {
+    "train": [
+      47200000,
+      64
+    ],
+    "curve": [
+      47300000,
+      8
+    ],
+    "panel": [
+      47400000,
+      8
+    ],
+    "held": [
+      47500000,
+      64
+    ]
+  },
+  "stride": 1000,
+  "per_batch": 24,
+  "batches": 8,
+  "questions_per_batch": 6,
+  "parallel": 4,
+  "bounds": {
+    "rollouts": 35000,
+    "steps": 490000,
+    "horizon": 14
+  },
+  "design": "Frozen V335 info draft produces exactly the same early choices, literal binding, clock and prospective coin in all reopened arms. Only when it is actually about to override the original action at the old clock, before taking that action, can the new network question it. Also include old-after-explicit-wait; count separately. Equal actions and missing triggers are not questions. One intervention at most. K=revert to current original action, O=use bound old action, N=highest current frozen GRU value among the two other legal actions. N is a hypothesis, not a target. No new goal weights.",
+  "initial": "Only earlier V334 TRAIN, before checkpoint 96: one actual distinct old-slot K/O paired contrast per eligible historic root; no relabeling if missing. Other seven sources together weighted roughly as one source (1/7 each record); own once. V335 training-only memory, late GRU checkpoint and frozen early clock restored, original feedback cohort whole-retained plan separate. No V335 held inputs or parameter selection by fresh outcomes.",
+  "model": "Antisymmetric conditional expected strict goal gain minus strict goal loss. Ties and incomparable goal trades contribute zero, recorded separately. Features from current & immediately preceding visible observation, actually completed response and action; no world, root, latent limits, eventual outcome or trigger mode. Ridge on difference of action embeddings and oriented pair identity times standardized visible state and 24 outcome-blind radial historical memory nodes. Regularization 1; weighted one evidence unit per measured task (one row for historic pair; 1/3 per directed pair in paid triple). Borda mean versus actually available alternatives, ties prefer O then K then N; binary readout on same data. Exact updates by batch. No reward labels from external teachers.",
+  "practice": "Start 24 real tasks per batch, stop any old-slot nominee before its contested step. Select up to six prospective questions per arm from same tasks, same seeded tie order. Random vs highest expected gain from learning the O-K margin under approximate ridge posterior; does not predict benefit as certainty. A question buys K/O/N complete trajectories. Share K scout across arms, and identical O/N executions across buyers but charge each user twice extra; do not share other answers. On nonselected tasks no synthetic label. Matched ordinary online GRU continues separately, with own original references and actual live trials at same total fresh task count; steps billed exactly. No retuning.",
+  "arms": [
+    "closed",
+    "veto",
+    "alt",
+    "archive",
+    "flat",
+    "binary",
+    "uniform",
+    "active",
+    "online",
+    "base",
+    "incumbent"
+  ],
+  "retention": [
+    "active",
+    "uniform",
+    "binary",
+    "online"
+  ],
+  "checks": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ],
+  "evaluation": "Actual K/O/N on all eligible held sites, including those declined. Stored raw paths establish first divergence and terminal masks. Report complete return masks, avoided bad vs vetoed good defaults, corrections vs broken rescues relative to original, substitution/trades, same action-frequency blind expectations per life/clock/O,K identities, fresh-vs-archive changes, costs, fixed-interface attainable both-goal ceiling with closed, K/O and K/O/N; distinct natural policies for original and retained. No borrowed scientific sample, no gate based on positive outcome."
+}

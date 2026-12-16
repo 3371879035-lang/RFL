@@ -1,0 +1,17 @@
+{
+  "version": "v249_local_prequential_memory",
+  "tasks": ["rule_reversal","stochastic_reversal","stochastic","localized_reversal","delayed","nuisance_shift"],
+  "arms": ["v248_long32","short4","fixed_half","local_evidence","v235_age"],
+  "seed_first": 249001, "seed_last_inclusive": 249032, "episodes": 128,
+  "actions_total": 143360, "episodes_total": 122880, "runs_total": 960,
+  "action_seed_offset": 4249000, "bootstrap_seed": 249, "bootstrap_draws": 10000,
+  "learner": {"kernel":4.0,"long":32.0,"short":4.0,"score_memory":12.0,"discount":0.95,"prior":[1,1],"initial_short_share":0.5},
+  "windows_zero_based": {"first32":[0,32],"pre32":[32,64],"post8":[64,72],"post32":[64,96],"last32":[96,128],"all":[0,128]},
+  "inference_unit": "world seed, paired within task; no aggregate across task weights",
+  "primary": ["rule_reversal post32","stochastic all (unchanged, noisy)"],
+  "mechanism_contrasts": ["local_evidence-v248_long32","local_evidence-short4","local_evidence-fixed_half","short4-v248_long32","fixed_half-v248_long32"],
+  "other_reference": "v235_age is the unchanged strong time-scale/Q/soft package; not a single-factor comparison.",
+  "workers": 4, "torch_threads_per_worker": 1,
+  "budget": "One first native matrix. No parameter optimization, additional practice, oracle input, performance-based tuning or retry. All task definitions reused unchanged, CPU local.",
+  "output": "run1"
+}

@@ -1,0 +1,14 @@
+{
+ "v":266,"optimizer_steps":0,"arms":["current","initial_reference","kept_frozen"],
+ "seed_start":26621000,"source_count":32,"source_order":["relative_active","relative_yoked","joint_active"],
+ "replicates":2,"workers":6,"cycles":5,"horizon":128,"upper_steps":3000000,
+ "deployment":{"ordinary":6,"focal":6,"attempts":96,"diagnoses_per_arm":4},
+ "adoption":{"ordinary":4,"focal":5,"attempts":88},
+ "held":{"ordinary":10,"focal":9,"attempts":120},
+ "epoch_slots":"Each uses disjoint episode range: 30000 + 1000 * cycle, ordinary dep +0, focal dep +100, ordinary val +300, focal val +400; final phase 38401 odd and 38601 odd.",
+ "initial":"One V265 adopted program for each eligible source by fixed source_order. Do not use V265 held or validation outcomes to select between programs; use adopted flag and exact recorded expression only.",
+ "focal":"Search old public scope with actual baseline steps. Stop at first actual activation of initial adopted predicate; each distinct parent may provide one focal instance. If not already active you may try real one-step alternatives at first true older scope. Shared before-edge execution is counted once. Native A/Q remains unchanged.",
+ "experiment":"Only an actual task failure with genuine activation may ask. First failed episodes in actual order up to cap, no scoring-based resampling. All three alternatives in complete first-by-repeat crossing paid. Reuse observed current cell only. Initial strategy is present in every crossing.",
+ "propose":"Candidate paths are fitted by from+to and actual causal comparator, actual signed trial receipts. Prefer support to harm and require some fresh support. One threshold or always; programs compose as actual ordered writes.",
+ "confirmation":"Both adaptive arms execute the entire proposed policy and current policy from new starts with at most one focal per parent. Use at least a repair and no new harm. Freeze final held after all updates."
+}

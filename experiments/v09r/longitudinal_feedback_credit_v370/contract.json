@@ -1,0 +1,57 @@
+{
+  "stage": 370,
+  "seed": 37071093,
+  "lottery": 37029413,
+  "seconds": 1800,
+  "min_waves": 8,
+  "max_waves": 90,
+  "clock": "Start after all 8 source learners load their original 36 real receipts and initialize. Advance all sources together one complete fresh training wave at a time. Stop at first whole-wave barrier past >=1800 seconds and >=8 waves or explicit resource cap; no result looking, no sleeping to fill budget. Exclude initialization, final blind and archive analysis. Mark truncated honestly.",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "anchor": 0,
+  "history_bout": 0,
+  "histories": [
+    "U",
+    "T"
+  ],
+  "methods": [
+    "uniform",
+    "joint_info",
+    "direction_info"
+  ],
+  "phases": {
+    "field": 300,
+    "ask": 2400,
+    "trial": 600,
+    "blind": 3600
+  },
+  "starts": {
+    "ask": 151000000,
+    "trial": 153000000,
+    "field": 155000000,
+    "blind": 157000000
+  },
+  "stride": 130000,
+  "side": 600000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "questions": 64,
+  "half": 32,
+  "ridge": 2,
+  "artifact": "Same initialized I and trained 36-receipt history per lineage/history; same public encoder, anchor, opportunity, root sequence, actions and paid count for each arm. Within a lineage every wave chronologically retains actual confirmed policy, last proposals, and all first-party practice raw roots. No V369 holdout in training. No change to prior experiments or automations.",
+  "models": "Probability that changing action matters r and (if it matters) direction q. Compare regular three-class joint softmax residual on an orthonormal 2-logit basis vs two Bernoulli residuals for occurrence and direction; identical 66 nominal trainable coefficients, same feature coordinates, valid neutral counts train occurrence only on factor route. Both learn from empirical terminal-pair feedback and have full legal late action. Ridge around fixed I, with sample weights 1/(q*slate_size). Refit previous original 36 plus all unique paid outcomes ONCE (warm starts computational only); matched wave-only factored candidate trained on same initial 36 and just current 64 excludes earlier waves.",
+  "active": "In each of 64 disjoint public slates, uniform or half uniform plus half proportional to joint JS, or to rbar*I(expert;direction|matters), computed from each arm's actually retained portfolio, latest full-history joint and factor proposals. Log forecasts and draws before branch results. Refit both proposal heads at ticket 32 and 64 so new feedback changes new questions. Methods share public slates/coins within history; only own purchased tickets enter an arm. One physical pair when overlapping. Missing opposite never imputed.",
+  "whole": "New ordinary field block FIRST each wave: execute previously retained whole portfolio/factor/joint/wave-only arms on ordinary tasks BEFORE new evidence. Independently fit proposals and then test old vs proposed whole policies on new 600 ordinary tasks. Retain a challenger only on actual positive net measured against that arm's current incumbent. Portfolio additionally chooses between joint+factor proposals from same practice; ties favor incumbent then joint then factor. An explicit reset baseline compares wave-only factored proposal to fixed I each wave, not its previously retained policy. Final blind after clock stops; no tuning or deployment choice on blind. On ordinary panels pair ALL eligible regardless of predictors to check full/occurrence/conditional-sign proper scores and deployed actions. Same unscreened raw task consequences and physical cost accounted. No proof of unrestricted causal explanations.",
+  "primary": "Field-prequential and final blind action net and direction log loss on informative outcomes: factor vs joint same sampled evidence, cumulative vs current wave, direction vs joint vs uniform actual practice. Report calibration of occurrence and full distribution, unchanged outcomes, whole adoption & retention, new actions, across-source spread, chronological curve, real time and interaction costs. U/T reports separate; 8 inherited lineages, repeated output tasks not independent N. No score winner required."
+}

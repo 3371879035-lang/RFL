@@ -1,0 +1,22 @@
+from report419 import *
+names=dict(pair='V419：学两种问法的后果',ridge='同数据：直接回归成对差',v418='V418：原问法',raw='V418：未校准的原始差',repeat='总是重试原改法',switch='总是试另一个改法',coin='事前硬币',match='保留每窗换项数，打乱给谁换',matched_expectation='同换项数的精确随机分派期望（只用于分析）',book='看首试回执前就预订第二试',v416='V416 只建议问法（未决层）',masked='同一张实试票，屏蔽末次回执',stop='首试后停止')
+def signed(x):return f'{x:+.6f}'
+def make(o):
+ d=read(o/'result.json');p=d['practice'];f=d['fit'];b=d['blind'];cc=b['counts'];rows=['# V419｜实测结果','', '比较的是**怎么问第二个问题**，不是比较谁得到了更多练习、谁获得了更大的改写权限。R 是重试第一次完整改法，S 是试另一份。相对收益的零点是大家都完成第一次实试、此后不再追加票的原决定。后续效用来自在新扰动下整条执行的终局事实：丢失参考已达到的条件计 −1，保留它们且额外达到目标计 +1，其他计 0。表中差值不是游戏分、胜率或原因概率。','',f"八来源计划中的实际来源数：{b['independent_sources']}。新练习 {p['counts']['ordinary']:,} 个普通首局、{p['counts']['study']:,} 个用于成对试训的案例；实测 {p['counts']['paired_wholes']:,} 次整条候选试验，另 {p['counts']['future_wholes']:,} 次整条候选的独立未来检验。环境练习用时 {p['elapsed']/60:.2f} 分钟，各来源完成窗数 {p['windows']}。拟合输入根 {f['tr']:,} 个，其中原分票名单中的 {f['tr_funded']:,} 个；整窗留出中的入选案 {f['va']:,} 个。两次初始化分别选中第 {f['best_epochs']} 轮，参数优化更新 {f['updates']} 次，拟合/验证用时 {f['elapsed']/60:.2f} 分钟。",'',f"独立盲测首局 {cc['ordinary']:,}；失败 {cc['failed']:,}，可调查 {cc['eligible']:,}；原本未决 {cc['opened']:,}、已有支持 {cc['supported']:,}。各选入 {cc['funded0']:,}、{cc['funded1']:,} 个。主扰动每个有票案例每种询问策略只用一张复试票。另三次各自从同样的首试后状态重新开始；均不交给主策略当追加反馈。选项和行动全部封存后，每案用32个新扰动检验。不同分支后台确实都执行是为了对照，不代表学习者同时看见两种后果。未获票案例的组间增量确定为零，不给它们编造未测的绝对成绩。",'',f"公共决策前缀的收费步数（全部普通案例口径）：原局与参考 {b['common_steps']['ordinary']:,}；前三次试验 {b['common_steps']['three']:,}；共同首试 {b['common_steps']['common']:,}；下表的步数只额外计入有票案的**第二试**，按该分支独自运行所需的原局、参考、候选之和收费。整个盲评后台实际 {b['physical']['episodes']:,} 条回合、{b['physical']['steps']:,} 步，含共享执行、敏感性和评估，用时 {b['elapsed']/60:.2f} 分钟。"]
+ for key,label in [('initially_open','原先未决'),('initially_supported','原先已有支持')]:
+  r=d['results'][key];rows+=['',f"## {label}｜有票 {r['cases']:,} / 可调查 {r['eligible']:,}",'']
+  if not r['cases']:rows+=['此层没有入选案例，不提供比较。'];continue
+  rows+=['| 第二试的选择／读法 | 换项案 | 主试增量 / 全部可调查案 | 主试增量 / 有票案 | 四种扰动平均增量 / 有票案 | 主试额外步数 |','|---|---:|---:|---:|---:|---:|']
+  aa=r['arms']
+  for m in ['pair','v418','ridge','raw','v416','repeat','switch','coin','match','matched_expectation','book','masked','stop']:
+   if m not in aa:continue
+   x=aa[m];sw=x.get('switch',aa['pair']['switch'] if m=='masked' else '—');st=x.get('primary_steps',aa['pair']['primary_steps'] if m=='masked' else 0 if m=='stop' else '—');rows+=[f"| {names[m]} | {sw} | {signed(x['primary_per_eligible'])} | {signed(x['primary_per_funded'])} | {signed(x['four_per_funded'])} | {st} |"]
+  rows+=['','**V419 同案减去各对照**。改问按案例计；改动按最后要执行的行动计。好/差/平是独立32次实测均值，不是统计显著标签。','', '| 对照 | 改问 | 最后行动不同 | 好 / 差 / 平（主试） | 主试差 / 有票案 | 四扰动差 / 全部可调查案 |','|---|---:|---:|---:|---:|---:|']
+  for m in ('v418','ridge','raw','v416','repeat','switch','book','match','matched_expectation','masked','stop'):
+   if m not in r['pair_contrasts']:continue
+   v=r['pair_contrasts'][m];nn=v['primary'];rows+=[f"| {names[m]} | {v.get('changed_questions','—')} | {v.get('changed_final','—')} | {nn['pos']}/{nn['neg']}/{nn['tie']} | {signed(v['primary_delta_funded'])} | {signed(v['four_delta_per_eligible'])} |"]
+  q=r['prediction'];v=r['pair_contrasts']['v418'];sg=v['by_source'];rows+=['',f"对 V418 的主试及三次独立复验，每可调查案增量依次是 {', '.join(map(signed,v['tapes']))}；只把后续32次分成两个16次块，主试差是 {', '.join(map(signed,v['future_halves_delta_per_eligible']))}。按来源统计的主试差总和（非每案） {[(a['i'],round(a['primary_sum'],5)) for a in sg]}。不同扰动不是新增独立训练或额外连续尝试。",'',f"不管哪种模型选择了哪个试法，两个真实试法在主试有 {q['observed_different_action_primary']} 案真的导向不同的最后行动。按32次后续实测，换项相对重试有 {q['possible_observed_return_difference_primary']['pos']} 好、{q['possible_observed_return_difference_primary']['neg']} 差，其余相同。在四个扰动的各个根内单独试验中，分歧率实测 {q['four_disagreed']:.2%}，模型事前预测平均 {q['predicted_disagreed']:.2%}。有后续效用差的只有 {q['four_return_nonzero']:,} / {q['four_total']:,} 个案例×扰动，不能把这些当独立科研样本。",'',f"对四次实测平均试法差的预测均方误差（越低越好）：{ {a:round(h,8) for a,h in q['mse'].items()} }。每案预订问法与看到实际首试反馈后的问法有 {q['old_new_changed_after_first']} 案不同；有没有因此改善见上面‘预订’行，而不是按改问数计收益。"]
+ rows+=['','## 数学自检与证据边界','',f"同特征、同权重、同岭约束下分开拟合两项再相减，与直接拟合差的系数最大偏差 {f['ridge_equivalence']:.3g}。在实践样本上把旧模型的联合行动概率与后果相乘求和，与其未校准问法价值差偏差不超过 {f['prior_identity']:.3g}。因此不能把‘换成作差’当成新增能力；可验证的部分是新模型能否从已见反馈选择更值得亲试的完整候选。",'','盲测参数冻结；变化的是当案判断和所问的下一项。前端仍只提供两份完整改法。本实验未检验开放式发明原因、通用迁移、长程三次以上的自主调查，亦不能由此推论纯反馈优于所有强化学习方案。','', '机器结果见同目录 result.json；原始回合及发票、成绩解封的时间顺序在 capture/，逐案复核见 stored/、audit.json。']
+ (o/'RESULTS.md').write_text('\n'.join(rows)+'\n',encoding='utf8')
+if __name__=='__main__':make(P19/sys.argv[1])
+

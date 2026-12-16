@@ -1,0 +1,81 @@
+{
+  "version": 346,
+  "scope": "Local two-goal dispatcher, unchanged owner action port; eight inherited source lineages, all fresh tasks. Train the trial chooser on verified changes in decisions at other openings, not a fixed replay score.",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 34624040,
+  "workers": 6,
+  "stride": 20000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "banks": {
+    "memory": [
+      109000000,
+      128
+    ],
+    "practice": [
+      109100000,
+      768
+    ],
+    "feedback": [
+      109200000,
+      768
+    ],
+    "whole": [
+      109300000,
+      128
+    ],
+    "held": [
+      109400000,
+      384
+    ],
+    "probe": [
+      109500000,
+      128
+    ],
+    "judge": [
+      109600000,
+      192
+    ]
+  },
+  "block": 192,
+  "stages": [
+    0,
+    768,
+    1536,
+    2304
+  ],
+  "ridge": 24,
+  "components": 14,
+  "blind_fraction": 0.5,
+  "initial_credit_steps": 128,
+  "round_credit_steps": 64,
+  "batch": 96,
+  "lr": 0.002,
+  "pair_loss": 0.5,
+  "max_episodes": 221184,
+  "max_steps": 3096576,
+  "arms": {
+    "L": "learned consequence critic, initialized as N; updates after each round of real, paid future feedback from its selected trials",
+    "N": "same initialized consequence critic frozen; same action learning and later fact receipts",
+    "A": "V345 scoring on the full historical archive, exact same action updates",
+    "F": "V344 complete-receipt immediate target seeker",
+    "U": "uniform alternative"
+  },
+  "training": "Common 384/source full-branch memory initializes identical acting ridge learners and the same residual consequence critic for L/N. At a practice root buy unchanged system B and V343 first nomination. Update first once. Use one shared blind draw made before either result (.5 probability); ordinary blind exploration can occur with no open diagnostic goal. Otherwise only eligible failure investigation. Each arm can buy at most ONE further suggestion, different both natural and first. Weight actual labels .5/propensity; arm forecasts account for .75/.25 inclusion. L/N evaluate one-record updates under frozen trajectory probabilities against only public openings of the prior up-to-384 practice roots (first block uses common memory's X only). A uses the previous fixed-history formula. F and U are unchanged choose-this-case and uniform controls. Forecasts and all arm choices committed before any new branch. No fabricated target or optimizer update until real return.",
+  "later_feedback": "For each eligible L practice with its actually bought extra trial, take the learner just before and just after that single empirical update. Evaluate decision codes on the round's separate unplayed 192-opening witness slate, unavailable to the chooser's scoring step. Uniformly choose at most one not-yet-used changed decision (including changed named goal; count distinct submitted/actual actions separately). Forecast both alternatives and change with L and N, record before visiting. No outcome-based filter. No change => no metacredit experiment. Complete the scheduled witness paths only AFTER all practice in round. Buy B and each distinct action from these two genuine policies. Measure same-root net, safe rescue, harm and both goals; replay new and old observed branches to all actors (at most once/action/root, equal bill). L alone uses the paired delta plus branch losses to update its choice critic; N, A, F, U see the same physical info for ordinary acting updates. This identifies use of the extra feedback conditional on a shared paired-curriculum stream, not independent deployments or a claim U could not reallocate witness budget. No later witness becomes a next-trial outcome label. Refit never sees evaluation/holdout.",
+  "probe": "On 384/source fresh question roots B,first real, use the FINAL common U student as same receiving policy. Update first, seal favored second action by L,N,A,F,U with unit observation weight. Pay both alternatives only for diagnosis. Clone and apply actual observed result per option. Separately actual B+all suggestions on 576 unseen opening-only judge tasks/source (collected after all probe plans sealed). Compare exact before/after decisions on those physical outcomes, per-query A/B improvement or damage, L vs N/U and probabilities/paired deltas where anything changed. A later outcome never used to retrain on probe or judge. Counts using shared witnesses are not independent training N.",
+  "deploy": "No preview opening from retained whole: on 384/source independent openings compare each final draft vs actual previously retained V344 F K; choose greatest named safe rescue minus loss vs B; ties K then B then proposed. Strong previous V345 retained U is also tested as reference J, never selected from held. Seal all decisions at stages 0,768,1536,2304 on 1152 fresh per source before any held path. Distinguish draft and retained, two objectives and costs. A positive marginal result is not accepted as a default end-to-end improvement.",
+  "storage": "Exclusive one native capture, preserve first failure or partial; stored-only audit checks raw terminal evidence, chronology, real same-root branches and metacredit, actual model decisions and bills. All phases locally computed; no automation/cloud or old native reruns."
+}

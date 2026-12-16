@@ -1,0 +1,19 @@
+{
+  "version": "shared_reliability_program_v237",
+  "seeds": [569,571,577,587,593,599,601,607],
+  "tasks": ["contextual","continuous","stochastic","delayed","rule_reversal","goal_reversal","hidden_context","localized_reversal","stochastic_reversal"],
+  "variants": ["v235_age","v236_global","v236_local","local_normalized","fixed_half","shared_local"],
+  "episodes_per_run": 128,
+  "actual_episode_budget": 55296,
+  "actual_action_budget": 61440,
+  "model": {"observation_dim":5,"actions":3,"outcomes":2,"distance_scale":4.0,"memory_time_constant":32.0,"prior_mass":0.1,"discount":0.95,"depth":4,"temperature":0.15,"exploration":0.15},
+  "adaptation": {"time_constants":[4.0,32.0,128.0],"error_time_constant":12.0,"eta":24.0},
+  "shared_strength": 1.0,
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "run_directory": "run1",
+  "parameter_updates": 0,
+  "wall_time_budget_seconds": 900,
+  "retry_policy": "One fixed online matrix, no result-driven retuning or automatic retry; retain failure/partial",
+  "interpretation": "Frozen written neural operators, with real mutable factual memory and prequential-error memory. Not parameter training, held-out final-policy evaluation, causal identification or a comparison with trained RL."
+}

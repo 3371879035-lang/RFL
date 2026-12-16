@@ -1,0 +1,68 @@
+{
+  "version": 357,
+  "seed": 35729603,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "banks": {
+    "practice_near": [
+      128100000,
+      4800
+    ],
+    "practice_tight": [
+      128200000,
+      4800
+    ],
+    "validation_near": [
+      128300000,
+      160
+    ],
+    "validation_tight": [
+      128400000,
+      160
+    ],
+    "blind_near": [
+      128500000,
+      480
+    ],
+    "blind_tight": [
+      128600000,
+      480
+    ]
+  },
+  "block": 720,
+  "stages": [
+    7200,
+    14400,
+    21600,
+    28800
+  ],
+  "rank_steps": 16,
+  "rank_lr": 0.012,
+  "prior_precision": 4,
+  "gate_steps": 64,
+  "batch": 128,
+  "gate_lr": 0.0015,
+  "max_episodes": 420000,
+  "max_steps": 6500000,
+  "question": "Can native head-to-head practice learn when a real successor should replace the incumbent proposal, recovering novel safe offers without discarding more still-useful old ones?",
+  "practice": "New banks. On I!=C sites 3/4 chance of same-site paired trials: T buys B,I,C; U buys B,I,one uniformly selected nonnominal other than I. Other disputes are reserved for a common one-request verifier. On agreement sites half go to that verifier and the rest get B only. Verifier chooses equally among I,C,pre-batch T proposal,pre-batch U proposal, buys exactly that request vs B. Shared downstream gate, potentially influenced by both learners; not an independently-trained full-system comparison. No resampling on outcomes; matched interaction counts, steps charged separately. Full records for ties. If there are no directional labels no rank gradient. Batch chronology, no post-outcome selection of practice.",
+  "adoption": "Fresh shared residual fit on actually checked action with arithmetic-mean three-class prior of I and C. Adopt if predicted repair exceeds harm. T/U/M0/I/C/W share exactly that gate in the final comparisons. Use genuine I and C and V356-V with their original gates also. At checkpoints T/U use their own contemporaneous rankers and gate. Rank updates use directional cases only; loss mean on these plus fixed Gaussian parameter precision 4 scaled by count. No practice-side access to blind, validation, or any unpurchased outcome.",
+  "whole": "At each lineage independently, physically validate I with final shared gate vs final T with same gate across all validation roots. Keep whole T only if the sum of actually measured named-effect differences is strictly positive, otherwise I. Precommit before blind, not an automatic production change. No validation scan of checkpoints or alternatives.",
+  "blind": "After all policies sealed on unseen blocks, native B and all three legal late requests at eligible only; extra completions audit-only. W shuffles within source/tier/predeclared goal/origin at identical number of T proposal replacements. I@T,C@T,U@T force comparator offers on the very same sites T actually chooses to send (diagnostic only). Compare earned new safe proposals vs lost old, head-to-head wins vs ties (including aliases), early/late stages, physical actions, named rescue/harm and original two goals, by lineage. Planned primary mechanism contrast: T vs I, C, U, M0 and W on safe-offer coverage; adoption and whole retention secondary. No best-checkpoint selection; no blanket PASS by score.",
+  "scope": "Same two-goal simulator, same t1 rights, named goal, earlier one-shot plans and real dispatcher; no deployment, new primitive actions, new goals or expansion of old formal confirmation. Budget fixed before outcomes, exclusively created run1, no automatic retry."
+}

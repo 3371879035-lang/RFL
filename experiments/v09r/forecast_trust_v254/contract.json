@@ -1,0 +1,52 @@
+{
+  "version": "V254",
+  "purpose": "Disjoint similar-history versus exact-plan feedback, no optimization of parameters, test early actual success including all trials.",
+  "base": "conditional_sharing_v253; load actual independent_cells checkpoint; V253 candidate rule and environment unchanged",
+  "families": [
+    "single",
+    "either",
+    "joint",
+    "null_noise",
+    "parity",
+    "random_four_cell",
+    "three_way_parity"
+  ],
+  "n_per_family": 192,
+  "replicas": 3,
+  "world_seed": "25470001 + 10000*family_index + index",
+  "streams": [
+    "repair",
+    "menus"
+  ],
+  "policies": [
+    "ordinary",
+    "transfer",
+    "direct",
+    "fixed_half",
+    "score_local",
+    "score_shared",
+    "link",
+    "roundrobin_local"
+  ],
+  "primary": "score_local vs ordinary AND vs fixed_half; repair stream, prefix-incident original5, equal family. 18 paid interactions: cumulative actual failures/success; then 42. Isolated hit only vs fixed_half not support over ordinary. Link/shared secondary, not replacements for a failed primary comparison.",
+  "opportunities": "Common 16 correlated four-action episodes; if incident use original 8 balanced practice else 8 V253 ordinary, charge all 24. Repair menu frozen V253 up to two suggested one/two-bit changes + incumbent; no incident skips only repair, no proposal=anchor only and included. Menus: 42 fresh public uniform two-plan menus, all worlds. Both stream futures reset to same observed prefix. All arms greedy online update through episode 42; roundrobin_local only in repair deliberately tests 3 (padded) tickets six times each then learns/acts normally. No free evaluations or hidden score use.",
+  "cost_and_unit": "Each arm 24+42 real episodes, 264 primitive steps, no extra calls. May share identical action/world/stream/rep/time physical executions (resettable episodes); tabulate charged and physical separately. 1344 worlds, 3 futures average first, paired within world, 6000 stratified world bootstrap, seed 254103. CI descriptive. 5 original equally weighted; two external families separate; no pooling or peek extension.",
+  "checkpoints": [
+    1,
+    3,
+    6,
+    12,
+    18,
+    30,
+    42
+  ],
+  "mechanism": "Frozen public candidate menu, both forecasts available for each feasible option before the action, weight/likelihood update only with actual chosen result. Report paired forecasts on ordinary stream, payoffs all strata, mean suboptimal choices and regret at 18, restricted first run of three optimal actions (no hit=19 for horizon18; report censoring). Only offline diagnostics see labels. Score strength and action benefit separate.",
+  "resource": {
+    "max_charged_branch_episodes": 2540160,
+    "max_distinct_physical_including_common": 2572416,
+    "workers": 6,
+    "trainable_parameters": 0,
+    "optimizer_steps": 0
+  },
+  "adoption": "Do not replace ordinary default on a late-only gain or when early benefit does not survive costing. Secondary successes must be named as such. No tuning on V254 or selecting policies via true family."
+}

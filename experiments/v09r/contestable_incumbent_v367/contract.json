@@ -1,0 +1,75 @@
+{
+  "version": 367,
+  "arena_seed": 36781507,
+  "lottery": 36724139,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "origins": [
+    0,
+    8640,
+    17280,
+    34560,
+    0,
+    8640,
+    17280,
+    34560
+  ],
+  "n": {
+    "discover": 1800,
+    "renew": 480,
+    "duel": 3600,
+    "confirm": 600,
+    "blind": 1500
+  },
+  "starts": {
+    "discover": 144100000,
+    "renew": 144300000,
+    "duel": 144500000,
+    "confirm": 144700000,
+    "blind": 144900000
+  },
+  "histories": [
+    "U",
+    "T"
+  ],
+  "candidates": [
+    "fit18",
+    "fit36",
+    "catalog36",
+    "sham36"
+  ],
+  "ridge": 2,
+  "discovery_questions": 36,
+  "discovery_mix": 0.5,
+  "duel_max": 36,
+  "read_at": [
+    6,
+    18,
+    36
+  ],
+  "duel_steps": [
+    320,
+    640
+  ],
+  "max_finished": 420000,
+  "max_steps": 9600000,
+  "incumbent": "Take the whole version actually retained by V366 prior/forecast on its ordinary confirmation (not its blind score). On fresh public discovery frames the unchanged fold-excluded V366 head also proposes a historical competitor. Qualify archive, G and forecast on fresh ordinary renewal tasks BEFORE spending discovery receipts; pick actual highest measured contrast with ties preferring archive, then G, then forecast. Shared locked incumbent per bout/history. Reuse no V366 holdout to fit or promote.",
+  "design": "One real paired trial per disjoint slate of prospective consensus locations; half uniform eligible, half uniform where old catalogue disagrees if present, otherwise uniform. Same draws for actual-refit, catalogue and binding control within history; cumulative 18/36 fit on de-duplicated first-party receipts. Loss weights 1/(slate_size*q). Fit the existing 33x3 neural output correction about the renewed actual incumbent with the original ridge=2, retaining all original parameters. New 99-coefficient challenger unrestricted by the catalogue mask of omissions, still uses inherited legal late action and consensus interface. Fit18,Fit36,old catalogue selected by measured HT on the 36 receipts with incumbent-favored ties, and same 36 physical outcomes rotated within original-action/goal buckets (sham only). No reward punishment, teacher causes, online map lookup or invented outcomes. Freeze full candidates before opening duel, confirm or blind.",
+  "duel": "New 3600 public one-step roots/bout. One common seeded order over eligible late roots per history. Direct selection restricts to where that actual frozen challenger and the incumbent disagree. For the same pair global-dispute and ordinary random take the same number as direct at each cap; also report global-dispute allowed its full budget, no contest stops both. All-dispute uses union of within-history catalogue/actual challenger/I differences, NOT earlier public Z alone. Common physical receipts within bout, only requested results revealed per arm. Direct only asks tasks making that pair testable, up to 36 or exhaustion; no fake practice at agreements. Each party reports signed target-no-sacrifice difference u(a_C-a_I); choose challenger only if cumulative gain strictly positive. Threshold constant; do not choose best checkpoint using blind. Alongside count checkpoints, equal incremental 320/640-step allowances include in-flight cost but no partial labels.",
+  "adoption": "Independently try complete challengers against renewed I on 600 ordinary tasks, freeze decisions then blind-test on 1500 new unscreened-by-outcome tasks. Report raw proposal, duel-alone, ordinary-confirm-only, duel-then-ordinary-vs-I, and simple G gate with same fallback I to isolate wrong ruler. No comparison partner redefined after seeing blind. Primary fit36 direct vs all-dispute matched at n36, direct+ordinary vs ordinary alone, and vs incumbent, U/T separately. Secondary 18/36 true training on same ordered tickets, old-catalog and sham controls, split practice gains, specificity, reversals, effects outside all historic catalogue actions (not injected rule), goal raw and signed, costs & lineage pairing; repeated roots within archive lineage or arm cannot create scientific N. Accept losses. No added large-network epochs or legacy formal evaluation."
+}

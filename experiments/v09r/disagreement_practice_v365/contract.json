@@ -1,0 +1,96 @@
+{
+  "version": 365,
+  "seed": 36564067,
+  "lottery_seed": 36519031,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "banks": {
+    "ask_near": [
+      140100000,
+      2400
+    ],
+    "ask_tight": [
+      140200000,
+      2400
+    ],
+    "confirm_near": [
+      140300000,
+      640
+    ],
+    "confirm_tight": [
+      140400000,
+      640
+    ],
+    "blind_near": [
+      140500000,
+      1600
+    ],
+    "blind_tight": [
+      140600000,
+      1600
+    ]
+  },
+  "origins": [
+    0,
+    8640,
+    17280,
+    34560,
+    0,
+    8640,
+    17280,
+    34560
+  ],
+  "per_bout": {
+    "ask": 1800,
+    "confirm": 480,
+    "blind": 1200
+  },
+  "histories": [
+    "U",
+    "T"
+  ],
+  "methods": [
+    "random",
+    "dispute",
+    "static",
+    "active"
+  ],
+  "questions": 18,
+  "check_counts": [
+    0,
+    6,
+    12,
+    18
+  ],
+  "extra_step_budgets": [
+    160,
+    320
+  ],
+  "confirm_keys": [
+    "n18",
+    "s320"
+  ],
+  "floor": 0.25,
+  "eta": 0.7,
+  "max_completed_episodes": 240000,
+  "max_physical_steps": 5300000,
+  "scope": "Frozen V364 full and exact single/pair/wave omission heads only; V363 paid histories and original D4 support. No V364 try/blind cases, labels, fitted switch nets, or optimization of these constants on present data. New local simulated trials. No new neural parameter training. New per-candidate practice values do update after each actual measured pair.",
+  "practice": "Show every method 1800 actual public one-step prefixes per bout. Only late original visible consensus is eligible. Compress policy columns with equal actions on this entire public practice pool to one vote. Public stratification: independently permute eligible cases and distribute disputed and nondisputed indices evenly across 18 disjoint slates; 1 real paired probe per slate per arm. Random all eligible; uniform disputed if any; static and active are a 1/4 mix with uniform disputed plus normalized pair-separation score. If no dispute use ordinary random eligible. Common lottery within a slate. No actions/outcomes from confirm/blind until practice and provisional retention sealed; no arm gets another arm's acquired label. Each existing catalogue can only suggest a legal complete policy. Full wins ties, then fewer omissions then original catalogue order.",
+  "estimate": "Weighted observed whole-policy gain over G: inverse inclusion probability per independently drawn disjoint slate. Relative gains on undisputed roots structurally zero, no fabricated missing outcomes. Active exp(.7*score/(average disputed per slate * sqrt(1+completed))) softens candidate mass for next query. Argmax on cumulative gains for all four samplers, same tie rule. Steps exclude the already charged prefix of no-request continuation; replay for request pays full length. Equal-count snapshots and hard-prefix equal-step allowance snapshots with no partial labels.",
+  "confirm": "Try each complete provisional policy and its G on the same fresh, non-targeted 480-task panel; for n18/s320 keep only if strict positive net contrast with G, otherwise G. Freeze before blind. Compare proposed as well as confirmed, with no query/confirmation/blind mixing. All paths or shared identical decisions executed in simulator; compare same new 1200 blind tasks per bout. Primary active vs strong uniform dispute, with random and nonadaptive static controls, paired over same lineages. Raw timely/intact/both, costs including scouting, identifiability and zero/negative impacts. Acquisition histories are alternative conditions, not independent samples. Do not pool trial budgets across arms."
+}

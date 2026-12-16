@@ -1,0 +1,76 @@
+{
+  "version": 349,
+  "question": "Can a learner use actual open-loop and delayed branch feedback to choose when the next observation is worth its lost opportunity, at the same follow-up budget?",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 34921337,
+  "workers": 8,
+  "stride": 20000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "banks": {
+    "memory": [
+      118000000,
+      96
+    ],
+    "actors": [
+      118100000,
+      1024
+    ],
+    "timing": [
+      118200000,
+      1536
+    ],
+    "validation_near": [
+      118300000,
+      80
+    ],
+    "validation_tight": [
+      118400000,
+      80
+    ],
+    "held_near": [
+      118500000,
+      224
+    ],
+    "held_tight": [
+      118600000,
+      224
+    ]
+  },
+  "block": 192,
+  "actor_near": 1920,
+  "timing_near": 2880,
+  "stages": [
+    0,
+    1536,
+    3072,
+    4608
+  ],
+  "warm_actor_steps": 128,
+  "actor_steps": 48,
+  "timer_steps": 60,
+  "batch": 128,
+  "lr": 0.002,
+  "active_blind": 0.5,
+  "oracle_stride": 4,
+  "max_episodes": 320000,
+  "max_steps": 4480000,
+  "world": "Same two-goal simulation, tiers V348: tight first job +1 unit, due earlier by 1 with floor 2. Tier/index/future tape never input. Both timing slots upstream of unchanged V341 scheduler. At most one nonnominal advice, preserve ordinary controller, concurrent independent lineages only.",
+  "goal": "One same target per natural task, fixed at opening across all policies: most likely missing goal under inherited V344 opening predictor of no-advice terminal (ties timely). It is a hypothesis, not true risk. The unchanged V347 incumbent makes its actual recommendation with its own model; all roles including K are evaluated for the shared opening target in the main comparison and retention. Also report strict untargeted and both-goal outcomes.",
+  "actors": "288/source full paid warm roots (B and all three early+late); 3072/source ordinary discovery (B + one uniform early + one uniform late real alternative). Selection before terminals, no diagnosis on success, same genuine late samples for two equal-capacity learners. All learn actual B terminal and outcomes given Z. Early O can use opening only. Live late uses opening and current public state after one actual unchanged step; masked late sees only opening and the natural nominal at its decision (same legal menu). Like V348 separate probability of change and direction. Freeze all three actors BEFORE timing practice. Now N names one concrete admissible best early action, potentially low-confidence; E is the same actor standalone that can decline. At t=1 W and masked D may send their best action or decline using same zero-utility alternative. Decline physically shares B.",
+  "timing": "4608/source new natural roots, common existing actor nominations, not a teacher selecting after labels. All pay and learn from their natural B paths, including unselected successes. Start before observing the first step or any outcome: for groups of two same k0/g, A picks where expected probability net direction changes × binary entropy of its sign is largest; U uniform; A half uniform. Both buy the same B + Now vs one-step Wait-Live comparison slots; inclusion-corrected weights. A genuine decline uses exactly B instead of an unobserved outcome; charged same full policy path per compared role. Initial uniform ties use the common random draw, then later observed evidence can alter choices. Once cases chosen, freeze NOW code, run normal one-step for W actual views, commit W/D then finish and score B/N/W. Selector fits coherent joint of paired effects, with explicit different vs same, both signs; selected real effects only, no order by already known future. A/U start same, keep own bought outcomes, same-capacity and fixed actuators. Training stages counted in real roots. Timing comparisons stop updating after practice.",
+  "held": "On validation/held disjoint roots: seal A/U schedule, E,K and N before taking first step anywhere in the sealed block. Observe actual unchanged first step; then seal W/D (W sees live state, D withheld) before any terminals. Execute B, actual own N/W/D,K alternatives; same natural prefix for late paths. A/U choose Now, Wait-Live or Pass (positive inferred value or no advice). Main value control: same predicted A waits but intentionally substitute D choice, with identical waiting incidence; matched randomized assignment of opening schedules within source,tier,k,g, no outcomes used; standalone E and W/D; B, actual previously retained V347 A K. Whole retain A/U vs B/K on 480/source unrelated cases, ties K then B then new. Evaluation never retrains or reselects; keep raw and retained results. On 1/4 of held by fixed arrival ordinal, audit all six early and late suggestions only AFTER seals; off-policy data give known per-panel opportunity ceilings same target. No oracle data to learners. Count cases where obtaining new sensor changes beneficial/harmful actions, action-now missed by waiting, inability to invent a good action, current vs future known safe timing, actual route change, and physical/environment-step prices.",
+  "storage": "Exclusive first run on local CPU; preserve prior bytes and failures if any; read-only audit reruns no simulations. No auto tasks, clouds or external deployment."
+}

@@ -1,0 +1,173 @@
+from space536 import *
+import time,json,os
+from concurrent.futures import ProcessPoolExecutor as Pool
+ARMS='rsd'
+def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def put(p,x):
+ with Path(p).open('x',encoding='utf8') as f:json.dump(x,f,ensure_ascii=False,allow_nan=False,separators=(',',':'))
+def rd(p):return json.loads(Path(p).read_bytes())
+def stamp(*a):print(time.strftime('%H:%M:%S'),*a,flush=True)
+def shifts(r,n,i):
+ g=np.random.default_rng(r);rate=(.225,.40)[i//2%2]
+ return [0]+np.cumsum(g.random(n-1)<rate).tolist()
+def weights(path):
+ with np.load(path) as f:return {k:f[k] for k in f.files}
+def data(example,w,arm,c,t,rng):
+ h,Q,b=example
+ x,l=inputs(h,Q,arm,b)
+ # all rollouts below are training-only. Y never enters proposal/revision.
+ final=[]
+ for q in Q:
+  v=play(c,t,q);g=(h+[packet(q,v,b)])[-L:]
+  choices,_=proposals(g)
+  final.append(choose(w,arm,g,choices,b,True) if w else choices[rng.integers(len(choices))])
+ memo={}
+ def score(q):
+  if q not in memo:memo[q]=[W.roll(c,t+10+j,q) for j in range(4)]
+  return memo[q]
+ y=np.array([[v['y'] for v in score(q)] for q in Q]);a=y[:,:,2]
+ z=np.array([[v['y'][2] for v in score(q)] for q in final])
+ D=np.array([[v['actions']!=u['actions'] for v,u in zip(score(q),score(Q[0]))] for q in Q])
+ assert not ((a!=a[0]) & ~D).any()
+ target=np.stack([a,a*(1-a[0]),(1-a)*a[0],z,y[:,:,0],y[:,:,1],y[:,:,0]*(1-y[0,:,0]),(1-y[:,:,0])*y[0,:,0],D],-1).mean(1)
+ target[:,1:3]/=np.maximum(.25,target[:,8:9])
+ pre=inputs(h[:-1],Q,arm,b) if len(h)>1 else None
+ return x,l,target,final,pre
+cache={}
+def sample(arg):
+ folder,rep,k,i,arm,base=arg
+ r=root(base,10+rep,i,True)
+ if k:
+  key=(folder,rep,k,arm)
+  if key not in cache:cache[key]=[weights(Path(folder)/f'{rep}{arm}{k-1}.npz')]
+  w=cache[key]
+ else:w=None
+ rng=np.random.default_rng(r+77);M=[];reports=[];records=[]
+ for b,s in enumerate(shifts(r,4,i)):
+  c=W.context(r,0,s);start=W.incumbent(c)
+  M,end,log,e=block(c,10000*b,start,M,b,arm,w,rng)
+  reports.append([s,end,[[*u[:3]] for u in log]])
+  if b in (0,2):
+   h,Q,_=e
+   # half first receipt, half second, before scoring any targets
+   if i%2==b//2:
+    h=h[:-1];Q,_=proposals(h)
+   x,l,y,final,pre=data((h,Q,b),w,arm,c,10000*b+4000,rng)
+   records.append((x,l,y,pre))
+   reports[-1].extend([Q,final])
+ return r,arm,records,reports
+def batchfile(p,rows):
+ n=len(rows);x=np.zeros((n,K,X),'f');l=np.zeros((n,K,L,F),'f');mask=np.zeros((n,K,L),bool);y=np.zeros((n,K,9),'f')
+ px=x.copy();pl=l.copy();pm=mask.copy()
+ for i,(a,b,c,pre) in enumerate(rows):
+  if pre is not None:
+   u,v=pre;px[i,:len(u)]=u;pl[i,:len(u),:v.shape[1]]=v;pm[i,:len(u),:v.shape[1]]=1
+  m=len(a);x[i,:m]=a;l[i,:m,:b.shape[1]]=b;y[i,:m]=c;mask[i,:m,:b.shape[1]]=1
+ np.savez_compressed(p,x=x,h=l,y=y,mask=mask,px=px,ph=pl,pm=pm)
+def fit(job):
+ import torch as T
+ from torch import nn
+ T.set_num_threads(1)
+ out,rep,k,arm,base=job
+ seed=(base//10**12)*100+rep
+ T.manual_seed(seed)
+ class Model(nn.Module):
+  def __init__(self):
+   super().__init__();self.q=nn.Linear(X,64);self.t=nn.Linear(F,64);self.z=nn.Linear(192,128);self.o=nn.Linear(128,9)
+  def forward(self,x,h,m):
+   a=self.q(x).tanh();b=self.t(h).tanh()
+   l=((a.unsqueeze(-2)*b).sum(-1)/8).masked_fill(~m,-1e5)
+   v=(l.softmax(-1).unsqueeze(-1)*b).sum(-2)
+   return self.o(self.z(T.cat((a,v,a*v),-1)).tanh())
+ model=Model()
+ if k:model.load_state_dict({name:T.from_numpy(v) for name,v in weights(out/f'{rep}{arm}{k-1}.npz').items()})
+ opt=T.optim.AdamW(model.parameters(),lr=[.002,.001,.0005][k],weight_decay=.01)
+ files=[np.load(out/f'{rep}{arm}{j}.data.npz') for j in range(k+1)]
+ x,h,y,m,px,ph,pm=[T.from_numpy(np.concatenate([f[u] for f in files])) for u in ('x','h','y','mask','px','ph','pm')]
+ if arm=='d':assert not h[...,S:].any()
+ steps=(450,850,1510)[k];losses=[]
+ gen=T.Generator().manual_seed(seed*10+k)
+ for j in range(steps):
+  ix=T.randint(len(x),(32,),generator=gen)
+  label=y[ix];mask=m[ix];a=mask[:,:,0].float();n=a.sum(1,True)
+  z=model(x[ix],h[ix],mask);p=z.sigmoid()
+  loss=nn.functional.binary_cross_entropy_with_logits(z,label,reduction='none')*T.tensor([2.,1.,1.,1.,.3,.3,.3,.3,1.])
+  loss[:,:,1:3]*=label[:,:,8:9]
+  def center(d,valid):return d-(d*valid).sum(1,True)/valid.sum(1,True).clamp_min(1)
+  # chronological Pre and same-summary inputs on the identical unpractised subset
+  hs=h[ix].clone();hs[...,S:]=0
+  summary=model(x[ix],hs,mask)[:,:,0].sigmoid()
+  pre=model(px[ix],ph[ix],pm[ix])[:,:,0].sigmoid()
+  valid=a*(x[ix,:,29]==0)*pm[ix,:,0]
+  y0=label[:,:,0];e=p[:,:,0]-y0
+  pair=p[:,:,8]*(p[:,:,1]-p[:,:,2])-(y0-y0[:,:1])
+  basic=loss.sum(-1)+pair.square()+.5*((summary-y0).square()+(pre-y0).square()*valid)
+  rel=center(e,a).square()+center(p[:,:,3]-label[:,:,3],a).square()
+  # hinge on incorrect relative updates; references held fixed for the comparison only
+  err=center(e,valid).square()
+  hinge=sum((err-center(v.detach()-y0,valid).square()).relu() for v in (summary,pre))*valid
+  obj=((basic+(3 if arm!='s' else 0)*(rel+hinge))*a/n).sum(1).mean()
+  opt.zero_grad();obj.backward();nn.utils.clip_grad_norm_(model.parameters(),1);opt.step()
+  losses.append(float(obj.detach()))
+ w={a:b.detach().numpy() for a,b in model.state_dict().items()}
+ file=out/f'{rep}{arm}{k}.npz';np.savez(file,**w)
+ with T.no_grad():
+  a=int(m[0,:,0].sum());b=int(m[0,0].sum())
+  diff=np.abs(model(x[:1],h[:1],m[:1]).sigmoid()[0,:a].numpy()-net(w,x[0,:a].numpy(),h[0,:a,:b].numpy())).max()
+  assert diff<2e-5
+ return dict(rep=rep,k=k,arm=arm,seed=seed,steps=steps,params=sum(v.size for v in w.values()),menus=len(x),loss=[np.mean(losses[:50]),np.mean(losses[-50:])],infer_err=float(diff),sha=digest(file))
+def train(out,base):
+ out.mkdir()
+ journal=[];starts=[0,256,640,1024]
+ with Pool(11) as pool,Pool(3) as learners:
+  for k in range(3):
+   for rep in range(3):
+    pack={a:[] for a in ARMS}
+    jobs=[(str(out),rep,k,i,a,base) for i in range(starts[k],starts[k+1]) for a in ARMS]
+    with (out/f'practice{rep}{k}.jsonl').open('x') as log:
+     for r,a,rec,b in pool.map(sample,jobs,chunksize=3):
+      pack[a].extend(rec)
+      log.write(json.dumps([r,a,b],separators=(',',':'))+'\n')
+    for a in ARMS:batchfile(out/f'{rep}{a}{k}.data.npz',pack[a])
+    stamp('practice',rep,k,len(jobs))
+    jobs=[(out,rep,k,a,base) for a in ARMS]
+    records=list(learners.map(fit,jobs))
+    put(out/f'fit{rep}{k}.json',records)
+    journal+=records;stamp('trained',rep,k,[round(v['loss'][1],4) for v in records])
+ put(out/'terminal.json',journal)
+ calibrate(out)
+ stamp('frozen',digest(out/'terminal.json'))
+
+def calibrate(out):
+ # Each record is scored by networks for which this root was never a training example.
+ result={}
+ for arm in ARMS:
+  nets=[weights(out/f'{j}{arm}2.npz') for j in range(3)]
+  featureset=[];diagnostic=[]
+  for j in range(3):
+   for k in range(3):
+    with np.load(out/f'{j}{arm}{k}.data.npz') as f:
+     x,h,y,m=(f[a] for a in ('x','h','y','mask'))
+    for i,mask in enumerate(m):
+     n=mask[:,0].sum();l=mask[0].sum()
+     if n<2:continue
+     p=np.mean([net(w,x[i,:n],h[i,:n,:l]) for ix,w in enumerate(nets) if ix!=j],0)
+     for final in (False,True):
+      u=int(nomination(p,final))
+      raw=delta(p[u]) if final else .5*(delta(p[u])+p[u,3]-p[0,0])
+      v=y[i,u,0] if final else .5*(y[i,u,0]+y[i,u,3])
+      rec=h[i,0,l-1,26:29]
+      featureset.append(features(p,u,rec,final))
+      diagnostic.append([j,k,i,int(final),u,raw,v-y[i,0,0],rec[2]])
+  Xs=np.array(featureset);Y=np.array(diagnostic)
+  def fitcoef(take):
+   g=Xs[take];return np.linalg.solve(g.T@g+np.eye(g.shape[1]),g.T@Y[take,6])
+  # split by independent flow, never by decision or tape
+  split=(Y[:,2].astype(int)//2)%4;pred=np.zeros(len(Y))
+  for f in range(4):pred[split==f]=Xs[split==f]@fitcoef(split!=f)
+  raw=float(Y[Y[:,5]>0,6].sum());cal=float(Y[pred>0,6].sum())
+  rejected=float(Y[pred<=0,6].sum())
+  use=cal>=raw and rejected<=0
+  result[arm]=dict(n=len(Y),raw=raw,calibrated=cal,rejected=rejected,coef=fitcoef(slice(None)).tolist() if use else None)
+  np.savez_compressed(out/f'cal{arm}.npz',rows=Y,X=Xs,pred=pred)
+ put(out/'calibration.json',result)

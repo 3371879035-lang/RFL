@@ -1,0 +1,12 @@
+"""One known historical miss, read after freeze, not a new blind result."""
+from exam422 import *
+from audit416 import frames
+from read419 import verify_trip,fresh
+from actor422 import format_rule
+def main():
+ ref=read(V21/'historical'/'named.json');old=read(V20/'historical'/'result.json')['named'];i,k,w,u=[old[n] for n in ('i','k','w','u')];fo=V19/'exam1'/'capture'/str(i)/f'window_{w}_{k}';R,_,ms,_=frames(fo,k);r=read(fo/'records.json')['rows'][u];rr=R[int(u.split(':')[0])];assert r['rt']==old['id']==ref['id'];ps=programs(r['opts']);tr=rr[k,r['first'][0]][0][9];cx,x=encode(tr,r['g'],r['opts'],ps);root,px,stats=pack(r,cx,x,ps);s=r['side19'];tok=r['obs19'];inc=int(r['base']>=0);bank=Bank(P22/'bank'/'memory.npz');M=oldactor(False);C=learned(False);R=loader(False);p=parents(M,C,R,weights421(False),bank,root[None],px[:2][None],stats[None],np.array([inc]),np.array([s]),np.array([tok]))[0];tar=targets(r);t4=r['second19'][0];j=tar[p['J']];anchor_o=token(t4,j);astart=next(ix for ix,a in ms if a[0]=='propose19');il=next(ix for ix,a in ms if a[0]=='read19' and a[1]==u and a[2]==4);verify_trip(rr,k,r,t4,ps,4,astart,il,'exam_pair19');card=issue(bank,p,anchor_o,process(t4,j),fitted(False),0);assert p['J']==ref['newq'] and card['base']==ref['retained'] and abs(card['h']-ref['H_result_p'])<2e-7
+ ans=[];q=card['q'];low=il
+ for t,z in enumerate(r['second19'][1:],5):
+  line=next(ix for ix,a in ms if a[0]=='read19' and a[1]==u and a[2]==t);verify_trip(rr,k,r,z,ps,t,low,line,'exam_pair19');vy,bits,acts=pay(z,{'tar':tar},card,bank);v=vy[q];b=bits['mine'][q];ans.append(dict(t=t,b=b,signed=v-2,prior=card['g'],post=card['gp'][q][b][v],action=acts['new'],without_condition=acts['sameq_mask_condition'],relative_to_ordinary=card['post'][q][b][v]));low=line
+ seal=next(ix for ix,a in ms if a[0]=='seal19');yy=np.asarray([fresh(rr,k,r,z,ps,t,seal,'held19') for t,z in enumerate(r['held19'],24)])[:,[s,1-s]];out=P22/'historical';out.mkdir();d=dict(complete=True,scope='single known V419 case, retrospective only; t5 is the primary verify, t6-7 are separate restarts, never fed one another',id=r['rt'],first=s,J=p['J'],j_relative=card['j'],q_relative=q,anchor_signed=card['v4']-2,h=card['h'],l=card['l'],mine=card['mine'],rule=format_rule(card['mine'],bank.features,bank.cuts),rule_occurrence=card['p'][q],a0=card['base'],verification=ans,future_halves=[yy[:16].mean(0).tolist(),yy[16:].mean(0).tolist()],fit=sha(P22/'fit1'/'exit.json'));dump(out/'named.json',d);print(d)
+if __name__=='__main__':main()

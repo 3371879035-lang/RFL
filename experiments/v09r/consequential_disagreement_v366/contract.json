@@ -1,0 +1,109 @@
+{
+  "version": 366,
+  "seed": 36670127,
+  "lottery_seed": 36619067,
+  "model_seed": 36642173,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "fit_workers": 4,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "banks": {
+    "ask_near": [
+      142100000,
+      2400
+    ],
+    "ask_tight": [
+      142200000,
+      2400
+    ],
+    "confirm_near": [
+      142300000,
+      640
+    ],
+    "confirm_tight": [
+      142400000,
+      640
+    ],
+    "blind_near": [
+      142500000,
+      1600
+    ],
+    "blind_tight": [
+      142600000,
+      1600
+    ]
+  },
+  "origins": [
+    0,
+    8640,
+    17280,
+    34560,
+    0,
+    8640,
+    17280,
+    34560
+  ],
+  "per_bout": {
+    "ask": 1800,
+    "confirm": 480,
+    "blind": 1200
+  },
+  "histories": [
+    "U",
+    "T"
+  ],
+  "methods": [
+    "random",
+    "dispute",
+    "static",
+    "active",
+    "consequence",
+    "misbound"
+  ],
+  "questions": 18,
+  "floor": 0.25,
+  "eta": 0.7,
+  "cut": [
+    "n6",
+    "n12",
+    "n18",
+    "s320"
+  ],
+  "confirm_keys": [
+    "n18",
+    "s320"
+  ],
+  "readouts": [
+    "observed",
+    "residual"
+  ],
+  "max_completed": 235000,
+  "max_steps": 5200000,
+  "features": 36,
+  "hidden": [
+    96,
+    48
+  ],
+  "epochs": 36,
+  "batch": 256,
+  "lr": 0.001,
+  "weight_decay": 0.0003,
+  "teaching": "Only physically paired V362 teachA (not checkB) and deduplicated V365 ask. No V365 confirmation/blind, retained strategies or performance labels. Eight leave-one-lineage-out fits; current lineage never enters its consequence head. Predict Pr(u != 0) and Pr(u > 0 | u != 0) from the public two-frame descriptor and original pre-existing prediction; a target u is derived solely from two actually executed terminals. One equally weighted row per physical source/world/root; fixed epochs. No learned value of unknown actions installed as facts.",
+  "question": "New local simulated panels; same six-wave U/T fitting catalogues, same voters (deduplicated by public action signatures), identical per-history disjoint slates/coins & HT state for every sampler. legacy random/dispute/static/active, new consequence uses active split times calibrated-by-data p(nonzero), misbound uses the same within-slate multiset of predictions rotated in the sealed random order across disputed sites (no terminal information). Keep 1/4 uniform support. No extra key/selection using confirm/blind. A real paired result per chosen root; share repeated physical pairs across policies and across rounds in this bout only, attribute separately and only at actual purchase. Single-arm cost includes one screen step per task and base continuation plus entire request.",
+  "ranking": "Primary compare consequence vs dispute and active and misbound, whole observed-only HT both after 18 asks and at 320 extra steps. Secondary paired readout on exactly the same observed receipts (does not feed back into acquisition): difference estimator sums predicted signed contrasts for full slate, then adds inverse-probability actual residual of chosen site. Include matched forecast-without-receipts selection (all public practice slates); score only via actual independent whole confirmation and blind. Forecasts never become measured labels. Report same objective versus own G, raw goals, difference between pre-confirm and confirmed, lineage contrasts, independently measured out-of-sample discrimination, cost including scouting, complete trials and partial steps. Worsening/zero allowed.",
+  "measurement": "Preseal all legal whole policies and all computed consequence forecasts before any fresh terminal. During ordinary confirm/blind execute all and only actual action paths required by complete policy catalogue and earlier common Z (also measure both where any variants differ); for other consenting late sites where all agree, a predeclared systematic 1 in 8 sentinel measures both for prediction diagnostics. All public screen steps count. Keep unmeasured opposite outcome missing, not neutral. Separate confirmation and independent blind. Conditional calibration on disputed blind roots never feeds training/selection."
+}

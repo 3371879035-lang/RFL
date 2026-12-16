@@ -1,0 +1,69 @@
+{
+  "version": "v233",
+  "authority": "Latest direct user: repair mathematical policy/execution mismatch, retain original Q, test unnecessary conservatism, one small comparison",
+  "groups": [
+    "Q-reference",
+    "temporal-AWR",
+    "temporal-AWR-sampled",
+    "temporal-Qpolicy-sampled",
+    "temporal-Qpolicy-open"
+  ],
+  "domains": [
+    "generic",
+    "pursuit"
+  ],
+  "seeds": [
+    317,
+    331,
+    337
+  ],
+  "rounds": 6,
+  "steps_per_round": 4096,
+  "optimizer_calls_per_round": 256,
+  "total_training_steps": 737280,
+  "total_optimizer_calls": 46080,
+  "evaluation_rounds": [
+    0,
+    3,
+    6
+  ],
+  "evaluation_episodes": 64,
+  "primary_evaluation": "Actual deployed policy, epsilon=0: categorical for sampled/open; original greedy for the two controls",
+  "final_diagnostic": "64 greedy episodes for probability policies only; the two greedy controls reuse recorded primary evaluation, not rerun",
+  "maximum_evaluation_steps": 1006080,
+  "maximum_total_main_steps": 1743360,
+  "wall_seconds": 3600,
+  "workers": 6,
+  "threads_per_worker": 1,
+  "parameter_counts": {
+    "Q-reference": 213329,
+    "each_actor_arm": 333666
+  },
+  "smoke": {
+    "seed": 1009,
+    "domain": "generic",
+    "rounds": 1,
+    "steps_per_group": 4096,
+    "optimizer_calls": 32,
+    "total_steps": 20480,
+    "eval_episodes_per_checkpoint": 4,
+    "eval_checkpoints": [
+      0,
+      1
+    ],
+    "maximum_evaluation_steps": 240,
+    "wall_seconds": 600
+  },
+  "models_and_budget": "No parameter increase and same main training steps/optimizer calls as V232.",
+  "reward": "Unchanged reward-only task utility; not F0 or reward/punishment ablation",
+  "trial": "Original actual paired full continuations, 2 repeats; categorical arms additionally use shared action RNG within each pair",
+  "open": "Retain real two-action trials and signed learning; remove only second student-vs-ordinary full-task veto; freed resources go to ordinary learning",
+  "critic": "Qpolicy arms only: squared TD residual, target expectation of target Q under target deployed categorical policy",
+  "actor": "Qpolicy arms only: negative expected detached Q over legal actions, not replay-action cloning",
+  "unchanged": "Network dimensions, memory capacity, rewards/maps, epsilon schedule, total environment/optimizer budget; frozen old evidence.",
+  "actual_decision_capture": true,
+  "automatic_retry": false,
+  "outcome_dependent_extension": false,
+  "scope": "Sequential mechanism ablation; 3 independent training seeds. Open-vs-gated includes cost reallocation. No universal or saturation claim.",
+  "parent_git": "d0edad11137a117f45ab94f5f10cf6f045a61ac3"
+}

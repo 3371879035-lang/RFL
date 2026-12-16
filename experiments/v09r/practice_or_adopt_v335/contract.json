@@ -1,0 +1,72 @@
+{
+  "version": 335,
+  "question": "Does treating an early proposal as a question rather than an instruction prevent actual harm without throwing away useful changes? Does asking for decision-relevant information buy more than uniform or most-deployable practice?",
+  "lives": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed_start": 33561000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "world": "ordinary even and thermal_change odd; no world, root, seed or future terminal as model input",
+  "banks": {
+    "train": [
+      46200000,
+      64
+    ],
+    "extra": [
+      46300000,
+      32
+    ],
+    "curve": [
+      46400000,
+      8
+    ],
+    "panel": [
+      46500000,
+      8
+    ],
+    "held": [
+      46600000,
+      64
+    ]
+  },
+  "stride": 1000,
+  "source": "Only V334 TRAIN offer/book records prior to checkpoint 96, and certified model state; no old test trajectories or old simulation. Each local history root contributes at most one unit, via V334's final probability of first nominating each reached time. A single total prior pseudocount is distributed across empirical triples of the other seven TRAIN-only histories, each peer equal weight (not duplicated own observations). Fresh practice remains within source. V334 actual context retention inherited.",
+  "nomination": "Exact V334 trained context stopping policy and original matching clock/literal action; one shared prospective coin per root and tick. On its first EARLY nomination the competing parts decide E=do now, W=wait and execute at old clock if applicable, K=no extra edit through terminal; no second early nomination. On unoffered roots all three nomination-aware policies follow the old clock. Global original and actual incumbent separate.",
+  "representation": "Episodic probability distribution over 64 actual (K,W,E) terminal goal triples. Four learned positive kernel scales on current bound action/clock, visible state and its differences, last response+base+mask, existing forecast+observable trigger kind/score. Feature centering/scaling from own original training. Proper Brier leave-entire-root-out on goal relations/paired joint outcomes, weights given by actual nomination occupancy; fit once before fresh practice, then only add completed measurements. No direct label or supervised expert.",
+  "decision": "For each program a, score +1 iff it strictly contains each of the other two goal sets, -1 iff it loses any goal relative to either, 0 otherwise, all on same paid root. Choose highest posterior mean, ties K then W then E. Report strict opportunities explicitly. Alternate base-value reader uses expected signed improvement vs K on identical active data (not a new practice arm).",
+  "practice": "8 batches of 24 new original tasks per life, max 3 trial bundles per batch per learning arm; all eligible nominations wait before applying the candidate step until chosen. Nonoffers get no imaginary outcome. Arms: uniform request, greedy expected E deployability, or expected benefit of one real update to future decisions over a fixed training-prefix reference. Same fresh initial roots and package count min(3,n_offers); a selected package always costs two complete new paths E and W in addition to the one ordinary K scout. Common packages across arms physically shared and charged once per arm. Only actually bought triples update that arm. If original would succeed there is no success-triggered extra diagnosis.",
+  "acquisition": "For each possible observed joint triple at queried x compute exact change of conditional mean scores at old reference histories after ONE measured unit under frozen kernel; valuation averages expected advantage of being allowed to change future decision, weighted by estimated local triple probabilities and old nomination occupancy. Divide by two trial rollouts. This is a model estimate, not a true causal information gain. Order simultaneous proposals by pre-update scores; seeded tie priority common with uniform arm. No paid answer or terminal is considered when selecting.",
+  "controls": [
+    "V334 coupled execute all its early nominations",
+    "always W",
+    "K on every early nomination otherwise old",
+    "archive-only learned readout",
+    "uniform fresh practice",
+    "query most deployable first",
+    "query predicted sample information",
+    "same information-practice with simple expected utility vs K",
+    "continuing V334 online GRU at identical charged fresh rollout count",
+    "original base",
+    "actually retained V334 policy"
+  ],
+  "evaluation": "24 independent panel roots/life for prior whole-plan retention rule. 192 independent held roots/life. All K-on-offer/W/coupled natural policies actually run: they supply actual three-way answers on EVERY common nomination including declined ones, not hypothetical rewards. Held never updates a gate or metric. Four checkpoints plus initial on 24 other roots/life. Count actual prevented loss vs K, captured/missed strict E wins over BOTH, W/K mistakes, deployed and installed results, paired arm and fresh-vs-archive outcomes, outcomes at matched K/W/E frequencies within life and observed trigger kind; top-quarter by forecast margin vs blind quarter descriptive only (not deployment).",
+  "limits": {
+    "held_tasks": 1536,
+    "scouted_tasks": 1536,
+    "physical_rollouts": 39000,
+    "physical_steps": 546000,
+    "horizon": 14
+  },
+  "parallel_lives": 2
+}

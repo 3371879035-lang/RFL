@@ -1,0 +1,1571 @@
+{
+  "version": "v233",
+  "training_steps": 737280,
+  "optimizer_calls": 46080,
+  "evaluation_steps": 100713,
+  "elapsed_seconds": 1010.2783801555634,
+  "independent_training_seeds": [
+    317,
+    331,
+    337
+  ],
+  "summaries": {
+    "pursuit": {
+      "Q-reference": {
+        "rounds": {
+          "0": {
+            "scores": [
+              31.9140625,
+              48.2578125,
+              27.6796875
+            ],
+            "mean_score": 35.950520833333336,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 21.536458333333332,
+            "mean_pickups": 0.036458333333333336
+          },
+          "3": {
+            "scores": [
+              42.875,
+              79.015625,
+              40.6796875
+            ],
+            "mean_score": 54.190104166666664,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 29.182291666666668,
+            "mean_pickups": 0.10416666666666667
+          },
+          "6": {
+            "scores": [
+              60.2578125,
+              61.40625,
+              67.0390625
+            ],
+            "mean_score": 62.901041666666664,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 36.03125,
+            "mean_pickups": 0.08854166666666667
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 2117,
+          "student_tests": 18,
+          "student_pass": 3,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294805,
+          "actual_return_labels": 73615,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 13,
+          "actual_steps": 73728,
+          "ordinary_steps": 70033,
+          "gate_steps": 1578,
+          "actual_episodes": 2713
+        },
+        "training_seconds": [
+          112.45422129999497,
+          88.30448810005328,
+          111.01111999998102
+        ],
+        "final_greedy": {
+          "mean_score": 62.901041666666664,
+          "successes": 0,
+          "episodes": 192
+        },
+        "three_point_score_auc": 51.807942708333336,
+        "eval_action_entropy": [
+          1.2399758602262325,
+          1.6410152197786205,
+          0.426406643729171
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.004121342207776972,
+            "final_round_mean": 0.004413267936039726,
+            "min": 6.640001083724201e-05,
+            "max": 0.07267161458730698
+          },
+          "factual": {
+            "mean": 0.004243457432229055,
+            "final_round_mean": 0.0021342984509828966,
+            "min": 0.0007725936593487859,
+            "max": 0.11469129472970963
+          },
+          "actual_return": {
+            "mean": 0.09021537629592381,
+            "final_round_mean": 0.08886343055200996,
+            "min": 0.010580368340015411,
+            "max": 0.41980987787246704
+          },
+          "preclip_grad_norm": {
+            "mean": 0.09096284048145106,
+            "final_round_mean": 0.09462117300427053,
+            "min": 0.017930347472429276,
+            "max": 1.1732878684997559
+          },
+          "clip_applied": {
+            "mean": 0,
+            "final_round_mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "effect": {
+            "mean": 0.001985840039752519,
+            "final_round_mean": 0.0003645931810606675,
+            "min": 9.661715871800425e-14,
+            "max": 0.7843424081802368
+          },
+          "preference": {
+            "mean": 0.09899340928273483,
+            "final_round_mean": 0.013622131664305925,
+            "min": 0.0,
+            "max": 0.8987604975700378
+          }
+        }
+      },
+      "temporal-AWR": {
+        "rounds": {
+          "0": {
+            "scores": [
+              30.609375,
+              28.78125,
+              31.4375
+            ],
+            "mean_score": 30.276041666666668,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 19.489583333333332,
+            "mean_pickups": 0.010416666666666666
+          },
+          "3": {
+            "scores": [
+              30.3984375,
+              27.9140625,
+              31.0390625
+            ],
+            "mean_score": 29.783854166666668,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 19.161458333333332,
+            "mean_pickups": 0.010416666666666666
+          },
+          "6": {
+            "scores": [
+              30.3984375,
+              27.9140625,
+              31.0390625
+            ],
+            "mean_score": 29.783854166666668,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 19.161458333333332,
+            "mean_pickups": 0.010416666666666666
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 1120,
+          "student_tests": 18,
+          "student_pass": 0,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294768,
+          "actual_return_labels": 73620,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 13,
+          "actual_steps": 73728,
+          "ordinary_steps": 71228,
+          "gate_steps": 1380,
+          "actual_episodes": 3140
+        },
+        "training_seconds": [
+          140.67974479999975,
+          208.21848830001545,
+          141.33136880001985
+        ],
+        "final_greedy": {
+          "mean_score": 29.783854166666668,
+          "successes": 0,
+          "episodes": 192
+        },
+        "three_point_score_auc": 29.906901041666668,
+        "eval_action_entropy": [
+          -0.0,
+          0.20937310784577295,
+          0.20937310784577295
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.02822051195504274,
+            "final_round_mean": 0.0391945813263798,
+            "min": 0.0009648491395637393,
+            "max": 0.21854126453399658
+          },
+          "factual": {
+            "mean": 0.005289164482115262,
+            "final_round_mean": 0.002231739091257623,
+            "min": 0.000950135407038033,
+            "max": 0.12103711068630219
+          },
+          "actual_return": {
+            "mean": 0.07508714770382438,
+            "final_round_mean": 0.06421204209133673,
+            "min": 0.006219356786459684,
+            "max": 0.36495620012283325
+          },
+          "value": {
+            "mean": 0.06916579968300438,
+            "final_round_mean": 0.0625254590086115,
+            "min": 0.005885288119316101,
+            "max": 0.3477735221385956
+          },
+          "value_mae": {
+            "mean": 0.2420235301413211,
+            "final_round_mean": 0.22726566718968874,
+            "min": 0.0884864330291748,
+            "max": 0.6028860211372375
+          },
+          "actor": {
+            "mean": 1.4590187205467373,
+            "final_round_mean": 1.2676383969374,
+            "min": 0.4630078077316284,
+            "max": 2.7169158458709717
+          },
+          "positive_fraction": {
+            "mean": 0.3743370518997027,
+            "final_round_mean": 0.367335209196123,
+            "min": 0.0625,
+            "max": 1.0
+          },
+          "awr_effective_fraction": {
+            "mean": 0.7589733575554823,
+            "final_round_mean": 0.7758432730139854,
+            "min": 0.0952211320400238,
+            "max": 0.9890727400779724
+          },
+          "preclip_grad_norm": {
+            "mean": 1.5642371464895808,
+            "final_round_mean": 1.54483313113451,
+            "min": 0.49066445231437683,
+            "max": 6.4604644775390625
+          },
+          "clip_applied": {
+            "mean": 0.0006510416666666666,
+            "final_round_mean": 0,
+            "min": 0,
+            "max": 1
+          },
+          "effect": {
+            "mean": 0.0008433214856497972,
+            "final_round_mean": 0.0007680722223521059,
+            "min": 1.283417816466681e-11,
+            "max": 0.0918501615524292
+          },
+          "preference": {
+            "mean": 0.035238028093267024,
+            "final_round_mean": 0.11908742661277454,
+            "min": 0.0,
+            "max": 0.37206506729125977
+          }
+        }
+      },
+      "temporal-AWR-sampled": {
+        "rounds": {
+          "0": {
+            "scores": [
+              40.875,
+              39.8203125,
+              46.3828125
+            ],
+            "mean_score": 42.359375,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 23.03125,
+            "mean_pickups": 0.078125
+          },
+          "3": {
+            "scores": [
+              31.8671875,
+              39.0390625,
+              42.8828125
+            ],
+            "mean_score": 37.9296875,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 21.119791666666668,
+            "mean_pickups": 0.0625
+          },
+          "6": {
+            "scores": [
+              42.5078125,
+              35.21875,
+              47.1640625
+            ],
+            "mean_score": 41.630208333333336,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 22.197916666666668,
+            "mean_pickups": 0.08333333333333333
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 1295,
+          "student_tests": 18,
+          "student_pass": 1,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294803,
+          "actual_return_labels": 73657,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 11,
+          "actual_steps": 73728,
+          "ordinary_steps": 71030,
+          "gate_steps": 1403,
+          "actual_episodes": 3237
+        },
+        "training_seconds": [
+          211.90672179995454,
+          271.8451381000341,
+          211.86546460000682
+        ],
+        "final_greedy": {
+          "mean_score": 34.299479166666664,
+          "successes": 0,
+          "episodes": 192
+        },
+        "three_point_score_auc": 39.962239583333336,
+        "eval_action_entropy": [
+          2.280581391006556,
+          2.278403157905169,
+          2.292633445719724
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.008255894469894227,
+            "final_round_mean": 0.009481657995972151,
+            "min": 0.0002980474673677236,
+            "max": 0.08587056398391724
+          },
+          "factual": {
+            "mean": 0.00525381582279907,
+            "final_round_mean": 0.0024279901417685323,
+            "min": 0.001071746926754713,
+            "max": 0.12199605256319046
+          },
+          "actual_return": {
+            "mean": 0.07502568166243388,
+            "final_round_mean": 0.0736298610712159,
+            "min": 0.007142118643969297,
+            "max": 0.4292662739753723
+          },
+          "value": {
+            "mean": 0.06961305719414668,
+            "final_round_mean": 0.07186970238338593,
+            "min": 0.006324191112071276,
+            "max": 0.43489834666252136
+          },
+          "value_mae": {
+            "mean": 0.24702754029486743,
+            "final_round_mean": 0.24544940357251713,
+            "min": 0.09039319306612015,
+            "max": 0.700833261013031
+          },
+          "actor": {
+            "mean": 2.155393715145894,
+            "final_round_mean": 2.1498915292322636,
+            "min": 1.9681508541107178,
+            "max": 2.5622787475585938
+          },
+          "positive_fraction": {
+            "mean": 0.35995142500259036,
+            "final_round_mean": 0.3545436402103708,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "awr_effective_fraction": {
+            "mean": 0.7653145531116429,
+            "final_round_mean": 0.7401237146016987,
+            "min": 0.0470174103975296,
+            "max": 0.9884411096572876
+          },
+          "preclip_grad_norm": {
+            "mean": 0.9251136573536011,
+            "final_round_mean": 0.9427395721043771,
+            "min": 0.34392300248146057,
+            "max": 4.092451572418213
+          },
+          "clip_applied": {
+            "mean": 0,
+            "final_round_mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "effect": {
+            "mean": 0.001777106175943353,
+            "final_round_mean": 0.0004983485093520366,
+            "min": 7.505107646466058e-12,
+            "max": 0.9625992774963379
+          },
+          "preference": {
+            "mean": 0.1093410787515394,
+            "final_round_mean": 0.008641319038967291,
+            "min": 0.0,
+            "max": 1.0089343786239624
+          }
+        }
+      },
+      "temporal-Qpolicy-sampled": {
+        "rounds": {
+          "0": {
+            "scores": [
+              40.875,
+              39.8203125,
+              46.3828125
+            ],
+            "mean_score": 42.359375,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 23.03125,
+            "mean_pickups": 0.078125
+          },
+          "3": {
+            "scores": [
+              32.484375,
+              60.6796875,
+              32.765625
+            ],
+            "mean_score": 41.9765625,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 24.859375,
+            "mean_pickups": 0.046875
+          },
+          "6": {
+            "scores": [
+              40.703125,
+              48.078125,
+              58.515625
+            ],
+            "mean_score": 49.098958333333336,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 28.21875,
+            "mean_pickups": 0.06770833333333333
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 1812,
+          "student_tests": 18,
+          "student_pass": 1,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294735,
+          "actual_return_labels": 73605,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 5,
+          "actual_steps": 73728,
+          "ordinary_steps": 70573,
+          "gate_steps": 1343,
+          "actual_episodes": 3137
+        },
+        "training_seconds": [
+          258.16332789999433,
+          189.5808780999505,
+          257.7608999000513
+        ],
+        "final_greedy": {
+          "mean_score": 46.859375,
+          "successes": 0,
+          "episodes": 192
+        },
+        "three_point_score_auc": 43.852864583333336,
+        "eval_action_entropy": [
+          0.24288256108167158,
+          0.247423892091713,
+          0.20423394398779504
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.0030218464492893166,
+            "final_round_mean": 0.0037312980024542717,
+            "min": 0.00014950048353057355,
+            "max": 0.08102945983409882
+          },
+          "factual": {
+            "mean": 0.004697190997212096,
+            "final_round_mean": 0.002161101852683108,
+            "min": 0.0005375168984755874,
+            "max": 0.12231596559286118
+          },
+          "actual_return": {
+            "mean": 0.07000503181997272,
+            "final_round_mean": 0.0671028939577809,
+            "min": 0.005705576390028,
+            "max": 0.34603437781333923
+          },
+          "value": {
+            "mean": 0.06718790658507917,
+            "final_round_mean": 0.0670006771166906,
+            "min": 0.007051329594105482,
+            "max": 0.3151971399784088
+          },
+          "value_mae": {
+            "mean": 0.2395274896326656,
+            "final_round_mean": 0.2358106097478109,
+            "min": 0.0862325131893158,
+            "max": 0.6040458679199219
+          },
+          "actor": {
+            "mean": -0.21883640358495565,
+            "final_round_mean": -0.30990527929194894,
+            "min": -0.5830285549163818,
+            "max": 0.06594137847423553
+          },
+          "deploy_expected_q": {
+            "mean": 0.21880899662129297,
+            "final_round_mean": 0.3095914268827376,
+            "min": -0.06657817214727402,
+            "max": 0.5828955173492432
+          },
+          "actor_entropy": {
+            "mean": 0.45202034337108266,
+            "final_round_mean": 0.21587655090964594,
+            "min": 0.001016073627397418,
+            "max": 2.2555909156799316
+          },
+          "preclip_grad_norm": {
+            "mean": 0.7062535919701785,
+            "final_round_mean": 0.8157737206396026,
+            "min": 0.08299592137336731,
+            "max": 8.776151657104492
+          },
+          "clip_applied": {
+            "mean": 0.00043402777777777775,
+            "final_round_mean": 0.0026041666666666665,
+            "min": 0,
+            "max": 1
+          },
+          "effect": {
+            "mean": 0.0005815996566162017,
+            "final_round_mean": 0.0015845202388352837,
+            "min": 2.7551398662506443e-12,
+            "max": 0.3875576853752136
+          },
+          "preference": {
+            "mean": 0.538094201984006,
+            "final_round_mean": 2.372595144280543,
+            "min": 0.0,
+            "max": 11.542240142822266
+          }
+        }
+      },
+      "temporal-Qpolicy-open": {
+        "rounds": {
+          "0": {
+            "scores": [
+              40.875,
+              39.8203125,
+              46.3828125
+            ],
+            "mean_score": 42.359375,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 23.03125,
+            "mean_pickups": 0.078125
+          },
+          "3": {
+            "scores": [
+              32.25,
+              33.0078125,
+              31.046875
+            ],
+            "mean_score": 32.1015625,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 18.276041666666668,
+            "mean_pickups": 0.046875
+          },
+          "6": {
+            "scores": [
+              32.359375,
+              37.484375,
+              32.0546875
+            ],
+            "mean_score": 33.966145833333336,
+            "successes": 0,
+            "episodes": 192,
+            "mean_steps": 20.213541666666668,
+            "mean_pickups": 0.036458333333333336
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 1270,
+          "student_tests": 0,
+          "student_pass": 0,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294782,
+          "actual_return_labels": 73630,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 8,
+          "actual_steps": 73728,
+          "ordinary_steps": 72458,
+          "gate_steps": 0,
+          "actual_episodes": 3332
+        },
+        "training_seconds": [
+          189.50410940003349,
+          159.58983169996645,
+          189.3784620000224
+        ],
+        "final_greedy": {
+          "mean_score": 33.869791666666664,
+          "successes": 0,
+          "episodes": 192
+        },
+        "three_point_score_auc": 35.132161458333336,
+        "eval_action_entropy": [
+          0.1940349734791473,
+          0.22375445295573673,
+          0.6411423554678866
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.0032267282663585523,
+            "final_round_mean": 0.0044880903160446906,
+            "min": 0.0001186214794870466,
+            "max": 0.03850965574383736
+          },
+          "factual": {
+            "mean": 0.004732982511023288,
+            "final_round_mean": 0.0021031897122156806,
+            "min": 0.0008216650458052754,
+            "max": 0.12231596559286118
+          },
+          "actual_return": {
+            "mean": 0.06354541607530943,
+            "final_round_mean": 0.05748493592060792,
+            "min": 0.006715877912938595,
+            "max": 0.38509422540664673
+          },
+          "value": {
+            "mean": 0.06097279656013496,
+            "final_round_mean": 0.05769646893228734,
+            "min": 0.0063295247964560986,
+            "max": 0.38455870747566223
+          },
+          "value_mae": {
+            "mean": 0.227112247139707,
+            "final_round_mean": 0.2170714617726238,
+            "min": 0.08736927807331085,
+            "max": 0.6040458679199219
+          },
+          "actor": {
+            "mean": -0.2427725166031952,
+            "final_round_mean": -0.3682721212389879,
+            "min": -0.6168148517608643,
+            "max": 0.06594137847423553
+          },
+          "deploy_expected_q": {
+            "mean": 0.24296004333088048,
+            "final_round_mean": 0.36951765918638557,
+            "min": -0.06657817214727402,
+            "max": 0.6188715696334839
+          },
+          "actor_entropy": {
+            "mean": 0.6076608837500115,
+            "final_round_mean": 0.5311709649868135,
+            "min": 0.009200630709528923,
+            "max": 2.2555909156799316
+          },
+          "preclip_grad_norm": {
+            "mean": 0.6526106492254056,
+            "final_round_mean": 0.6641230762761552,
+            "min": 0.1001879945397377,
+            "max": 3.885695457458496
+          },
+          "clip_applied": {
+            "mean": 0,
+            "final_round_mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "effect": {
+            "mean": 0.0003345576942056789,
+            "final_round_mean": 0.00035519610512719835,
+            "min": 2.7551398662506443e-12,
+            "max": 0.020946385338902473
+          },
+          "preference": {
+            "mean": 0.0696264173061536,
+            "final_round_mean": 0.05803524858007828,
+            "min": 0.0,
+            "max": 0.27346813678741455
+          }
+        }
+      }
+    },
+    "generic": {
+      "Q-reference": {
+        "rounds": {
+          "0": {
+            "scores": [
+              0.0,
+              0.0625,
+              0.0625
+            ],
+            "mean_score": 0.041666666666666664,
+            "successes": 8,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "3": {
+            "scores": [
+              0.046875,
+              0.0,
+              0.109375
+            ],
+            "mean_score": 0.052083333333333336,
+            "successes": 10,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "6": {
+            "scores": [
+              0.125,
+              0.0625,
+              0.03125
+            ],
+            "mean_score": 0.07291666666666667,
+            "successes": 14,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 252,
+          "student_tests": 18,
+          "student_pass": 5,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294895,
+          "actual_return_labels": 73722,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 12,
+          "actual_steps": 73728,
+          "ordinary_steps": 73044,
+          "gate_steps": 432,
+          "actual_episodes": 12317
+        },
+        "training_seconds": [
+          98.02198260003934,
+          108.52368940002634,
+          97.764694100013
+        ],
+        "final_greedy": {
+          "mean_score": 0.07291666666666667,
+          "successes": 14,
+          "episodes": 192
+        },
+        "three_point_score_auc": 0.0546875,
+        "eval_action_entropy": [
+          1.5529874585089587,
+          0.8599938612075819,
+          1.1856166235912557
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.010876837394296976,
+            "final_round_mean": 0.007506417368100908,
+            "min": 0.0003126962692476809,
+            "max": 0.16531382501125336
+          },
+          "factual": {
+            "mean": 0.010287478244916,
+            "final_round_mean": 0.007417324938008581,
+            "min": 0.002041975036263466,
+            "max": 0.11882133036851883
+          },
+          "actual_return": {
+            "mean": 0.050284782686453075,
+            "final_round_mean": 0.039969459941858076,
+            "min": 0.0025118691846728325,
+            "max": 0.4111623167991638
+          },
+          "preclip_grad_norm": {
+            "mean": 0.1106282363624713,
+            "final_round_mean": 0.12371820870612282,
+            "min": 0.03130393475294113,
+            "max": 0.46993952989578247
+          },
+          "clip_applied": {
+            "mean": 0,
+            "final_round_mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "effect": {
+            "mean": 0.00032467682536527784,
+            "final_round_mean": 0.00014499669262933406,
+            "min": 5.276223902228594e-12,
+            "max": 0.044744111597537994
+          },
+          "preference": {
+            "mean": 0.03690219839983103,
+            "final_round_mean": 0.036338155545915164,
+            "min": 0.005125727038830519,
+            "max": 0.13318823277950287
+          }
+        }
+      },
+      "temporal-AWR": {
+        "rounds": {
+          "0": {
+            "scores": [
+              0.0,
+              0.03125,
+              0.0
+            ],
+            "mean_score": 0.010416666666666666,
+            "successes": 2,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "3": {
+            "scores": [
+              0.0,
+              0.0625,
+              0.0
+            ],
+            "mean_score": 0.020833333333333332,
+            "successes": 4,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "6": {
+            "scores": [
+              0.0,
+              0.0625,
+              0.0
+            ],
+            "mean_score": 0.020833333333333332,
+            "successes": 4,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 276,
+          "student_tests": 18,
+          "student_pass": 0,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294894,
+          "actual_return_labels": 73722,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 5,
+          "actual_steps": 73728,
+          "ordinary_steps": 73020,
+          "gate_steps": 432,
+          "actual_episodes": 12313
+        },
+        "training_seconds": [
+          159.06306960002985,
+          194.78809239997645,
+          158.80256139999256
+        ],
+        "final_greedy": {
+          "mean_score": 0.020833333333333332,
+          "successes": 4,
+          "episodes": 192
+        },
+        "three_point_score_auc": 0.018229166666666668,
+        "eval_action_entropy": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.011160144777534242,
+            "final_round_mean": 0.007308091983531995,
+            "min": 0.000477366877021268,
+            "max": 0.1573173850774765
+          },
+          "factual": {
+            "mean": 0.009745513704350136,
+            "final_round_mean": 0.00666777531690362,
+            "min": 0.0014605787582695484,
+            "max": 0.12607909739017487
+          },
+          "actual_return": {
+            "mean": 0.04307116886116091,
+            "final_round_mean": 0.03203645738358318,
+            "min": 0.0014350444544106722,
+            "max": 0.27092763781547546
+          },
+          "value": {
+            "mean": 0.0395421516511255,
+            "final_round_mean": 0.03050941906682662,
+            "min": 0.0012683095410466194,
+            "max": 0.2797779142856598
+          },
+          "value_mae": {
+            "mean": 0.15113854638588642,
+            "final_round_mean": 0.12907109193717284,
+            "min": 0.041210468858480453,
+            "max": 0.7317211627960205
+          },
+          "actor": {
+            "mean": 1.138753104405219,
+            "final_round_mean": 1.0119675989650811,
+            "min": 0.42103809118270874,
+            "max": 1.764684796333313
+          },
+          "positive_fraction": {
+            "mean": 0.349141890748999,
+            "final_round_mean": 0.37544102819326025,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "awr_effective_fraction": {
+            "mean": 0.8520960249265449,
+            "final_round_mean": 0.8848128323443234,
+            "min": 0.6390315890312195,
+            "max": 0.9977704286575317
+          },
+          "preclip_grad_norm": {
+            "mean": 0.9034243985984681,
+            "final_round_mean": 0.8447512721953293,
+            "min": 0.16175760328769684,
+            "max": 4.7545623779296875
+          },
+          "clip_applied": {
+            "mean": 0,
+            "final_round_mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "effect": {
+            "mean": 0.0013105919751328062,
+            "final_round_mean": 0.0004008541721054304,
+            "min": 1.5987211554602254e-14,
+            "max": 0.17913863062858582
+          },
+          "preference": {
+            "mean": 0.1405426074795994,
+            "final_round_mean": 0.09483051319451381,
+            "min": 0.0,
+            "max": 1.1712985038757324
+          }
+        }
+      },
+      "temporal-AWR-sampled": {
+        "rounds": {
+          "0": {
+            "scores": [
+              0.015625,
+              0.0625,
+              0.125
+            ],
+            "mean_score": 0.06770833333333333,
+            "successes": 13,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "3": {
+            "scores": [
+              0.046875,
+              0.09375,
+              0.078125
+            ],
+            "mean_score": 0.07291666666666667,
+            "successes": 14,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "6": {
+            "scores": [
+              0.046875,
+              0.09375,
+              0.09375
+            ],
+            "mean_score": 0.078125,
+            "successes": 15,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 220,
+          "student_tests": 18,
+          "student_pass": 2,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294890,
+          "actual_return_labels": 73720,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 9,
+          "actual_steps": 73728,
+          "ordinary_steps": 73076,
+          "gate_steps": 432,
+          "actual_episodes": 12322
+        },
+        "training_seconds": [
+          197.1741170999594,
+          251.39847230000305,
+          197.1483541999769
+        ],
+        "final_greedy": {
+          "mean_score": 0.057291666666666664,
+          "successes": 11,
+          "episodes": 192
+        },
+        "three_point_score_auc": 0.07291666666666667,
+        "eval_action_entropy": [
+          1.6072182995076236,
+          1.6027447641995034,
+          1.6040159130257083
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.013015843476371932,
+            "final_round_mean": 0.00878808008269516,
+            "min": 0.0005818027420900762,
+            "max": 0.14861316978931427
+          },
+          "factual": {
+            "mean": 0.011425250194153906,
+            "final_round_mean": 0.008800008406372703,
+            "min": 0.002316781086847186,
+            "max": 0.15387336909770966
+          },
+          "actual_return": {
+            "mean": 0.05212298774874095,
+            "final_round_mean": 0.04579194330411459,
+            "min": 0.0028157064225524664,
+            "max": 0.31463533639907837
+          },
+          "value": {
+            "mean": 0.04834005974008607,
+            "final_round_mean": 0.044172609614785564,
+            "min": 0.0022554746828973293,
+            "max": 0.40967971086502075
+          },
+          "value_mae": {
+            "mean": 0.17481027969107446,
+            "final_round_mean": 0.17199799485388212,
+            "min": 0.05535387247800827,
+            "max": 0.8612453937530518
+          },
+          "actor": {
+            "mean": 1.6075668662993445,
+            "final_round_mean": 1.6076605361886322,
+            "min": 1.5376778841018677,
+            "max": 1.6837410926818848
+          },
+          "positive_fraction": {
+            "mean": 0.334715236232215,
+            "final_round_mean": 0.3663802608304347,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "awr_effective_fraction": {
+            "mean": 0.8301804954988055,
+            "final_round_mean": 0.8506983158489069,
+            "min": 0.6551406383514404,
+            "max": 0.9961538910865784
+          },
+          "preclip_grad_norm": {
+            "mean": 0.6654292545281351,
+            "final_round_mean": 0.6036279769032262,
+            "min": 0.20444059371948242,
+            "max": 4.272347927093506
+          },
+          "clip_applied": {
+            "mean": 0,
+            "final_round_mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "effect": {
+            "mean": 0.0008001967727849821,
+            "final_round_mean": 0.0005020130145521959,
+            "min": 9.596323735650003e-12,
+            "max": 0.649284839630127
+          },
+          "preference": {
+            "mean": 0.07525311419804995,
+            "final_round_mean": 0.0620886260488381,
+            "min": 0.0,
+            "max": 0.6391556262969971
+          }
+        }
+      },
+      "temporal-Qpolicy-sampled": {
+        "rounds": {
+          "0": {
+            "scores": [
+              0.015625,
+              0.0625,
+              0.125
+            ],
+            "mean_score": 0.06770833333333333,
+            "successes": 13,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "3": {
+            "scores": [
+              0.03125,
+              0.015625,
+              0.0
+            ],
+            "mean_score": 0.015625,
+            "successes": 3,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "6": {
+            "scores": [
+              0.046875,
+              0.125,
+              0.0625
+            ],
+            "mean_score": 0.078125,
+            "successes": 15,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 256,
+          "student_tests": 18,
+          "student_pass": 6,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294906,
+          "actual_return_labels": 73726,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 7,
+          "actual_steps": 73728,
+          "ordinary_steps": 73040,
+          "gate_steps": 432,
+          "actual_episodes": 12317
+        },
+        "training_seconds": [
+          233.8290784000419,
+          215.3787364999589,
+          232.83200380005292
+        ],
+        "final_greedy": {
+          "mean_score": 0.046875,
+          "successes": 9,
+          "episodes": 192
+        },
+        "three_point_score_auc": 0.044270833333333336,
+        "eval_action_entropy": [
+          0.9598985269596744,
+          1.3592121940994863,
+          0.12156304158490337
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.010567215093765804,
+            "final_round_mean": 0.007598286724411689,
+            "min": 0.00037414359394460917,
+            "max": 0.15849116444587708
+          },
+          "factual": {
+            "mean": 0.010334470964203825,
+            "final_round_mean": 0.007709688880519631,
+            "min": 0.0020993289072066545,
+            "max": 0.15387336909770966
+          },
+          "actual_return": {
+            "mean": 0.04580998544558194,
+            "final_round_mean": 0.03875047382280172,
+            "min": 0.0022392519749701023,
+            "max": 0.31463533639907837
+          },
+          "value": {
+            "mean": 0.04328129881736863,
+            "final_round_mean": 0.03871207141310151,
+            "min": 0.0018080174922943115,
+            "max": 0.40967971086502075
+          },
+          "value_mae": {
+            "mean": 0.1612940789151859,
+            "final_round_mean": 0.15038880441958705,
+            "min": 0.04494982212781906,
+            "max": 0.8612453937530518
+          },
+          "actor": {
+            "mean": -0.5309254127823491,
+            "final_round_mean": -0.6258657211825872,
+            "min": -0.849046528339386,
+            "max": 0.038072023540735245
+          },
+          "deploy_expected_q": {
+            "mean": 0.5310637238779035,
+            "final_round_mean": 0.626048488697658,
+            "min": -0.041199587285518646,
+            "max": 0.8489076495170593
+          },
+          "actor_entropy": {
+            "mean": 0.7049229819143269,
+            "final_round_mean": 0.6229982260653438,
+            "min": 0.023870712146162987,
+            "max": 1.6073459386825562
+          },
+          "preclip_grad_norm": {
+            "mean": 0.38418518343112534,
+            "final_round_mean": 0.3921820219256915,
+            "min": 0.08256550878286362,
+            "max": 4.229796409606934
+          },
+          "clip_applied": {
+            "mean": 0,
+            "final_round_mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "effect": {
+            "mean": 0.0002631779844143415,
+            "final_round_mean": 0.00028472790239648704,
+            "min": 1.7763568394002505e-13,
+            "max": 0.013313042931258678
+          },
+          "preference": {
+            "mean": 0.16048294277794006,
+            "final_round_mean": 0.12934212641903287,
+            "min": 3.2349780667573214e-05,
+            "max": 0.6977238059043884
+          }
+        }
+      },
+      "temporal-Qpolicy-open": {
+        "rounds": {
+          "0": {
+            "scores": [
+              0.015625,
+              0.0625,
+              0.125
+            ],
+            "mean_score": 0.06770833333333333,
+            "successes": 13,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "3": {
+            "scores": [
+              0.03125,
+              0.03125,
+              0.03125
+            ],
+            "mean_score": 0.03125,
+            "successes": 6,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          },
+          "6": {
+            "scores": [
+              0.0,
+              0.0,
+              0.015625
+            ],
+            "mean_score": 0.005208333333333333,
+            "successes": 1,
+            "episodes": 192,
+            "mean_steps": 6.0,
+            "mean_pickups": 0
+          }
+        },
+        "counts": {
+          "real_trials": 72,
+          "trial_steps": 268,
+          "student_tests": 0,
+          "student_pass": 0,
+          "sleep_updates": 144,
+          "ordinary_updates": 4464,
+          "reward_packets": 73728,
+          "fact_labels": 294906,
+          "actual_return_labels": 73726,
+          "effect_pairs": 18,
+          "effect_negative_or_zero": 9,
+          "actual_steps": 73728,
+          "ordinary_steps": 73460,
+          "gate_steps": 0,
+          "actual_episodes": 12315
+        },
+        "training_seconds": [
+          220.95739819997107,
+          140.78866910000215,
+          220.41959929998848
+        ],
+        "final_greedy": {
+          "mean_score": 0.0,
+          "successes": 0,
+          "episodes": 192
+        },
+        "three_point_score_auc": 0.033854166666666664,
+        "eval_action_entropy": [
+          0.27177738768527704,
+          0.12002015196821979,
+          0.7007783460337281
+        ],
+        "optimizer_diagnostics": {
+          "td": {
+            "mean": 0.010634613207590368,
+            "final_round_mean": 0.00764973088644183,
+            "min": 0.0003895152476616204,
+            "max": 0.15849116444587708
+          },
+          "factual": {
+            "mean": 0.010603031902772071,
+            "final_round_mean": 0.0077468421992913745,
+            "min": 0.0022633271291851997,
+            "max": 0.15387336909770966
+          },
+          "actual_return": {
+            "mean": 0.047655915956966055,
+            "final_round_mean": 0.039204194635810076,
+            "min": 0.0021316958591341972,
+            "max": 0.31463533639907837
+          },
+          "value": {
+            "mean": 0.04483120160714154,
+            "final_round_mean": 0.038602837583918394,
+            "min": 0.0025057215243577957,
+            "max": 0.40967971086502075
+          },
+          "value_mae": {
+            "mean": 0.16622936356725404,
+            "final_round_mean": 0.15172209022663688,
+            "min": 0.05339394509792328,
+            "max": 0.8612453937530518
+          },
+          "actor": {
+            "mean": -0.5401402989296192,
+            "final_round_mean": -0.642780861312834,
+            "min": -0.863569438457489,
+            "max": 0.038072023540735245
+          },
+          "deploy_expected_q": {
+            "mean": 0.5402793646098871,
+            "final_round_mean": 0.6418087425020834,
+            "min": -0.041199587285518646,
+            "max": 0.8556110858917236
+          },
+          "actor_entropy": {
+            "mean": 0.8613812881489543,
+            "final_round_mean": 0.5003214712584546,
+            "min": 0.037024304270744324,
+            "max": 1.6073459386825562
+          },
+          "preclip_grad_norm": {
+            "mean": 0.3989742995569638,
+            "final_round_mean": 0.4206442155894668,
+            "min": 0.08807302266359329,
+            "max": 4.229796409606934
+          },
+          "clip_applied": {
+            "mean": 0,
+            "final_round_mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "effect": {
+            "mean": 0.00035479239418065674,
+            "final_round_mean": 0.0003397480347077637,
+            "min": 9.661715871800425e-12,
+            "max": 0.23263190686702728
+          },
+          "preference": {
+            "mean": 0.06756036262265752,
+            "final_round_mean": 0.0010481802470773498,
+            "min": 2.0572844732669182e-05,
+            "max": 0.5236973762512207
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "pursuit": {
+      "sampling_alignment": {
+        "a": "temporal-AWR-sampled",
+        "b": "temporal-AWR",
+        "paired_final": [
+          12.109375,
+          7.3046875,
+          16.125
+        ],
+        "mean_final": 11.846354166666666,
+        "paired_change": [
+          1.84375,
+          -3.734375,
+          1.1796875
+        ],
+        "mean_change": -0.23697916666666666
+      },
+      "objective_alignment": {
+        "a": "temporal-Qpolicy-sampled",
+        "b": "temporal-AWR-sampled",
+        "paired_final": [
+          -1.8046875,
+          12.859375,
+          11.3515625
+        ],
+        "mean_final": 7.46875,
+        "paired_change": [
+          -1.8046875,
+          12.859375,
+          11.3515625
+        ],
+        "mean_change": 7.46875
+      },
+      "remove_second_veto": {
+        "a": "temporal-Qpolicy-open",
+        "b": "temporal-Qpolicy-sampled",
+        "paired_final": [
+          -8.34375,
+          -10.59375,
+          -26.4609375
+        ],
+        "mean_final": -15.1328125,
+        "paired_change": [
+          -8.34375,
+          -10.59375,
+          -26.4609375
+        ],
+        "mean_change": -15.1328125
+      },
+      "open_vs_original_Q": {
+        "a": "temporal-Qpolicy-open",
+        "b": "Q-reference",
+        "paired_final": [
+          -27.8984375,
+          -23.921875,
+          -34.984375
+        ],
+        "mean_final": -28.934895833333332,
+        "paired_change": [
+          -36.859375,
+          -15.484375,
+          -53.6875
+        ],
+        "mean_change": -35.34375
+      }
+    },
+    "generic": {
+      "sampling_alignment": {
+        "a": "temporal-AWR-sampled",
+        "b": "temporal-AWR",
+        "paired_final": [
+          0.046875,
+          0.03125,
+          0.09375
+        ],
+        "mean_final": 0.057291666666666664,
+        "paired_change": [
+          0.03125,
+          0.0,
+          -0.03125
+        ],
+        "mean_change": 0.0
+      },
+      "objective_alignment": {
+        "a": "temporal-Qpolicy-sampled",
+        "b": "temporal-AWR-sampled",
+        "paired_final": [
+          0.0,
+          0.03125,
+          -0.03125
+        ],
+        "mean_final": 0.0,
+        "paired_change": [
+          0.0,
+          0.03125,
+          -0.03125
+        ],
+        "mean_change": 0.0
+      },
+      "remove_second_veto": {
+        "a": "temporal-Qpolicy-open",
+        "b": "temporal-Qpolicy-sampled",
+        "paired_final": [
+          -0.046875,
+          -0.125,
+          -0.046875
+        ],
+        "mean_final": -0.07291666666666667,
+        "paired_change": [
+          -0.046875,
+          -0.125,
+          -0.046875
+        ],
+        "mean_change": -0.07291666666666667
+      },
+      "open_vs_original_Q": {
+        "a": "temporal-Qpolicy-open",
+        "b": "Q-reference",
+        "paired_final": [
+          -0.125,
+          -0.0625,
+          -0.015625
+        ],
+        "mean_final": -0.06770833333333333,
+        "paired_change": [
+          -0.140625,
+          -0.0625,
+          -0.078125
+        ],
+        "mean_change": -0.09375
+      }
+    }
+  },
+  "caveats": [
+    "Three independent training seeds, descriptive comparisons only.",
+    "Reward-only mechanism comparison, not F0 or reward/punishment comparison.",
+    "New four groups are parameter matched; original Q reference is smaller.",
+    "Three-point AUC is a coarse score integral, not a dense learning curve.",
+    "Qpolicy uses expected-policy squared TD and expected-Q actor loss; remaining Huber V is auxiliary, not an action label.",
+    "Primary outcomes use each actual deployed policy; initial outcomes separate sampling changes from learning gains.",
+    "Open-vs-gated includes reallocation of removed gate/duplicate-candidate cost to ordinary learning."
+  ]
+}

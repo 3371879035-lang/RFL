@@ -1,0 +1,32 @@
+{
+  "version": "284-chase-port",
+  "arms": [
+    "pooled_rehearsal",
+    "random_rehearsal",
+    "informed_rehearsal"
+  ],
+  "seeds": [
+    28474700,
+    28474701,
+    28474702,
+    28474703
+  ],
+  "workers": 4,
+  "regions": [
+    "train",
+    "held",
+    "held",
+    "train"
+  ],
+  "ordinary": 8,
+  "early": 4,
+  "early_diagnostic": 2,
+  "alternatives": 4,
+  "max_rehearsals": 2,
+  "validation": 8,
+  "held_each": 8,
+  "steps_per_execution": 128,
+  "max_steps": 196608,
+  "fit_updates": 0,
+  "note": "New independent adapter exercise only; same portable code as Dispatch, frozen common local-observation policy, two real criteria (alive at 128; collected). No old assessment is rerun, no score comparison with V283's policy."
+}

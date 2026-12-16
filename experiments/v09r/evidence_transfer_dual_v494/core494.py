@@ -1,0 +1,197 @@
+"""Only public episodes, operation tokens and budget are passed to the model."""
+from plant494 import *
+from collections import Counter
+import functools,copy
+K=16
+MAXQ=16
+BUD=84
+# clause is 19 numbers: 4+8+2+4+1
+DOP=38
+BASE=2*DOP+7
+X=BASE+18
+# 38 operation, 4 summary, 14*(8 state + 3 actions + tick mask), 12 event facts, paid and age
+WID=38+4+168+12+2
+def dense(x,w,k):
+ return x@w[k+'.weight'].T+w[k+'.bias']
+def relu(x):return np.maximum(x,0)
+def head(w,m,x):
+ a=relu(dense(relu(dense(m,w,'ev.0')),w,'ev.2'))
+ b=relu(dense(relu(dense(x,w,'op.0')),w,'op.2'))
+ k,v=np.split(dense(a,w,'kv'),2,axis=-1)
+ z=(dense(b,w,'query')@k.T)/12
+ z[:,m[:,41]==0]=-1e4
+ p=np.exp(z-z.max(1,keepdims=True));u=(p/p.sum(1,keepdims=True))@v
+ raw=dense(relu(dense(relu(dense(np.concatenate((u,b,u*b),1),w,'mix.0')),w,'mix.2')),w,'mix.4')
+ # exact centered representation, probabilities bounded by a single positive radial rescaling
+ g=raw[:,11:14].mean(0);mu=prob(g[0])
+ d=prob(raw[:,2]);d-=d.mean()
+ alpha=min(1.,mu/max(1e-6,-d.min()),(1-mu)/max(1e-6,d.max()))
+ p=np.clip(mu+alpha*d,1e-6,1-1e-6);raw[:,2]=np.log(p/(1-p))
+ raw[:,9:11]+=g[1:]-raw[:,9:11].mean(0)
+ return raw[:,:11]
+def prob(a,temp=1.):return 1/(1+np.exp(-np.clip(a/temp,-30,30)))
+@functools.lru_cache(5)
+def load(name):
+ if not name:return None
+ with np.load(D/(name+'.npz')) as w:return dict(w)
+scale=np.array([10,3,6,8,4,14,15,4],'f')
+eye4=np.eye(4,dtype='f').tolist();eye8=np.eye(8,dtype='f').tolist()
+@functools.lru_cache(8000)
+def code(q):
+ result=[]
+ for a,j,lo,hi,b in q:
+  result.extend([*eye4[a],*eye8[j],max(-1,lo/scale[j]),min(1,hi/scale[j]),*eye4[b],1])
+ return result+[0]*(DOP-len(result))
+def replay(q,f):
+ return tuple(step(q,s,r) for s,r in zip(f['state'],f['request']))
+def edits(f,parent):
+ # propose around observed states. keep distinct subsequent programs, stratify by first changed action.
+ if len(parent)>=2:return []
+ S=np.array(f['state']);med=np.median(S,axis=0).astype(int)
+ heat=int(S[0,0])+2
+ groups={};seen=set()
+ for j,c in [(0,heat),(0,int(med[0])),(3,int(med[3])),(2,int(med[2])),(5,int(med[5])),(4,int(med[4]))]:
+  for h,(s,r,b) in enumerate(zip(S,f['request'],f['submitted'])):
+   a=( -100,c) if s[j]<=c else (c+1,100)
+   for d in range(4):
+    if d==b:continue
+    q=parent+((r,j,*a,d),)
+    if q in seen:continue
+    seen.add(q)
+    t=next((i for i,(o,v) in enumerate(zip(f['submitted'],replay(q,f))) if o!=v),-1)
+    if t>=0:groups.setdefault((t,d),[]).append(q)
+ # publicly determined, no seed/law-dependent handle
+ rng=random.Random(W.seed('edit',tuple(f['request']),tuple(f['submitted'])))
+ groups=list(groups.values());rng.shuffle(groups)
+ for g in groups:rng.shuffle(g)
+ return [g[i] for i in range(max((len(g) for g in groups),default=0)) for g in groups if i<len(g)]
+def token(q,f,paid):
+ y=f['bit'];n=len(f['state']);s=np.array(f['state'],'f')/scale
+ u=np.zeros((14,12),'f');u[:n,:8]=s
+ u[:n,8:11]=np.array([f['request'],f['submitted'],f['executed']]).T/3;u[:n,11]=1
+ counts=np.bincount(f['request'],minlength=4)/14
+ return np.array([*code(q),y&1,y>>1,len(f['hits'])/14,n/14,*u.ravel(),*s.mean(0),*counts,paid,0],'f')
+def history(M,j,hidden=False):
+ m=np.zeros((K,WID),'f')
+ for k,(e,u) in enumerate(M[-K:]):
+  m[k]=u;m[k,-1]=(j-e)/8
+ if hidden:m[:,42:222]=0
+ return m
+def rel(Q,f):
+ u=f['submitted'];a=f['request'];s=f['state'];n=len(a);out=[]
+ for q in Q:
+  b=replay(q,f)
+  diff=[i for i in range(n) if b[i]!=u[i]]
+  new=[i for i in diff if b[i]!=a[i]];cancel=[i for i in diff if b[i]==a[i]]
+  kept=sum(u[i]==b[i]!=a[i] for i in range(n))
+  t=diff[0] if diff else n-1
+  out.append([len(diff)/14,len(new)/14,len(cancel)/14,kept/14,t/14,*eye4[b[t]],*eye4[u[t]],s[t][0]/10,s[t][2]/6,s[t][3]/8,sum(x-y for x,y in zip(b,u))/42,int(bool(diff))])
+ return np.array(out,'f')
+class State:
+ def __init__(self,j,M,name,ab='full'):
+  self.M=M.copy();self.j=j;self.name=name;self.ab=ab;self.plan=();self.right=True
+  self.left=BUD;self.use={};self.log=[];self.pool=[];self.last=None;self.loss=0
+ def clone(self):
+  s=copy.copy(self)
+  for key in ('M','pool','use','log'):setattr(s,key,getattr(self,key).copy())
+  return s
+ def menu(self):
+  return list(dict.fromkeys([self.plan,(),*reversed(self.use),*self.pool]))[:MAXQ]
+ def stats(self,q):
+  n,s=self.use.get(q,(0,0));return n/6,s/max(1,n)
+ def query(self,Q,h):
+  x=np.array([[*code(q),*code(self.plan),h/BUD,q==self.plan,*self.stats(q),*self.stats(self.plan),self.right] for q in Q],'f')
+  return np.c_[x,rel(Q,self.last)]
+ def estimate(self,Q,h):
+  w=load(self.name);x=self.query(Q,h);m=history(self.M,self.j)
+  out=head(w,m,x)
+  if self.ab=='masked':
+   m[:,42:222]=0;x[:,BASE:]=0;alt=head(w,m,x)
+   for k,q in enumerate(Q):
+    if q not in self.use:out[k]=alt[k]
+  return out
+ def choose(self):
+  if not self.log:return (),False
+  Q=self.menu()
+  if len(Q)<2 or self.left<5:return self.plan,False
+  if not self.name:
+   k=len(self.log)
+   if self.last['bit']!=3:
+    return next((q for q in Q if q not in self.use),Q[1]),self.right and self.left>=28 and k%3==0
+   return self.plan,False
+  p=self.estimate(Q,self.left);v=p[:,9:11].copy()
+  v[0]=[0,-np.inf];v[p[:,2]<p[0,2],0]=-np.inf
+  if not self.right or self.left<28 or self.ab=='direct':v[:,1]=-np.inf
+  k,b=divmod(int(v.argmax()),2)
+  return Q[k],bool(b)
+ def observe(self,q,v,paid):
+  n=len(v['request']);self.left-=n;assert self.left>=0
+  self.log.append((q,v,paid));self.loss+=int(v['bit'] is not None and v['bit']!=3)
+  if not paid:self.plan=q
+  if v['bit'] is None:return
+  cnt,wins=self.use.get(q,(0,0));self.use[q]=cnt+1,wins+int(v['bit']==3)
+  self.M.append((self.j,token(q,v,paid)));self.last=v
+  if self.left>=5 and len(q)<2 and (not self.pool or v['bit']!=3) and cnt<2:
+   self.pool=list(dict.fromkeys(edits(v,q)[:12]+self.pool))[:32]
+def act(c,s,q,paid,t):
+ sp=task(*c[:2],t,c[2])
+ if paid:
+  assert s.right and s.left>=28 and q!=s.plan
+  s.right=False
+ for a in ([q,s.plan] if paid else [q]):s.observe(a,play(sp,a,s.left),paid)
+def continuation(c,s,q,paid,t,h):
+ z=s.clone();z.left=h;z.loss=0
+ act(c,z,q,paid,t)
+ while z.left:
+  t+=1;act(c,z,*z.choose(),t)
+ return z.loss
+def labels(c,Q,t):
+ sp=task(*c[:2],t,c[2]);cache={}
+ def get(q):
+  if q not in cache:cache[q]=play(sp,q)
+  return cache[q]
+ def diff(z,v):return any(a!=b for a,b in zip(z['executed'],v['executed']))
+ o=get(());out=[]
+ for q in Q:
+  v=get(q);y=v['bit']
+  f=[-1]*4
+  if len(q)==2:
+   a=get(q[:1]);b=get(q[1:])
+   f=[int(bool(a['bit']&~o['bit']) and a['bit']!=3),int(diff(b,o)),int(diff(v,a) and diff(v,b)),int(y==3 and a['bit']!=3 and b['bit']!=3)]
+  out.append([y&1,y>>1,int(y==3),int(diff(v,o)),int(bool(y&~o['bit'])) if o['bit']!=3 else -1,*f])
+ return np.array(out,'f'),sum(len(v['state']) for v in cache.values())
+def supervise(c,s,p,offset):
+ Q=p['Q'];h=p['h'];z=s.clone();z.plan=Q[0]
+ rng=random.Random(W.seed(c[:2],offset,'compare'))
+ js=[0,*rng.sample(p['free'],2)];ys=[];loss=[];steps=0
+ for k in range(8):
+  a,n=labels(c,Q,offset+k);ys.append(a);steps+=n
+ for k in range(2):
+  t=offset+100+k*200
+  u=[continuation(c,z,Q[b],False,t,h) for b in js]
+  if z.right and h>=28:u+=[continuation(c,z,Q[b],True,t,h) for b in js[1:]]
+  steps+=h*len(u);loss.append(u)
+ p.update(y=np.array(ys),js=js,losses=loss,steps=steps)
+def simulate(row):
+ r,name,train,ab=row
+ seq=native.schedule(r,'flow',8,.225 if train or r%2==0 else .4)
+ M=[];saves=[];blocks=[];rng=random.Random(W.seed('sampling',r))
+ for j,z in enumerate(seq):
+  c=r,j,z;s=State(j,M,name,ab);t=0;points={}
+  while s.left:
+   q,pay=s.choose();t+=1;p=None
+   if train and s.log and s.left>=28 and not pay:
+    Q=s.menu();free=[k for k,u in enumerate(Q) if u not in s.use and u!=q]
+    if len(free)>=2:
+     h=s.left-14;p=dict(pre=history(s.M,j),x=s.query(Q,h),h=h,free=free,Q=Q,a=q,j=j,t=t)
+   act(c,s,q,pay,t)
+   if p:
+    cat='entry' if len(s.log)==2 else ('combo' if len(q)==2 else ('win' if s.last['bit']==3 else 'fail'))
+    p.update(cat=cat,post=history(s.M,j),xpost=np.c_[p['x'][:,:BASE],rel(Q,s.last)])
+    points.setdefault(cat,[]).append((c,s.clone(),p))
+  M=s.M;blocks.append(dict(plan=s.plan,log=s.log,loss=s.loss,nmem=len(M)))
+  if points:saves.append(rng.choice([rng.choice(g) for g in points.values()]))
+ pts=[]
+ for k,(c,s,p) in enumerate(rng.sample(saves,min(len(saves),4))):
+  supervise(c,s,p,1000+1000*k);pts.append(p)
+ return dict(r=r,name=name,ab=ab,blocks=blocks,pts=pts)

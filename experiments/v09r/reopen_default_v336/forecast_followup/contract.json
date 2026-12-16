@@ -1,0 +1,57 @@
+{
+  "question": "Can a learner correct its own post-selection optimism using anticipatory forecasts and completed practice contrasts, rather than vetoing everything?",
+  "timing": "Exploratory follow-up motivated by V336 outcomes. Freeze before second bank. V336 held never used as data for any fit. No testing multiple margins or choosing a model after the second bank.",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 33682000,
+  "banks": {
+    "panel": [
+      47600000,
+      8
+    ],
+    "held": [
+      47700000,
+      64
+    ]
+  },
+  "share": "Only same source's active-paid V336 48 triples per source; no transfer from random arm or peers of this phase, no extra training interaction. Original conditional readout's already declared historical prior unchanged.",
+  "fit": "Reconstruct V336 pre-answer active pair forecasts in historical order, using only archive+earlier active answers. Outcome targets strict signed O-K and N-K. Fit two separate ridge residuals beta with penalty 4. Bias-only uses intercept; score-only [1,tanh(d_aK/rms),tanh(d_ab/rms)]; conditional adds indicators raw Borda proposed self or K. Scales from these own recorded forecasts. Predict raw d_aK + learned residual, choose largest of K=0/O/N tie order O,K,N. Neither a ban nor a one-way safety filter: K may change to O/N. Do not confuse selection indicators with new external evidence.",
+  "arms": [
+    "base",
+    "incumbent",
+    "closed",
+    "veto",
+    "alt",
+    "raw",
+    "direct",
+    "bias",
+    "scores",
+    "conditional"
+  ],
+  "primary": [
+    "raw",
+    "direct",
+    "bias",
+    "scores",
+    "conditional",
+    "veto"
+  ],
+  "retention": "Conditional is the sole new online adoption candidate: 24 separate panel tasks per source against the actual V336 active-cohort retained whole policy, then execute the selected whole on held. This is not adoption for every other comparator.",
+  "measures": "Whole task masks, K/O/N frequency and reactivation vs veto, rescued and lost both against K, actual helpful and harmful defaults kept/undone, signed-contrast mean predicted vs measured on selected cases, blind matched option frequencies within source/clock/K/O. Retain negative results. The two fresh banks are not paired with V336.",
+  "budget": {
+    "new_training_rollouts": 0,
+    "panel_roots": 192,
+    "held_roots": 1536,
+    "max_episodes": 17280,
+    "max_steps": 241920,
+    "parallel": 4
+  }
+}

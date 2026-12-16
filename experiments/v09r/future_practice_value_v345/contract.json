@@ -1,0 +1,66 @@
+{
+  "version": 345,
+  "question": "Does choosing a paid experience for the improvement it could make on other openings, rather than the rescue it predicts on this case, improve independent downstream decisions?",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 6,
+  "seed": 34523700,
+  "stride": 20000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "banks": {
+    "memory": [
+      103000000,
+      128
+    ],
+    "practice": [
+      103100000,
+      768
+    ],
+    "whole": [
+      103200000,
+      128
+    ],
+    "held": [
+      103300000,
+      384
+    ],
+    "probe": [
+      103400000,
+      128
+    ],
+    "witness": [
+      103500000,
+      192
+    ]
+  },
+  "ridge": 24,
+  "components": 14,
+  "blind_fraction": 0.5,
+  "stages": [
+    0,
+    768,
+    1536,
+    2304
+  ],
+  "max_physical_episodes": 180000,
+  "max_physical_steps": 2520000,
+  "base": "B=unchanged V341 system; the first trial is frozen V343 D even where not deployed; incumbent is the actually retained V344 F, including its V343/B fallback. All arms start with the same V344 common opening prior and trained full-trajectory seeker. No old held rows loaded.",
+  "practice": "Fresh common archive, four actually completed alternatives per root including B. All arms fit the identical policy readout on all archive outcomes. Each practice root buys B and first, learns first once. One half are preassigned ordinary uniform extra actions BEFORE the two returns; if no unresolved goal and not preassigned there is NO extra trial and no investigation. Else max one additional trial per arm. On eligible cases the other half choose by A=future named rescue minus lost goal, C=count of future decisions changed, F=V344 immediate safe-rescue seeker, U=uniform. All choices made before opening any additional branch. Same random allocation and uniform fallback across arms. Outcome traces used by actual learners only if paid.",
+  "study": "For each prospective second action trial, integrate the frozen trajectory seeker's probabilities of its four possible outcomes. Virtually apply the same single-observation update as the actual opening-only policy. Measure what subsequent decisions would earn on earlier, disjoint, fully practiced openings by those cases' real consequences (A), or how many would change (C). Evaluate each strategy's 3/4 vs 1/4 proposal distribution including its precise inverse propensity weights. True ties favor F then lower move; no fabricated outcome installed. B scores zero, no threshold tuning.",
+  "sampling": "Log all root types. On eligible cases favored alternatives have inclusion p=.75 or .25; U .5; on ineligible blind ordinary cases either alternate has unconditional p=.25. Actual additional labels weighted .5/p; first labels weight 1. Corrects measured selection on feedback for these two alternatives in expectation, not a claim that a nonlinear action rule is unbiased. Conditional costs and outcomes retained; match number of experiments, report actual steps.",
+  "deployment": "All use same fixed neural representation, prior, adaptively fitted ridge residual head, action space and optimizer/update. Score trajectories at 0,768,1536,2304 practice roots. Whole comparison on independent 384/source uses observed named safe rescues minus any previously met goal lost vs B; ties prefer retained V344 then B then new. Seal ALL no-preview opening choices on 1152/source before any held path. Report draft and retained, paired root/source effects, both-goal counts and trial harms; not aggregate general RL performance.",
+  "test_of_mechanism": "A separate 384 practice-probe roots/source: B+first paid, both alternatives' predictions committed from the SAME early or mature(F) clone after incorporating first. Here compare intrinsic value of one equally weighted observation (w=1); unused branch is evaluation-only. Execute both alternatives. Score the genuine rank-one update for each on 576 OTHER, fully executed witness tasks/source not visible to learner or proposal; no updates carried between probes. Report A vs F, change controls, useful/harmful effects, ties, differences by source. Probe/witness draws are crossed within source, not independent trials for significance.",
+  "resources": "All new simulations local CPU; no cloud, no automation; old runs read-only; first run exclusive."
+}

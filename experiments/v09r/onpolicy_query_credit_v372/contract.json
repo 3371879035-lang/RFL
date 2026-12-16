@@ -1,0 +1,41 @@
+{
+  "version": 372,
+  "seed": 37212083,
+  "lottery": 37250137,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "histories": [
+    "U",
+    "T"
+  ],
+  "waves": 12,
+  "phases": {
+    "field": 300,
+    "practice": 1800,
+    "trial": 900,
+    "blind": 2400
+  },
+  "starts": {
+    "field": 214000000,
+    "practice": 218000000,
+    "trial": 222000000,
+    "blind": 226000000
+  },
+  "stride": 200000,
+  "side": 750000,
+  "slate": 24,
+  "price": 0.025,
+  "outcome_ticks": 40,
+  "regularization": 5,
+  "design": "Post-V371b targeted pilot. Freeze each lineage's actually retained V371b response repertoire, probability of switching and its inherited conditional gain estimate. Learn a two-coefficient residual calibration from newly practiced actual action changes. Active learner truly buys the questions its current retained policy would buy plus one uniform not-yet-bought exploration per simultaneous slate. Uniform learner gets exactly the same practice count per slate, unrelated to its own predicted gain, and the identical two coefficients/prior/ability. No up/down sign constraint. Do not pretend the post-V371b problem choice or small pilot is a preregistered population result.",
+  "ordering": "All possible post-notice actions conditional on the known output alphabet, predicted gain, acquisition masks and matched lotteries recorded before exposure. Read only the union of paid practice inquiries. Physically execute request and no request for every purchased pair; each arm trains solely on its own receipts. Zero-switch outcomes deliver exactly zero marginal benefit; only real switches teach their conditional value. Proposal runs beside own incumbent on a separate ordinary panel, strictly positive post-cost gain needed to replace it, otherwise retain data not weights. Next field uses deployed policy first. All 12 waves fixed, no outcome-dependent stopping. At final blind only, other values read by separate auditor after terminal receipts; actual no-read, inherited gate, learned gate, uniformly trained gate and yoked random deployment included. All actual practice and read counts reported. No labels from blind or from unmatched arms in training.",
+  "primary": "Selected-query overestimate on frozen blind; bought and actual switches; net after cost against both same-response no lookup and the originally retained V371b rule; active vs equally paid uniform practice. Report where not globally advantageous; compare allocations again at same n in slate, including analytic expected random. Free versus same-count comparisons kept distinct."
+}

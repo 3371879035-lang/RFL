@@ -1,0 +1,7 @@
+# 盲测前锁定的读数及对照
+主要比较是在既有自学反馈路线中，自选条件后再做独立自然复验，减两次都自然；同一套最终读出，不能把读出能力差算成选情境的功劳。同一预算窗口记录到384步的时间平均后果：先带入源行动，然后分别到第一次原整套验证，第二次原整套验证，最后付清额外试验和通常复验后才可切换到新行动。时钟从共同7张源票后起；另报源票价格。未发生新增调查的访问也纳入均值。首达为第一次使两个互不重叠的24份未来扰动均严格好于带入的行动（未达384截断），不等于整体最优。每个起点等权，起点内的重复案例、环境分支和路线不充作独立 N。
+两访普通补练也能使用同样的条件申请、阅读器及自然复验。随机条件、跳过额外试验直接自然复验、保留上一判断、同样付费屏蔽第一次读数、把人为改变的条件误作自然条件、按实测胜负机械选择、只用探索批次训练的模型都各有输出。记录不同决策的好平坏、净后果、收费、早期面积和截断首达，报告零和不利结果。
+以自然未来样本的真实有符号差作为校验，分三次看：事前、刚得到自选实试的过程/整套反馈、完成独立自然复验。分别核概率预测与均差误差，不以‘内部相信得更强’作为进步。记录两种假设下试前分别预测什么，特别标明过程看上去不同但终点仍平的事件。预计步费、条件读数及后验不能利用新私有回执提前选路线。历史、真实探索、主动练习和最终盲场起点分别核对；没有选择最好的盲场结果再返训。
+
+A fixed strong comparator chooses one design for all new cases using only the measured validation-practice utility (root and purchase-propensity weighted; identical reader and usual recheck). This distinguishes one generally useful physical condition from matching the design to this history. Added before any fitting or blind collection.
+Wrong-history control: bind only the earned previous surprise and last whole trajectory (78 public values) from a different fit-practice root matched on lane, incumbent, nominee, retained. Use mismatched history only to choose the physical condition; interpret the true purchased reading using the original history and same learned reader. No donor labels, no unpurchased test outputs. Test whether matching experiences actually changes the trial and outcomes, not just whether one environmental stimulus dominates.

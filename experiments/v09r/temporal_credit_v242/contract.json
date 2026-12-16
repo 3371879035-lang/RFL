@@ -1,0 +1,15 @@
+{
+  "version":"temporal_credit_v242",
+  "seeds":[827,829,839,853,857,859,863,877],
+  "tasks":["contextual","continuous","stochastic","delayed","rule_reversal","goal_reversal","hidden_context","localized_reversal","stochastic_reversal","nuisance_shift"],
+  "variants":["v235_age","v241_outcome","factor_profile","factor_global"],
+  "episodes_per_run":128,"actual_episode_budget":40960,"actual_action_budget":45056,
+  "model":{"observation_dim":5,"actions":3,"outcomes":2,"distance_scale":4.0,"memory_time_constant":32.0,"prior_mass":0.1,"discount":0.95,"depth":4,"temperature":0.15,"exploration":0.15},
+  "adaptation":{"time_constants":[4.0,32.0,128.0],"error_time_constant":12.0,"eta":24.0},
+  "shared_strength":1.0,"reference_index":1,"workers":4,"torch_threads_per_worker":1,
+  "run_directory":"run1","parameter_updates":0,"wall_time_budget_seconds":900,
+  "retry_policy":"One fixed fresh matrix. Preserve first failure/partial; no automatic native retry or tuning to new outcomes.",
+  "unit_scope":"Six directed formula/chronology/frozen-parameter tests using new manual events, no old native bank rerun.",
+  "primary_question":"Does separating temporal credit from scope-credit normalization improve changed-rule adaptation without sacrificing joint context and transfer?",
+  "prior_data_use":"V241 stored diagnostic informed the new hypothesis. Old outcomes known; this is prospective engineering comparison, not a blinded population confirmation."
+}

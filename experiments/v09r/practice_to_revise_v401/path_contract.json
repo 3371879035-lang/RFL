@@ -1,0 +1,45 @@
+{
+  "name": "V401B native path evidence: outcome-equivalent journeys can disagree",
+  "source": "Practice-only V401 through its final timed wave. Model/representation chosen after development waves 0..7, not after any V401 blind results. No hyperparameter search.",
+  "seed": 401873,
+  "train_steps": 1350,
+  "batch": 80,
+  "nets": [
+    "process",
+    "coarse",
+    "unread"
+  ],
+  "width": 48,
+  "encoder": 20,
+  "pool": "mean plus trainable attention of aligned public pairs",
+  "outcome": [
+    "relative utility",
+    "delivered path diverged",
+    "length difference /9"
+  ],
+  "lr": 0.0015,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "formal_start": 11501000000,
+  "wire_start": 11901000000,
+  "panels": 5,
+  "targets": 10,
+  "suffixes": 4,
+  "wire": {
+    "sources": [
+      3
+    ],
+    "panels": 1,
+    "targets": 4,
+    "suffixes": 2
+  },
+  "scope": "Do not overwrite original/wire runs or change V401. Independent new starts; main whole-run/equal-episode control remains V401. Two actual questions at inference, one genuinely new question and independent nominee confirmation; logically cost both contrasts + true references even where native jointly reuses identical branches. Unmatched foreign cases excluded from paired foreign analysis. No payments/hardware/live users. Do not choose model on these cases."
+}

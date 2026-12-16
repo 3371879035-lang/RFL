@@ -1,0 +1,177 @@
+{
+ "counts": {
+  "U": {
+   "train_duels": 561,
+   "scalar_tie": 502,
+   "tied_bits_differ": 27,
+   "tied_post_observations_differ": 371,
+   "tied_executed_diff": 303,
+   "tied_submitted_diff": 425,
+   "tied_any_fact_diff": 372,
+   "tied_bit_identical_path_diff": 344
+  },
+  "T": {
+   "train_duels": 556,
+   "scalar_tie": 490,
+   "tied_bits_differ": 26,
+   "tied_post_observations_differ": 405,
+   "tied_executed_diff": 378,
+   "tied_submitted_diff": 449,
+   "tied_any_fact_diff": 405,
+   "tied_bit_identical_path_diff": 379
+  },
+  "U/paired": {
+   "dist": 293,
+   "preserved_correct": 105,
+   "undid_correct": 73,
+   "repaired": 52,
+   "both_wrong": 63,
+   "old_abs_margin": 22.37057486292906,
+   "new_abs_margin": 58.09079650975764
+  },
+  "U/distributed": {
+   "dist": 293,
+   "preserved_correct": 105,
+   "undid_correct": 73,
+   "repaired": 41,
+   "both_wrong": 74,
+   "old_abs_margin": 22.37057486292906,
+   "new_abs_margin": 35.32548391073942
+  },
+  "T/paired": {
+   "dist": 269,
+   "preserved_correct": 103,
+   "undid_correct": 77,
+   "repaired": 35,
+   "both_wrong": 54,
+   "old_abs_margin": 19.557411895832047,
+   "new_abs_margin": 44.090294893831015
+  },
+  "T/distributed": {
+   "dist": 269,
+   "preserved_correct": 91,
+   "undid_correct": 89,
+   "repaired": 35,
+   "both_wrong": 54,
+   "old_abs_margin": 19.557411895832047,
+   "new_abs_margin": 30.13232905510813
+  }
+ },
+ "examples": {
+  "U": {
+   "source": 0,
+   "wave": 0,
+   "root": 2557100059,
+   "recipes": [
+    2,
+    1
+   ],
+   "after_t4_executed": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "first_next_obs": [
+    [
+     [
+      5,
+      4,
+      0,
+      0,
+      4,
+      1,
+      4,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      5,
+      2,
+      0,
+      0,
+      5,
+      1,
+      5,
+      1,
+      2,
+      3
+     ]
+    ]
+   ],
+   "terminal_bits": [
+    2,
+    2
+   ],
+   "relative_utility": [
+    0,
+    0
+   ]
+  },
+  "T": {
+   "source": 0,
+   "wave": 0,
+   "root": 2551000107,
+   "recipes": [
+    1,
+    0
+   ],
+   "after_t4_executed": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "first_next_obs": [
+    [
+     [
+      5,
+      1,
+      0,
+      4,
+      4,
+      1,
+      4,
+      2,
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      5,
+      1,
+      0,
+      4,
+      4,
+      1,
+      4,
+      2,
+      3,
+      2
+     ]
+    ]
+   ],
+   "terminal_bits": [
+    2,
+    2
+   ],
+   "relative_utility": [
+    0,
+    0
+   ]
+  }
+ },
+ "definition": "post observations = actual public states plus nominal at t5 until the last action on each complete path. Physically different does not mean difference is useful for the goal."
+}

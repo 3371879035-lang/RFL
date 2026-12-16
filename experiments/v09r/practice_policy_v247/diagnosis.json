@@ -1,0 +1,165 @@
+{
+  "source": "V246 stored actual trajectories, all eight seeds; no environment replay",
+  "rows": {
+    "delayed": {
+      "v235_age": {
+        "early": {
+          "fail_greedy": 75,
+          "success_greedy": 112,
+          "fail_nongreedy": 62,
+          "success_nongreedy": 7
+        },
+        "middle": {
+          "success_greedy": 393,
+          "fail_nongreedy": 115,
+          "fail_greedy": 3,
+          "success_nongreedy": 1
+        },
+        "late": {
+          "success_greedy": 197,
+          "fail_nongreedy": 59
+        }
+      },
+      "goal_now": {
+        "early": {
+          "fail_greedy": 81,
+          "success_greedy": 102,
+          "fail_nongreedy": 68,
+          "success_nongreedy": 5
+        },
+        "middle": {
+          "success_greedy": 370,
+          "fail_nongreedy": 140,
+          "fail_greedy": 1,
+          "success_nongreedy": 1
+        },
+        "late": {
+          "success_greedy": 187,
+          "fail_nongreedy": 69
+        }
+      }
+    },
+    "rule_reversal": {
+      "v235_age": {
+        "early": {
+          "fail_greedy": 22,
+          "success_greedy": 197,
+          "fail_nongreedy": 29,
+          "success_nongreedy": 8
+        },
+        "middle": {
+          "fail_nongreedy": 65,
+          "success_greedy": 364,
+          "fail_greedy": 68,
+          "success_nongreedy": 15
+        },
+        "late": {
+          "success_greedy": 212,
+          "fail_nongreedy": 42,
+          "fail_greedy": 1,
+          "success_nongreedy": 1
+        }
+      },
+      "goal_now": {
+        "early": {
+          "fail_greedy": 35,
+          "success_greedy": 181,
+          "fail_nongreedy": 32,
+          "success_nongreedy": 8
+        },
+        "middle": {
+          "fail_nongreedy": 70,
+          "success_greedy": 360,
+          "fail_greedy": 69,
+          "success_nongreedy": 13
+        },
+        "late": {
+          "success_greedy": 209,
+          "fail_nongreedy": 40,
+          "fail_greedy": 5,
+          "success_nongreedy": 2
+        }
+      }
+    },
+    "stochastic_reversal": {
+      "v235_age": {
+        "early": {
+          "fail_greedy": 88,
+          "success_greedy": 123,
+          "success_nongreedy": 15,
+          "fail_nongreedy": 30
+        },
+        "middle": {
+          "fail_greedy": 165,
+          "success_greedy": 245,
+          "fail_nongreedy": 65,
+          "success_nongreedy": 37
+        },
+        "late": {
+          "fail_greedy": 43,
+          "fail_nongreedy": 40,
+          "success_greedy": 159,
+          "success_nongreedy": 14
+        }
+      },
+      "goal_now": {
+        "early": {
+          "fail_greedy": 90,
+          "success_greedy": 121,
+          "success_nongreedy": 15,
+          "fail_nongreedy": 30
+        },
+        "middle": {
+          "fail_greedy": 151,
+          "success_greedy": 242,
+          "fail_nongreedy": 73,
+          "success_nongreedy": 46
+        },
+        "late": {
+          "fail_greedy": 40,
+          "fail_nongreedy": 38,
+          "success_greedy": 161,
+          "success_nongreedy": 17
+        }
+      }
+    },
+    "nuisance_shift": {
+      "v235_age": {
+        "early": {
+          "fail_greedy": 32,
+          "success_greedy": 182,
+          "fail_nongreedy": 34,
+          "success_nongreedy": 8
+        },
+        "middle": {
+          "success_greedy": 410,
+          "fail_nongreedy": 91,
+          "success_nongreedy": 8,
+          "fail_greedy": 3
+        },
+        "late": {
+          "success_greedy": 229,
+          "fail_nongreedy": 27
+        }
+      },
+      "goal_now": {
+        "early": {
+          "fail_greedy": 38,
+          "success_greedy": 178,
+          "fail_nongreedy": 32,
+          "success_nongreedy": 8
+        },
+        "middle": {
+          "success_greedy": 438,
+          "fail_nongreedy": 74
+        },
+        "late": {
+          "success_greedy": 228,
+          "fail_nongreedy": 28
+        }
+      }
+    }
+  },
+  "new_environment_calls": 0,
+  "limitation": "A failure containing a non-greedy action is not proof that greedy execution would have succeeded. Changed execution changes future experience. Test it with real fresh trajectories, including a fixed-greedy control."
+}

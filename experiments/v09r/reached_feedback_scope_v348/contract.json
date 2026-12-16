@@ -1,0 +1,79 @@
+{
+  "version": 348,
+  "study": "Does actually reaching a decision with ordinary current observations and its actual past reactions resolve action-effect reversals? Can repeatedly investigating witnessed contrary cases help, rather than increasing score by changing decision rights?",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 34826045,
+  "workers": 8,
+  "stride": 20000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "at": 2,
+  "arms": [
+    "AO",
+    "AS",
+    "AH",
+    "UO",
+    "US",
+    "UH"
+  ],
+  "banks": {
+    "memory": [
+      115000000,
+      128
+    ],
+    "practice": [
+      115100000,
+      2048
+    ],
+    "whole_near": [
+      115200000,
+      80
+    ],
+    "whole_tight": [
+      115300000,
+      80
+    ],
+    "held_near": [
+      115400000,
+      224
+    ],
+    "held_tight": [
+      115500000,
+      224
+    ]
+  },
+  "block": 192,
+  "stages": [
+    0,
+    1920,
+    3840,
+    6144
+  ],
+  "ordinary_roots": 3840,
+  "fit_warm": 128,
+  "fit_block": 44,
+  "batch": 128,
+  "lr": 0.002,
+  "ordinary_probe_fraction": 0.25,
+  "active_blind": 0.5,
+  "max_episodes": 225000,
+  "max_steps": 3150000,
+  "intervention": "No suggestion in the first two finished physical steps. At tick 2, observe public view with pure Session.inspect; upstream proposal to original controller, no forced executed action; native control v341 unchanged. For t=2 runs, prefixes and current view identical before any differing advice. Compare tiers V347 unchanged: first job +1 unit / -1 deadline with floor 2 for tight. Tight shown only via real public inputs; not source/rule labels.",
+  "models": "O = actual opening plus nominal choice locally legal at reached decision (known by all). S = O plus public current state (including already observed lost goals). H = S plus two steps of actual action, amount, thermal change and public failure flags. Six same capacity/start/optimizer: within each acquisition arm all three get exactly the same paid facts. The ordinary controller always learns from ordinary B terminals through all six predictive models. Factor model p(Z|features) and p(Y|b,Z,features) frequency/direction, no terminal labels at decision. Old t0 model is fixed representation of opening only, not truth about t2 treatment.",
+  "training": "384/source warm roots: all four actually executed so both gain and harm observed. Main 6144/source: all run B; approximately 1/4 get a uniform legal extra selected and committed BEFORE terminal, ordinary exploration regardless of success. Other complete SUCCESS gets no diagnostic; B failures enter groups of two with same actual Z and reached nominal k (one leftover per key allowed), chosen by common seed shuffle. Each method buys only one extra per group. U uniform, A prioritizes (1) a (k,b,Z,goal) with actual earlier safe rescue AND loss of old goal, (2) expected directional Jensen-Shannon disagreement between O,H weighted by likelihood of nonidentical outcome, citing corresponding opposing hypotheses. A has half predeclared uniform coverage, both use identical opportunities and logical costs; chosen options get inverse propensity weighting to uniform over the shared choices. Histories of real helpful and harmful experiments both retained. Groups and A/U recommendations sealed after the B outcomes but before any diagnostic branch. Ordinary experiment branch outcomes withheld during same block's selection. Trial cost includes actual replay of prefix. No new reward shaping or penalty.",
+  "whole": "Before B terminal: reach with locked models at same t2 and commit all picks; K is actual retained V347 A (including fallbacks) on these fresh tasks, acting at its original t0. On disjoint clean/tight 480 roots/source actual whole comparison B,K,each last policy; ties K then B then new. Retention only as same prior conventional named rescue minus harm; never test-to-adopt or alter default controller globally.",
+  "held": "672 clean and 672 tight / source; 10752 total. Every stage and six policy choices sealed from actual two-step prefix, not B terminal. Actually execute B, all three legal t2 suggestions and earlier incumbent K. Extra unused alternatives are diagnostic only. Evaluate learning per stage, two goals, harm, counts of native actual execution changes, across A vs U, S vs O, H vs S. Audit predictions for every paired branch on fixed support, log losses direction and change, actual matched opposite outcomes with exact common opening+nominal or common nominal+Z holding case matching before reading outcomes at the compared branch. Audit whether swapping H's history with another earlier exact same public opening/current+nominal changes action and actual outcomes; analyses never enter training. Oracles only retrospective and no new permission.",
+  "storage": "Local CPU, no cloud/automation; independent source jobs only, first native capture isolated; old V347 results unchanged. No need to rerun original banks."
+}

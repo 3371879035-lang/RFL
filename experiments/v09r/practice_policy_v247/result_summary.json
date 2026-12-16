@@ -1,0 +1,276 @@
+{
+  "version": "practice_policy_v247",
+  "status": "finite_experiment_complete_positive_on_three_tasks_negative_on_stochastic_change",
+  "actual_episodes": 40960,
+  "actual_actions": 51200,
+  "actual_router_trials": 16384,
+  "independent_seed_values": 16,
+  "tasks": 4,
+  "variants": 5,
+  "parameter_updates": 0,
+  "additional_fixed_router_parameters": 115,
+  "results_all": {
+    "delayed": {
+      "v235_soft": 0.66650390625,
+      "v235_greedy": 0.462890625,
+      "v235_practice": 0.74169921875,
+      "v246_soft": 0.64306640625,
+      "v246_practice": 0.8203125
+    },
+    "rule_reversal": {
+      "v235_soft": 0.78564453125,
+      "v235_greedy": 0.38818359375,
+      "v235_practice": 0.78369140625,
+      "v246_soft": 0.7734375,
+      "v246_practice": 0.8076171875
+    },
+    "stochastic_reversal": {
+      "v235_soft": 0.5712890625,
+      "v235_greedy": 0.41357421875,
+      "v235_practice": 0.54931640625,
+      "v246_soft": 0.5830078125,
+      "v246_practice": 0.5693359375
+    },
+    "nuisance_shift": {
+      "v235_soft": 0.83349609375,
+      "v235_greedy": 0.509765625,
+      "v235_practice": 0.8681640625,
+      "v246_soft": 0.8388671875,
+      "v246_practice": 0.89501953125
+    }
+  },
+  "paired_all": {
+    "delayed": {
+      "v235_practice-v235_soft": {
+        "mean_difference": 0.0751953125,
+        "percentage_points": 7.51953125,
+        "positive": 13,
+        "ties": 0,
+        "negative": 3
+      },
+      "v246_practice-v246_soft": {
+        "mean_difference": 0.17724609375,
+        "percentage_points": 17.724609375,
+        "positive": 15,
+        "ties": 0,
+        "negative": 1
+      },
+      "v235_practice-v235_greedy": {
+        "mean_difference": 0.27880859375,
+        "percentage_points": 27.880859375,
+        "positive": 15,
+        "ties": 0,
+        "negative": 1
+      },
+      "v246_practice-v235_practice": {
+        "mean_difference": 0.07861328125,
+        "percentage_points": 7.861328125,
+        "positive": 12,
+        "ties": 1,
+        "negative": 3
+      }
+    },
+    "rule_reversal": {
+      "v235_practice-v235_soft": {
+        "mean_difference": -0.001953125,
+        "percentage_points": -0.1953125,
+        "positive": 9,
+        "ties": 0,
+        "negative": 7
+      },
+      "v246_practice-v246_soft": {
+        "mean_difference": 0.0341796875,
+        "percentage_points": 3.41796875,
+        "positive": 12,
+        "ties": 1,
+        "negative": 3
+      },
+      "v235_practice-v235_greedy": {
+        "mean_difference": 0.3955078125,
+        "percentage_points": 39.55078125,
+        "positive": 16,
+        "ties": 0,
+        "negative": 0
+      },
+      "v246_practice-v235_practice": {
+        "mean_difference": 0.02392578125,
+        "percentage_points": 2.392578125,
+        "positive": 9,
+        "ties": 1,
+        "negative": 6
+      }
+    },
+    "stochastic_reversal": {
+      "v235_practice-v235_soft": {
+        "mean_difference": -0.02197265625,
+        "percentage_points": -2.197265625,
+        "positive": 6,
+        "ties": 1,
+        "negative": 9
+      },
+      "v246_practice-v246_soft": {
+        "mean_difference": -0.013671875,
+        "percentage_points": -1.3671875,
+        "positive": 5,
+        "ties": 0,
+        "negative": 11
+      },
+      "v235_practice-v235_greedy": {
+        "mean_difference": 0.1357421875,
+        "percentage_points": 13.57421875,
+        "positive": 13,
+        "ties": 0,
+        "negative": 3
+      },
+      "v246_practice-v235_practice": {
+        "mean_difference": 0.02001953125,
+        "percentage_points": 2.001953125,
+        "positive": 9,
+        "ties": 1,
+        "negative": 6
+      }
+    },
+    "nuisance_shift": {
+      "v235_practice-v235_soft": {
+        "mean_difference": 0.03466796875,
+        "percentage_points": 3.466796875,
+        "positive": 11,
+        "ties": 0,
+        "negative": 5
+      },
+      "v246_practice-v246_soft": {
+        "mean_difference": 0.05615234375,
+        "percentage_points": 5.615234375,
+        "positive": 14,
+        "ties": 0,
+        "negative": 2
+      },
+      "v235_practice-v235_greedy": {
+        "mean_difference": 0.3583984375,
+        "percentage_points": 35.83984375,
+        "positive": 16,
+        "ties": 0,
+        "negative": 0
+      },
+      "v246_practice-v235_practice": {
+        "mean_difference": 0.02685546875,
+        "percentage_points": 2.685546875,
+        "positive": 11,
+        "ties": 2,
+        "negative": 3
+      }
+    }
+  },
+  "decisions": [
+    "Keep real-practice execution selection as a positive research component; no blanket stop/fallback or task-name-specific switching.",
+    "Do not equate fixed greediness with success: the fixed-greedy control was substantially worse.",
+    "Retain the unchanged soft strong controls and both practice variants.",
+    "Stochastic reversal remains a concrete negative case; current result is not general superiority or complete causal attribution."
+  ],
+  "cost_seconds": {
+    "unit1": {
+      "ended_utc": "2026-11-16T13:03:38.6954031Z",
+      "wall_seconds": 10.4423201,
+      "started_utc": "2026-11-16T13:03:28.2402798Z",
+      "exit_code": 0
+    },
+    "capture1": {
+      "started_utc": "2026-11-16T13:04:22.6353630Z",
+      "wall_seconds": 186.4027787,
+      "exit_code": 0,
+      "ended_utc": "2026-11-16T13:07:29.0496974Z"
+    },
+    "review1": {
+      "wall_seconds": 35.53632,
+      "ended_utc": "2026-11-16T13:08:20.6541628Z",
+      "exit_code": 0,
+      "started_utc": "2026-11-16T13:07:45.1044876Z"
+    }
+  },
+  "next_unresolved": "In stochastic reversal, actual practice changes experience; Q argmax quality also deteriorates, not merely unlucky sampled outcomes. Need to improve feedback-driven acquisition and correction under uncertain changing rules, not force greediness or replace real feedback by model predictions.",
+  "fixed_mixture_addendum": {
+    "timing": "declared after primary results, no rerun of completed arms",
+    "actual_episodes": 16384,
+    "actual_actions": 20480,
+    "comparisons_all": {
+      "delayed": {
+        "v235": {
+          "percentage_points": 2.685546875,
+          "positive": 13,
+          "ties": 0,
+          "negative": 3
+        },
+        "v246": {
+          "percentage_points": 9.86328125,
+          "positive": 15,
+          "ties": 0,
+          "negative": 1
+        }
+      },
+      "rule_reversal": {
+        "v235": {
+          "percentage_points": 0.390625,
+          "positive": 8,
+          "ties": 0,
+          "negative": 8
+        },
+        "v246": {
+          "percentage_points": 5.078125,
+          "positive": 13,
+          "ties": 0,
+          "negative": 3
+        }
+      },
+      "stochastic_reversal": {
+        "v235": {
+          "percentage_points": 1.953125,
+          "positive": 12,
+          "ties": 0,
+          "negative": 4
+        },
+        "v246": {
+          "percentage_points": 0.09765625,
+          "positive": 10,
+          "ties": 1,
+          "negative": 5
+        }
+      },
+      "nuisance_shift": {
+        "v235": {
+          "percentage_points": 2.05078125,
+          "positive": 10,
+          "ties": 1,
+          "negative": 5
+        },
+        "v246": {
+          "percentage_points": 2.099609375,
+          "positive": 12,
+          "ties": 0,
+          "negative": 4
+        }
+      }
+    },
+    "native_capture": {
+      "exit_code": 0,
+      "wall_seconds": 103.3136613,
+      "ended_utc": "2026-11-16T13:19:03.8578548Z",
+      "started_utc": "2026-11-16T13:17:20.5309553Z"
+    },
+    "review_capture": {
+      "ended_utc": "2026-11-16T13:19:32.4867581Z",
+      "wall_seconds": 13.1931583,
+      "started_utc": "2026-11-16T13:19:19.2797451Z",
+      "exit_code": 0
+    },
+    "limit": "Fixed0.5 control only, not all fixed mixing rates or independent confirmation."
+  },
+  "combined_totals": {
+    "actual_episodes": 57344,
+    "actual_actions": 71680,
+    "runs": 448,
+    "variants": 7,
+    "independent_seed_values": 16,
+    "parameter_updates": 0,
+    "actual_router_trials": 16384
+  }
+}

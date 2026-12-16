@@ -1,0 +1,59 @@
+{
+  "version": "358b",
+  "seed": 35884033,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "banks": {
+    "buy_near": [
+      130100000,
+      960
+    ],
+    "buy_tight": [
+      130200000,
+      960
+    ],
+    "application_near": [
+      130300000,
+      1280
+    ],
+    "application_tight": [
+      130400000,
+      1280
+    ]
+  },
+  "origins": [
+    0,
+    8640,
+    17280,
+    34560,
+    0,
+    8640,
+    17280,
+    34560
+  ],
+  "buy_per_bout": 720,
+  "application_per_bout": 960,
+  "action_ridge": 3,
+  "meta_ridge": 8,
+  "max_episodes": 200000,
+  "max_steps": 3000000,
+  "history": "Use only V358's original native practice history. In each disjoint quartet select L's paid checks in its first block; same features at original purchase, same IPS weights and ridge. S1 label: raw decision credit on that block's unopened probe panel / its size *100. D4 label: same frozen interim response policies applied to these and next three recorded disjoint panels, normalize by total probe count *100. No prior evaluation tape in acquisition training. Currency is downstream measured behavior, not a fitted pseudo-target from score.",
+  "question": "Does actually learning the value of a check from four panels, versus the first panel alone, buy more useful practice on new contexts? This is a fresh test motivated by a post hoc V358 observation, not a retroactive confirmation.",
+  "controls": "64 matched bouts: eight independent historical lineages, four prespecified genuine response-history states, twice on disjoint new sim roots. No warm-state choice after outcomes. Same refusal pool/one check per shuffled group of <=4 within public goal and origin. S1 and D4 use the learned acquisition rank without exploratory noise during this isolated exploitation test; H uses closest-to-send margin and U uniform. Every arm has equal purchases, identical initialized real response memory, same fixed original candidate/one-shot permissions. Active whole starting policy Z, not always keep S. After each arm's actual checks train its own response clone, seal its whole actions on unseen application tasks and physically execute the possible branches. Do not feed application outcomes to training, next bout or stage selection. Compare blind release of beneficial and harmful refusals, original two goals, ranking-only matched D4 counts; count all costs. This tests local transfer per batch, not continuous autonomous deployment or a full RFL system.",
+  "fixed": "Finite local run, exclusive capture; no rerun of old native jobs, no outcome-based extension or automatic retry."
+}

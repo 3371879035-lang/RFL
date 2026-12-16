@@ -1,0 +1,15 @@
+{
+  "version": 271, "arms": ["single", "ordered", "disagree", "kept_frozen"],
+  "seed_start": 27190400, "source_low": 26561800, "source_count": 32,
+  "source_order": ["relative_active","relative_yoked","joint_active"], "replicates": 3,
+  "workers": 8, "cycles": 8, "switch_to_new": 3, "return_to_old": 6,
+  "horizon": 128, "upper_steps": 14000000, "optimizer_steps": 0,
+  "deployment": {"ordinary":6,"focal":6,"attempts":96,"diagnoses_per_arm":4},
+  "pilot": {"ordinary":0,"focal":8,"attempts":96,"comparisons_per_arm":3},
+  "validation": {"ordinary":4,"focal":5,"attempts":88},
+  "held": {"ordinary":10,"focal":8,"attempts":112},
+  "learning": "Same V270 empirical whole memory, query targeting, public observations and actual diagnostics. Each arm acts on its own realized situations. Candidate A reads actual diagnostics plus applicable past actual trial pairs, B actual diagnostics alone. If B absent/equal genotype, no competitor. A absent means status quo; B must itself be supported.",
+  "choice": "Early actual common focal frontier, disjoint from confirmation and held. Single compares current vs A. Ordered and disagree compare actual A/B where programs differ; elsewhere compare current and their identical program if it changes. Zero comparisons for identical plans. Ordered earliest feasible; disagree visits differing A/B plans first, then chronological. Compare residual vector on actual paired disputes; B nominates iff at least one gain and no loss on these, otherwise A. Nomination is not adoption.",
+  "retention": "Independent actual pooled confirmation tasks, current plus chosen full candidate. Old criterion. Store complete pilot pairs after current decision, including without parent plan, and actual current/candidate rows from confirmation. Consume no shadow or held. No extra feedback penalty or optimizer.",
+  "shadow": "If B is nominated, execute A on that same new confirmation panel for attribution only; status quo A uses actual before. Never changes adoption, evidence or subsequent decisions. Compare actual paths, outcomes, and trial passes."
+}

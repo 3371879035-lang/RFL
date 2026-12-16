@@ -1,0 +1,80 @@
+"""No simulator calls. Rebuild ticket chronology, per-fork observations, decisions, terminal outcomes and budgets."""
+from trial428 import *
+from read419 import opening,verify_trip,fresh
+from audit427 import endpoints
+def rawpay(R,k,r,zz,ps,t,lo,hi,chosen,stage,route=None):
+ b,lb=R[k,zz[0]];ref,lf=R[k,zz[1]];assert b[2]=='episode' and ref[2]=='ref' and b[4:6]==ref[4:6]==[r['h'],t] and b[1]==ref[1]==stage and lo<lb<lf<hi;assert set(zz[2])==set(map(str,chosen))
+ cost=[];codes=[]
+ for tar in chosen:
+  e,le=R[k,zz[2][str(tar)]];assert lf<le<hi and e[1]==stage and e[4:7]==b[4:7]
+  if route is not None:assert lf<route<le
+  law=[r['opts'][i] for i in ps[tar]];assert (e[2]=='edit' and law==[e[7:10]]) or (e[2]=='whole' and e[7]==law)
+  if e[2]=='edit':
+   tt,fr,to=law[0];fire=tt<len(b[10]) and b[10][tt]==fr;assert bool(e[10])==fire
+   if not fire:assert e[11]==b[8] and e[12]==b[9]
+  else:
+   mt={l[0]:l[1:] for l in law};hits=0
+   for tt,fr,to in e[8]:
+    assert tt in mt and to==(mt[tt][1] if fr==mt[tt][0] else fr);hits+=int(fr!=to)
+   if not hits:assert e[9]==b[8] and e[10]==b[9]
+  a=endpoints(R,k,zz,tar,r['g']);codes.append(paircode(a[5],a[6],a[0]));cost.append(steps(e))
+ return codes,cost,steps(b)+steps(ref)
+def verify_source(i):
+ o=P28/'blind1';N,M,C,R,W,eq,rf,mi=models();B=eq[0];bb=Archive(rf);fm=read(P28/'fit'/'model.json');sel,beta=fm['selector'],fm['beta'];ct=Counter();ph=Counter();bill=Counter();roots=set();rows=[]
+ for w in range(WINS):
+  for k in 'UT':
+   fo=o/'capture'/str(i)/f'window_{w}_{k}';raw,marks,dr,g,cs,n,pb,pre=opening(fo,i,k,w,False,'blind',N,M);ct.update(n);ph.update(pb);bill.update(pre);roots.update(r['rt'] for r in dr['rows'].values());pp={u:p for u,p in public_batch(cs,g,M,C,R,W,B).items() if not cs[u]['inc']}
+   one=lambda t:next((l,a[1]) for l,a in marks if a[0]==t);events=lambda t:{a[1]:(l,*a[2:]) for l,a in marks if a[0]==t}
+   l4,s4=one('ask4');l5,s5=one('ask5');l6,s6=one('forecasts67');l7,s7=one('ask7');l8,pr8=one('predict_before_any_eighth');l9,pr9=one('predict_ninth_before_target');lock,dec=one('lock_before_eval');end,fin=one('end428')
+   o4,o5,o6,o7,c8,o8,o9=[events(nm) for nm in ('r4','r5','r6','r7','commit_route_before_either_probe','bench8','r9')]
+   assert one('fund19')[0]<l4<l5<l6<l7<l8<l9<lock<end and set(s4)==set(s5)==set(pp)==set(o4)==set(o5) and set(s6)==set(s7)==set(dec)==set(o6)==set(o7) and set(c8)==set(o8)==set(o9)==set(pr8)==set(pr9) and fin==len(dec)
+   assert {u for u,r in dr['rows'].items() if 't8' in r or 't9' in r}==set(pr8) and {u for u,r in dr['rows'].items() if 'held' in r}==set(s6)
+   for u,p in pp.items():
+    r=dr['rows'][u];dd=cs[u];rg=raw[int(u.split(':')[0])];ps=dd['ps'];ta=dd['tar'];jj=ta[p['J']];t=r['t4'];a4,k4=o4[u];rc=verify_trip(rg,k,r,t,ps,4,l4,a4,'prefix4_428');assert a4<l5 and s4[u]==p['J'] and set(rc)=={jj} and token(t,jj)==k4;bill['prefix4']+=rc[jj];v=initial424(eq,p,k4,process(t,jj),0);assert v==s5[u]
+    q=v['q'];idx=p['s'] if not q else 1-p['s'];tar=ta[idx];ars=[tar,ta[1-idx]];a5,k5,bb0=o5[u];t=r['t5'];rc=verify_trip(rg,k,r,t,ps,5,l5,a5,'prefix5_428');assert a5<l6 and set(rc)=={tar} and k5==token(t,tar);bill['prefix5']+=rc[tar];x5=process(t,tar);b=disposition(v,k5,x5,B);assert bb0==b['b'];sv=choose_stratum(b,public_coin(i,w,k,u));ct.update(binary_disputes=int(b['primary']),binary_agreements=int(b['agree']));assert bool(sv)==(u in s6)
+    if not sv:continue
+    e=emb1(B,dd);c=forecast_seal(rf.issue(e,p['j'],k4,q,k5,x5,b['m']),rf,mi);rule=rf.rules[c['rule']];total=int(v['sum_before']+DU[k5]);assert s6[u]==dict(target=tar,contrast=ars[1],stratum=sv,total=total,process=c) and s7[u]==tar
+    a6,k6,x6,fs=o6[u];t=r['t6'];rc=verify_trip(rg,k,r,t,ps,6,l6,a6,'first_whole428');assert a6<l7 and set(rc)=={tar} and k6==token(t,tar) and x6==int(event(process(t,tar),rule)) and fs==second_forecast(c,k6,x6);bill['t6']+=rc[tar]
+    a7,k7,x7,old=o7[u];t=r['t7'];rc=verify_trip(rg,k,r,t,ps,7,l7,a7,'second_whole428');assert a7<l8 and set(rc)=={tar} and k7==token(t,tar) and x7==int(event(process(t,tar),rule)) and old==action(c,k6,x6,k7,x7,mi,total);bill['t7']+=rc[tar]
+    tie=bool(DU[k6]==DU[k7]==0);assert tie==(u in pr8);row=dict(i=i,k=k,w=w,u=u,root=r['rt'],g=r['g'],stratum=sv,tie=tie,process_status=old['status'],before=dict(old=old['keep']['full'],ordinary=old['keep']['ordinary']),target=tar,contrast=ars[1])
+    if tie:
+     loc=bb.local(e,r['g'],p['j'],q,k4,k5,c,old['posterior'] if old['winner'] is not None else c['pr']);card=prep_card(loc,sel,public_coin(i,w,k,u,4288));assert card==pr8[u];rt,b8,bsid,ch=c8[u];eo,codes=o8[u];assert l8<rt<eo<l9 and bsid==r['t8'][0] and b8==rg[k,bsid][0][8];route={name:card['choose'][name][b8] for name in STAGES};assert route==ch
+     zz,cost,base=rawpay(rg,k,r,r['t8'],ps,8,l8,eo,ars,'trial8_428',rt);assert codes=={str(ii):z for ii,z in enumerate(zz)};bill.update(t8shared=base,t8physical_interventions=sum(cost));assert all(z%16//4==b8 for z in zz)
+     en9,z9=o9[u];assert l9<en9<lock;rs9,cs9,base9=rawpay(rg,k,r,r['t9'],ps,9,l9,en9,[tar],'trial9_428');assert rs9==[z9];pay9=cs9[0]+base9;bill['t9']+=pay9
+     forks={};risks={};jointread={}
+     for opt in (0,1):
+      first,later=after8(loc,opt,zz[opt]);assert dict(seen=first,L9=later.tolist())==pr9[u][str(opt)]
+      a=result9(first,later,z9,loc,opt,old,mi,beta);forks[str(opt)]=a
+      # Independent check of signed/scene/target factorisation; future draws cannot enter this calculation.
+      for prior,tab,code,obs in ((loc.pk,loc.l[opt],zz[opt],first),(np.array(first['full']),later,z9,a['r9'])):
+       pz=prior[:,None]*tab;ix=(BASEBIT==code%16//4)&(SCORE==code//16);pa=pz[:,ix].sum(1);pw=pz[:,code];assert np.allclose(pa/pa.sum(),obs['score_base']) and np.allclose(pw/pw.sum(),obs['full'])
+      # At the actually encountered base endpoint, both rivals' previously sealed probabilities of the four possible new endpoint types.
+      tbl=loc.l[opt].reshape(3,5,4,4);cond=tbl[:,:,b8,:].sum(1);risks[str(opt)]=(cond/cond.sum(1,keepdims=True)).tolist()
+      extra=0.
+      for pr,lik,obs,cd in ((loc.pk,loc.l[opt],first,zz[opt]),(np.asarray(first['full']),later,a['r9'],z9)):
+       ps0=normalize(pr*lik[:,SCORE==cd//16].sum(1));extra+=float((np.asarray(obs['score_base'])-ps0)@loc.u[:,0])
+      jointread[str(opt)]=dict(scene_shift=extra,value=a['value']+beta*extra,keep=int(a['value']+beta*extra>0))
+     got=dict(policy={name:forks[str(opt)]['full'] for name,opt in route.items()},fork=forks,ordinary=forks['0']['ordinary'],fixed_masked=forks['0']['masked'],self_masked=forks[str(route['adaptive'])]['masked']);assert got==dec[u]
+     oldbridge=bb.issue(e,r['g'],p['j'],q,k4,k5,c);ov=decide(c,oldbridge,old,k6,k7,zz[0],mi,read(P27/'fit'/'model.json')['alpha'])['value']['full'];ov4=((mi['kappa']+3)*ov+(z9//16-2))/(mi['kappa']+4)
+     row.update(route=route,gain_at_b=loc.gain[:,b8].tolist(),expected_cost=loc.cost.tolist(),prediction_diff=card['learned_target_minus_contrast'][b8],routes_by_base=card['choose']['adaptive'],observed8=zz,observed9=z9,base8=b8,cost8=[base+v for v in cost],cost9=pay9,fork=forks,expect_end_given_base=risks,utility_by_K=loc.u.tolist(),jointread=jointread,old427_3=ov,old427_paid4=ov4,lines=[l6,a6,a7,l8,rt,eo,l9,en9,lock,end])
+    else:assert dec[u]==dict(no_extra=True,full=old['keep']['full'],ordinary=old['keep']['ordinary'])
+    held=[]
+    for it,z in enumerate(r['held'],24):
+     out=fresh(rg,k,r,z,ps,it,lock,'future428');a=endpoints(rg,k,z,tar,r['g']);assert int(a[0])==out[idx] and max(rg[k,sid][1] for sid in z[2].values())<end;held.append(a);bill['held']+=sum(steps(rg[k,sid][0]) for sid in (z[0],z[1],*z[2].values()))
+    assert len(held)==32;yr=np.asarray(held)[:,:5];row['halves']=[yr[:16].sum(0).tolist(),yr[16:].sum(0).tolist()];rows.append(row);ct.update(primary=int(sv==1),secondary=int(sv==2),paired_extra=int(tie),held=32)
+   ct['screen']+=len(pp)
+ assert not roots.intersection(np.load(P26/'fit'/'training_ids.npz')['ids'])
+ # Independent numeric namespaces. Read actual reported prior min/max from stored ordinary task lists for V427.
+ for v in read(P26/'blind1'/'audit.json')['workers']:assert max(v['range'])<min(roots)
+ prev=P27/'blind1'/'capture'/str(i);pmax=max(int(z['rt']) for d in prev.glob('window_*') for z in read(d/'records.json')['rows'].values());assert pmax<min(roots)
+ f=o/f'verified_{i}.json.gz'
+ with gzip.open(f,'xt',encoding='utf8') as g:g.write(encode_json(rows))
+ return dict(i=i,counts=ct,physical=ph,bill=bill,sha=sha(f),roots=sorted(roots),prior_same_source_max=pmax,range=[min(roots),max(roots)])
+if __name__=='__main__':
+ o=P28/'blind1';s=read(o/'start.json');e=read(o/'exit.json');assert e['complete'] and s['code']==sha(P28/'trial428.py') and s['model']==sha(P28/'fit'/'model.json')
+ with ProcessPoolExecutor(8) as pool:rs=list(pool.map(verify_source,range(8)))
+ ct=Counter();ph=Counter();bill=Counter();roots=set()
+ for v,b in zip(rs,e['workers']):
+  assert v['i']==b['i'] and Counter(v['counts'])==Counter(b['counts']) and v['physical']==b['physical'];roots.update(v.pop('roots'));ct.update(v['counts']);ph.update(v['physical']);bill.update(v['bill'])
+ assert max(v['prior_same_source_max'] for v in rs)<min(roots) and sum(bill.values())==ph['steps']
+ dump(o/'audit.json',dict(complete=True,counts=ct,physical=ph,bill=bill,roots=len(roots),root_overlap_training_and_V426_V427=0,selection_cpu_seconds=sum(v['selection_process_seconds'] for v in e['workers']),workers=rs,code=sha(P28/'audit428.py'),native=sha(o/'exit.json')));print(dict(ct),flush=True)

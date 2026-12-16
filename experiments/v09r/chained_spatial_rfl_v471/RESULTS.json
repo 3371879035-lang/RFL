@@ -1,0 +1,370 @@
+{
+  "discovery": {
+    "receipts": 64,
+    "total": 256,
+    "repro": 157,
+    "any": 6,
+    "same": 1,
+    "menu": 6,
+    "picked": 0,
+    "fixed": 4
+  },
+  "development": {
+    "pilot": {
+      "panel": {
+        "brier": [
+          0.05943393997018339,
+          0.059212154281743895,
+          0.13874290182854102
+        ],
+        "counts": {
+          "any": 56,
+          "den": 340,
+          "eligible_roots": 56,
+          "fixed": 55,
+          "full": 31,
+          "hit_roots": 14,
+          "receipts": 85,
+          "repro": 235,
+          "sealed": 13,
+          "shuffle": 29,
+          "summary": 11
+        },
+        "freq_brier": [
+          0.06277566455922795,
+          0.07427904943756912,
+          0.18535480818276975
+        ],
+        "mechanism_go": true
+      },
+      "passed": true,
+      "voi": {
+        "arms": [
+          {
+            "always_fail": 679,
+            "first_buy": 52,
+            "gated_fail": 675,
+            "n": 96,
+            "second_buy": 40,
+            "skipped_beneficial": 16,
+            "skipped_nonbeneficial": 28,
+            "stop_fail": 867
+          },
+          {
+            "always_fail": 764,
+            "first_buy": 83,
+            "gated_fail": 772,
+            "n": 96,
+            "second_buy": 56,
+            "skipped_beneficial": 6,
+            "skipped_nonbeneficial": 7,
+            "stop_fail": 1196
+          }
+        ],
+        "passed": true,
+        "stop_lower95": 0.5145137336686672
+      }
+    }
+  },
+  "status": "FORMAL_COMPLETE",
+  "formal_fit": {
+    "end_ns": 1797014438333907700,
+    "examples": 46285,
+    "first": 2340000000000000,
+    "last": 2340000000000663,
+    "mid": 459.375,
+    "params": 41812,
+    "rank_pairs": 231060,
+    "roots": 664,
+    "seconds": 901.8589999999967,
+    "start_ns": 1797013536467167200,
+    "steps_per_arm": 10036154,
+    "updates_per_arm": 4648
+  },
+  "timestamps_ns": [
+    1797013534542400600,
+    1797014600082873100,
+    1797014760181572100,
+    1797014760302731900,
+    1797014936174101100
+  ],
+  "mechanism": {
+    "counts": {
+      "eligible": 96,
+      "repair_roots": 64,
+      "A_revoked": 2,
+      "A_local_kept": 2,
+      "A_route": 24,
+      "A_buy": 96,
+      "B_revoked": 2,
+      "B_local_kept": 2,
+      "B_route": 26,
+      "B_buy": 94,
+      "full_routes": 96,
+      "full_synergy": 1,
+      "full_prevent": 46,
+      "sealed_routes": 94,
+      "sealed_synergy": 0,
+      "sealed_prevent": 23,
+      "shuffle_routes": 95,
+      "shuffle_synergy": 2,
+      "shuffle_prevent": 42,
+      "summary_routes": 96,
+      "summary_synergy": 7,
+      "summary_prevent": 13,
+      "full": 47,
+      "sealed": 23,
+      "shuffle": 44,
+      "summary": 20
+    },
+    "metrics": {
+      "brier_backtrack": {
+        "point": 0.03051455745241074,
+        "low": -0.0006487135266122802,
+        "high": 0.061677828431433754,
+        "support": 128,
+        "num": 15.623453415634298,
+        "den": 512.0,
+        "passed": false
+      },
+      "brier_close": {
+        "point": 0.006459529722212469,
+        "low": -0.0060010720206811925,
+        "high": 0.01892013146510613,
+        "support": 128,
+        "num": 3.307279217772784,
+        "den": 512.0,
+        "passed": false
+      },
+      "brier_terminal": {
+        "point": 0.020510222069750873,
+        "low": -0.0011874932059814589,
+        "high": 0.042207937345483205,
+        "support": 128,
+        "num": 10.501233699712447,
+        "den": 512.0,
+        "passed": false
+      },
+      "vs_summary": {
+        "point": 0.0703125,
+        "low": 0.003993354509708419,
+        "high": 0.13663164549029158,
+        "support": 64,
+        "num": 27.0,
+        "den": 384.0,
+        "passed": true
+      },
+      "vs_sealed": {
+        "point": 0.0625,
+        "low": -0.010017006493241637,
+        "high": 0.13501700649324164,
+        "support": 64,
+        "num": 24.0,
+        "den": 384.0,
+        "passed": false
+      },
+      "vs_shuffle": {
+        "point": 0.0078125,
+        "low": -0.022189595539007095,
+        "high": 0.037814595539007095,
+        "support": 64,
+        "num": 3.0,
+        "den": 384.0,
+        "passed": false
+      },
+      "withdraw": {
+        "point": 0.0,
+        "low": -0.043619389020933146,
+        "high": 0.043619389020933146,
+        "support": 128,
+        "num": 0.0,
+        "den": 128.0,
+        "passed": false
+      },
+      "gain": {
+        "point": 0.2,
+        "low": -0.19479764182932313,
+        "high": 0.5947976418293232,
+        "support": 2,
+        "num": 0.4,
+        "den": 2.0,
+        "passed": false
+      }
+    },
+    "brier": [
+      [
+        0.10221017386385688,
+        0.05255665083931664,
+        0.15280665102280463
+      ],
+      [
+        0.10456620408447849,
+        0.05231312391372449,
+        0.15324223112787516
+      ],
+      [
+        0.13508076153688944,
+        0.05877265363593712,
+        0.17375245319762617
+      ]
+    ],
+    "passed": false
+  },
+  "learning": {
+    "metrics": {
+      "steps": {
+        "point": -264.0,
+        "low": -1037.7068973530959,
+        "high": 509.706897353096,
+        "support": 64,
+        "num": -16896.0,
+        "den": 64.0,
+        "passed": false
+      },
+      "early": {
+        "point": 1.46875,
+        "low": -1.9675181933497492,
+        "high": 4.905018193349749,
+        "support": 64,
+        "num": 94.0,
+        "den": 64.0,
+        "passed": false
+      },
+      "recurrence": {
+        "point": 0.03589375448671931,
+        "low": -0.009398692584168443,
+        "high": 0.08118620155760706,
+        "support": 61,
+        "num": 50.0,
+        "den": 1393.0,
+        "passed": false
+      }
+    },
+    "arms": [
+      {
+        "first_buy": 359,
+        "second_buy": 188,
+        "blocks": 512,
+        "physical": 786432,
+        "entry_steps": 77513,
+        "entry_fail": 418,
+        "early_entry_fail": 99,
+        "early_entry_steps": 20783,
+        "deploy_steps": 529346,
+        "deploy_fail": 2968,
+        "early_deploy_fail": 624,
+        "early_deploy_steps": 124248,
+        "probe1_steps": 116645,
+        "probe1_fail": 556,
+        "probe2_steps": 62928,
+        "probe2_fail": 293,
+        "steps": 569856,
+        "early": 965,
+        "repeated": 749,
+        "opportunities": 1393,
+        "attained": 48,
+        "early_probe1_fail": 158,
+        "early_probe1_steps": 31021,
+        "early_probe2_fail": 84,
+        "early_probe2_steps": 20556
+      },
+      {
+        "first_buy": 291,
+        "second_buy": 116,
+        "blocks": 512,
+        "physical": 786432,
+        "entry_steps": 77513,
+        "entry_fail": 418,
+        "early_entry_fail": 99,
+        "early_entry_steps": 20783,
+        "deploy_steps": 572540,
+        "deploy_fail": 2737,
+        "early_deploy_fail": 767,
+        "early_deploy_steps": 133101,
+        "probe1_steps": 95878,
+        "probe1_fail": 425,
+        "early_probe1_fail": 143,
+        "early_probe1_steps": 29944,
+        "probe2_steps": 40501,
+        "probe2_fail": 160,
+        "steps": 552960,
+        "early": 1059,
+        "repeated": 799,
+        "opportunities": 1393,
+        "attained": 48,
+        "early_probe2_fail": 50,
+        "early_probe2_steps": 12780
+      }
+    ],
+    "passed": false
+  },
+  "hashes": {
+    "audit471.py": "e1748fc9dcd6bb24a2ec5cc1d83dad2aa2cfad18aec801daea4ad88d31fa21d0",
+    "audit_patch471.py": "0037cd219bb27782579b494a0e1d2d9166a356e2a5bc86ca2328e62ba53d8361",
+    "bottleneck.json": "21f4c17385e0d12a28905b13eb476854150d0cb89008c2c3f1cdd9aae29a3bb9",
+    "bottleneck471.py": "8ca60ad9feb8fe5eb87f61343f5e1fdb97b3af70782b5b6ec67f130b833743e8",
+    "brain471.py": "fea9ee152f521273f9835bfeddf7f2acb26ecaf3ad99522f216d5c86395c1482",
+    "build471.py": "0db2c76c09decf625fee5d15980c6c49f3fe98cadbdd3519613689193aa8e53c",
+    "cal.json": "36067a0fed0f5670113fcb9d4378166c8aa47ad0ba3e1fa38e803aa17eab8cac",
+    "cal_raw.json": "e4c192647e247ef32c6ad97862c32b07319028afcaa04fb2d7dc6ae81d00c3d7",
+    "ceiling471.py": "ef49526313a13b20bfcc20eeccb0979be3800d72144e1fcdee0c93836f386e7c",
+    "detour471.py": "8fe0c3e7210111d18c2b32d16644d6efc335978ff7656642636eab7f1b5e8913",
+    "detourprobe.json": "c2f7fc3922bc45f5881b59e133d6221a365ec85a95b51152e4a15b79752d26fd",
+    "detourprobe471.py": "b598d4520a3cf5d9b3341b8ce08cfcc49d207d865c5b7bd61da312fdadf424c9",
+    "dev471.py": "789ae7771088a1249e39ac88ea95fc96fd666346275f7b4a2d347add9550e64f",
+    "final_fit.json": "4fd42b63723868b260aa1d5cdb5c0090a487cd51bbf61091ae779c1d404a8bf7",
+    "final_gate.json": "b589f847ecc44cd7647022c72b092d9343bae65165ae565e6d5e0c07dfc9fe12",
+    "final_gatecal.json": "616880ebb28ebc3dbec2d3da6976cc205ba53c70c70a729ef92fd65b9389d79f",
+    "final_gatefit.json": "04576eac4ca6f9631a36ca68c10cefbc9f08835709b7015e7b51524ae2e1b8e8",
+    "final_ordinary.pt": "5e4ed55a679573de499afb14daa560bf643bf89bb72aee7d9c6aac07821ba1c4",
+    "final_rfl.pt": "6563d8c308f2cde443773a92721c68f84963ba63e7b1c7fe6a364a538094fbc7",
+    "finish.json": "dac7914c2a2e36e85cde222f28e615a8aeb2cefc48d369220e3bea2981c7b484",
+    "fit471.py": "22572bcd3d778693057ee09c700f0f58944d8cd9a04305e8e532310c45837d14",
+    "gatecheck471.py": "50245cf35ef8e2698d4b24cf048c179bf6f01bdfd7f36bf211a94458dd503ac6",
+    "lock.json": "dd84de34580518c02bf5767632020ee03a8b3401d8dabe9e34c7f4059476be4d",
+    "loop471.py": "47b417928782747747c86ccfbf95004964549220eeccc2c763f628524d7316e1",
+    "mech_commit.json": "23ddb284196ee55b69ff525fc7b652109614a9583ca8219d69f0640dd19adb85",
+    "mech_grades.json": "7f127439bea8d36858be6754e1892eb89ce89ea73e6c9d366c8ddb42e29a5ce4",
+    "METHOD.md": "4d4ff72980bccd9f7845aa5d68e969ecc44a2eb3df068d05b624f367110fd19a",
+    "mid_ordinary.pt": "8f8295a4179c9855155df79cddf00a74d254fa41f0874f05133a287ce49f4acb",
+    "mid_rfl.pt": "ac9935def0ef105afc2055e048fcce4f08a9e4a1889a5d1d46b03a003bba8d0a",
+    "models_lock.json": "8ce80215c0e44a247a5344b26736e7d1625793518b6fd3ffec89ec331e715bd4",
+    "navigator471.py": "83a337040d272267160c71967dd8643f09383650741b053945c59bd8622be89e",
+    "navprobe.json": "40d0adf3c54a7eda22cb0a9384d82e081155e066a1565e386574bf5e51ce0b75",
+    "navprobe471.py": "5c3d7108ce550defc6f7395b5a8812ac8a638622096804ca9c9f3027dccb43c8",
+    "open.json": "d7f3bb2ca6963e5252f10041f9054a36900b047a3b1d9b7cff11dd723a6bd0e1",
+    "panel471.py": "b2c68e6744102cf343be945cffd366fe088153dbf119ad2387192fb2c2a2045a",
+    "pilot_fit.json": "5fe14b78ea83ff50bc2b77344918b7a73d6ecdda25699eca3eff4ab916e080d8",
+    "pilot_forecast.json": "f7a2488f21ccd912f011ab1bc81016bc10a734c2bc1c05549a4f5a59695c8bba",
+    "pilot_forecastfit.json": "f911462d9b01295a61d8b84051bac4040d4221177daef2b62d63368ab860b88a",
+    "pilot_gate.json": "0ff4557de6c9fdc25d15df60f4e5e5482b838d123782d6503ce0ff6d3b50d326",
+    "pilot_gatecal.json": "f512f369055eb626c6920f5c6454e68f712cd42a28091983e159907282372fbe",
+    "pilot_gatecheck.json": "1cc2419007db4549b61c61673bcb5de804816285e598dd4a3b5063886ebfd262",
+    "pilot_gatefit.json": "846845130444b1fee58d89df63a21c91de2a1d41e40bbaf7c91984ad2cbac90b",
+    "pilot_gatestat.json": "bd2553731842424975a0c94c986d756906e2da89213fc3408ab83b5c5135c042",
+    "pilot_oracle_uncorrected.json": "3b928f29bfc6b25589a7eedb07c7885631d9e4c47f34412b5ef79d29a452744d",
+    "pilot_ordinary.pt": "bf76574d9f0cb541c3fe9240a3472c9de691e9c28275edf364af2c4f02a710e0",
+    "pilot_panel.json": "d8ccbd90c25f00fd7563cd4989e93261977766e1d1d95fa0b909285047cc6208",
+    "pilot_panelstat.json": "3066d5948144f0bd373de0d90366bde40a15c63e7bee7ca1ebc1e032deaee7cc",
+    "pilot_rfl.pt": "4f4159ff5bfc7579d5631d0bfbd2e3c098fecdd1b0a09919a56cd3f61e52a140",
+    "pilot_wire.json": "e738d93b7e4be20b9bb37ee668d6b07bdc4d7accc160e5558e9e7b729d3a7b91",
+    "probe471.py": "4024113ac8009ffc5f917bbc48f2cf7a99980133b9a2a6d425f254b6d759e66b",
+    "PROTOCOL.md": "d1a2bfe1379de728488bfb1fa4934034c6b8e4fc694f77a23b9bdf2043caf8d1",
+    "refuge471.py": "b44f8ed8a620aa9da351e6ec92ebe6701d534f729a113a159b9133e5a81d3dc5",
+    "refugeprobe.json": "2b827b47cd3809aaf127a55aea73bf3dfbf975ed1449c126e45a3bf21ffcc599",
+    "refugeprobe471.py": "452ecc01207b917bf8b01153eca5677bc42d7678ecf345627149e07338fae806",
+    "region471.py": "7a7b73c5b46f5e8e91ea9946f5ed634e70f05843a7ece1effc134d30f06a8cdb",
+    "regionprobe.json": "33001e9bde9524dc511e88bea41d56321b278c5d67d5b558da73a7dbe47e165f",
+    "report471.py": "d1ee8e45ee1bdcbabb476fa1c8708e819ddde63577f651857c1e1901c74a6605",
+    "run471.py": "6bc3c6b4433fbc13baf0ec16c09e937529b9c23c1334fc9ec4403b284b057264",
+    "seal.json": "c36dc968e5d77efc0194546bb9222c0691c3b84381b2f4a4bc65bb492f49fd60",
+    "spatial471.py": "2deacf3e6432a7a3758d98edd2d7498b67cff8fbb78cd167c9b54320f879985d",
+    "specialize471.py": "a3652dac5e1f2d9268bb983019b572c0d31e0f826b6ea7d3aaad1ad6876c7d22",
+    "speed_commit.json": "0baae095863651d27f022ccf506e49177ecfb099eff9733b128ac23264de8c3c",
+    "speed_grades.json": "ef814b5f49ecca7a2ef37ebfa4ab73693179b25fe517f6a314a8150bb5a30d71",
+    "split.json": "029a567e5cea7770b184ee6d274f85c8b8b265ad2b2ed60d8e15bfbda97c4b02",
+    "split471.py": "8b4336dcfbc17238c4d5968c1a43b2dfb001c61d24efe72076f6c11aa8ca2647",
+    "voi471.py": "a6849e58527f30db63d0b0ff1a2239251b5809e29e99e3772c8c1f074d7f695b",
+    "world471.py": "6622da2132eb8702cd2cc7b378228464cfbb81cb13f551f6dc7e9c96ff1f6619"
+  }
+}

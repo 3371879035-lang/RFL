@@ -1,0 +1,18 @@
+{
+  "version": 316,
+  "seed_start": 31645000,
+  "life_count": 72,
+  "workers": 8,
+  "zones": ["A", "B", "C"],
+  "worlds": ["thermal_change", "thermal_change", "ordinary"],
+  "ordinary_each": 7,
+  "questions": 12,
+  "panel_each": 4,
+  "held_each": 5,
+  "folds": 3,
+  "sweeps": 20,
+  "max_episodes": 46008,
+  "max_steps": 644112,
+  "parameter_updates": 0,
+  "design": "Resume all actual V315 retained policies and only reuse historical paired outcome facts made under that exact policy. Preassign current, act-at-first and act-at-second full trials, not triggered by success. Ask for one more continuation only after an actual candidate or parent failure at a reached post-wait proposal. Learn from actual comparisons and reconsider the next proposal repeatedly on new real feedback. Compare against forced-next and same-data state-only reconsideration, sharing the initial timing reader and all experiments. New separate actual whole-policy panels and held outcomes. Never use held data to teach; no gradient updates."
+}

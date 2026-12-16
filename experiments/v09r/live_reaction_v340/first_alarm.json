@@ -1,0 +1,1049 @@
+{
+  "scope": "exploratory, no new collection or selection; different later hypotheses can name different goals",
+  "total": {
+    "served": {
+      "anysafe": 574,
+      "no_correct_proposed_move_anywhere": 145,
+      "some_proposed_move_would_work": 429,
+      "alarms": 1764,
+      "native_keeps_target": 1083,
+      "risk_sum_at_alarm": 804.5947335754463,
+      "rescue_sum_at_alarm": 356.4591790415375,
+      "harm_sum_at_alarm": 76.90491276400243,
+      "risk_events": 681,
+      "rescue_events": 154,
+      "harm_events": 137,
+      "already_had_a_good_move_but_timing_missed": 234,
+      "has_another_later_alarm": 1401,
+      "actual_now_better_than_skip_first": 125,
+      "actual_now_worse_than_skip_first": 185,
+      "actual_same_as_skip_first": 1454,
+      "passed_possible_head_rescue": 41,
+      "target_savable_at_other_time_only": 146,
+      "target_really_lost_no_single_safe_rescue": 316,
+      "target_savable_here_wrong_move": 65,
+      "target_saved": 154
+    },
+    "draft": {
+      "anysafe": 574,
+      "no_correct_proposed_move_anywhere": 122,
+      "some_proposed_move_would_work": 452,
+      "alarms": 1871,
+      "native_keeps_target": 1186,
+      "risk_sum_at_alarm": 810.8204844750398,
+      "rescue_sum_at_alarm": 319.21434111412395,
+      "harm_sum_at_alarm": 84.6136424459518,
+      "risk_events": 685,
+      "rescue_events": 161,
+      "harm_events": 162,
+      "already_had_a_good_move_but_timing_missed": 254,
+      "has_another_later_alarm": 1374,
+      "actual_now_better_than_skip_first": 138,
+      "actual_now_worse_than_skip_first": 209,
+      "actual_same_as_skip_first": 1524,
+      "target_savable_at_other_time_only": 164,
+      "passed_possible_head_rescue": 37,
+      "target_really_lost_no_single_safe_rescue": 298,
+      "target_savable_here_wrong_move": 62,
+      "target_saved": 161
+    }
+  },
+  "sources": [
+    {
+      "i": 0,
+      "arms": {
+        "served": {
+          "anysafe": 28,
+          "no_correct_proposed_move_anywhere": 7,
+          "some_proposed_move_would_work": 21,
+          "alarms": 183,
+          "native_keeps_target": 144,
+          "risk_sum_at_alarm": 46.223998781177215,
+          "rescue_sum_at_alarm": 35.18284858768118,
+          "harm_sum_at_alarm": 6.292929949115879,
+          "risk_events": 39,
+          "rescue_events": 11,
+          "harm_events": 13,
+          "already_had_a_good_move_but_timing_missed": 8,
+          "has_another_later_alarm": 125,
+          "actual_now_better_than_skip_first": 13,
+          "actual_now_worse_than_skip_first": 17,
+          "actual_same_as_skip_first": 153,
+          "passed_possible_head_rescue": 2,
+          "target_savable_at_other_time_only": 7,
+          "target_really_lost_no_single_safe_rescue": 15,
+          "target_savable_here_wrong_move": 6,
+          "target_saved": 11
+        },
+        "draft": {
+          "anysafe": 28,
+          "no_correct_proposed_move_anywhere": 6,
+          "some_proposed_move_would_work": 22,
+          "alarms": 207,
+          "native_keeps_target": 176,
+          "risk_sum_at_alarm": 33.665987410524394,
+          "rescue_sum_at_alarm": 19.13896145001027,
+          "harm_sum_at_alarm": 4.856694883525358,
+          "risk_events": 31,
+          "rescue_events": 11,
+          "harm_events": 9,
+          "already_had_a_good_move_but_timing_missed": 7,
+          "has_another_later_alarm": 99,
+          "actual_now_better_than_skip_first": 8,
+          "actual_now_worse_than_skip_first": 7,
+          "actual_same_as_skip_first": 192,
+          "target_savable_at_other_time_only": 6,
+          "passed_possible_head_rescue": 4,
+          "target_really_lost_no_single_safe_rescue": 8,
+          "target_savable_here_wrong_move": 6,
+          "target_saved": 11
+        }
+      },
+      "examples": {
+        "rescued": {
+          "source": 0,
+          "root": 61220017,
+          "served_model": "p8",
+          "t": 7,
+          "goal": 1,
+          "current_heat": 1.0,
+          "time_to_due": 2.0,
+          "native_action": 2,
+          "chosen_action": 3,
+          "native": 2,
+          "served": 3,
+          "all_four": [
+            2,
+            2,
+            2,
+            3
+          ],
+          "predicted": {
+            "risk": 0.09547287225723267,
+            "rescue": 0.06806376576423645,
+            "harm": 0.009919000789523125,
+            "wait": -0.355347603559494
+          },
+          "warm": {
+            "t": 6,
+            "g": 1,
+            "b": 0
+          },
+          "warm_outcome": 2,
+          "half": {
+            "t": 11,
+            "g": 2,
+            "b": 2
+          },
+          "half_outcome": 2
+        },
+        "harm": {
+          "source": 0,
+          "root": 61210037,
+          "served_model": "p8",
+          "t": 6,
+          "goal": 1,
+          "current_heat": 4.0,
+          "time_to_due": 1.0,
+          "native_action": 1,
+          "chosen_action": 3,
+          "native": 2,
+          "served": 0,
+          "all_four": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "predicted": {
+            "risk": 0.9946491718292236,
+            "rescue": 0.797356903553009,
+            "harm": 0.13263094425201416,
+            "wait": 0.18268990516662598
+          },
+          "warm": {
+            "t": 6,
+            "g": 1,
+            "b": 2
+          },
+          "warm_outcome": 2,
+          "half": {
+            "t": 6,
+            "g": 1,
+            "b": 2
+          },
+          "half_outcome": 2
+        }
+      }
+    },
+    {
+      "i": 1,
+      "arms": {
+        "served": {
+          "anysafe": 81,
+          "no_correct_proposed_move_anywhere": 23,
+          "some_proposed_move_would_work": 58,
+          "alarms": 209,
+          "native_keeps_target": 141,
+          "risk_sum_at_alarm": 87.58314763143426,
+          "rescue_sum_at_alarm": 53.889977020945636,
+          "harm_sum_at_alarm": 7.1978168482335825,
+          "risk_events": 68,
+          "rescue_events": 25,
+          "harm_events": 19,
+          "already_had_a_good_move_but_timing_missed": 23,
+          "has_another_later_alarm": 162,
+          "actual_now_better_than_skip_first": 11,
+          "actual_now_worse_than_skip_first": 21,
+          "actual_same_as_skip_first": 177,
+          "target_savable_at_other_time_only": 13,
+          "target_saved": 25,
+          "passed_possible_head_rescue": 10,
+          "target_really_lost_no_single_safe_rescue": 25,
+          "target_savable_here_wrong_move": 5
+        },
+        "draft": {
+          "anysafe": 81,
+          "no_correct_proposed_move_anywhere": 17,
+          "some_proposed_move_would_work": 64,
+          "alarms": 228,
+          "native_keeps_target": 143,
+          "risk_sum_at_alarm": 95.46058758786239,
+          "rescue_sum_at_alarm": 50.848436672039185,
+          "harm_sum_at_alarm": 14.350039277891218,
+          "risk_events": 85,
+          "rescue_events": 26,
+          "harm_events": 28,
+          "already_had_a_good_move_but_timing_missed": 29,
+          "has_another_later_alarm": 173,
+          "actual_now_better_than_skip_first": 14,
+          "actual_now_worse_than_skip_first": 34,
+          "actual_same_as_skip_first": 180,
+          "target_savable_at_other_time_only": 19,
+          "target_saved": 26,
+          "passed_possible_head_rescue": 9,
+          "target_really_lost_no_single_safe_rescue": 34,
+          "target_savable_here_wrong_move": 6
+        }
+      },
+      "examples": {
+        "rescued": {
+          "source": 1,
+          "root": 61220002,
+          "served_model": "p4",
+          "t": 8,
+          "goal": 1,
+          "current_heat": 19.0,
+          "time_to_due": 5.0,
+          "native_action": 1,
+          "chosen_action": 3,
+          "native": 0,
+          "served": 1,
+          "all_four": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "predicted": {
+            "risk": 0.6323958039283752,
+            "rescue": 0.48717382550239563,
+            "harm": 0.012751949951052666,
+            "wait": 0.1292647421360016
+          },
+          "warm": {
+            "t": 8,
+            "g": 1,
+            "b": 0
+          },
+          "warm_outcome": 0,
+          "half": {
+            "t": 8,
+            "g": 1,
+            "b": 3
+          },
+          "half_outcome": 1
+        },
+        "harm": {
+          "source": 1,
+          "root": 61200008,
+          "served_model": "p4",
+          "t": 5,
+          "goal": 2,
+          "current_heat": 6.0,
+          "time_to_due": 2.0,
+          "native_action": 2,
+          "chosen_action": 1,
+          "native": 3,
+          "served": 2,
+          "all_four": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "predicted": {
+            "risk": 0.24462354183197021,
+            "rescue": 0.1380934715270996,
+            "harm": 0.08932878077030182,
+            "wait": -0.024909814819693565
+          },
+          "warm": {
+            "t": 3,
+            "g": 2,
+            "b": 1
+          },
+          "warm_outcome": 3,
+          "half": null,
+          "half_outcome": 3
+        }
+      }
+    },
+    {
+      "i": 2,
+      "arms": {
+        "served": {
+          "anysafe": 73,
+          "no_correct_proposed_move_anywhere": 16,
+          "some_proposed_move_would_work": 57,
+          "alarms": 249,
+          "target_saved": 28,
+          "risk_sum_at_alarm": 100.58666007872671,
+          "rescue_sum_at_alarm": 37.20785306746294,
+          "harm_sum_at_alarm": 10.637095311442572,
+          "risk_events": 100,
+          "rescue_events": 28,
+          "harm_events": 27,
+          "already_had_a_good_move_but_timing_missed": 24,
+          "actual_now_better_than_skip_first": 34,
+          "actual_now_worse_than_skip_first": 28,
+          "actual_same_as_skip_first": 187,
+          "native_keeps_target": 149,
+          "has_another_later_alarm": 184,
+          "passed_possible_head_rescue": 5,
+          "target_savable_at_other_time_only": 13,
+          "target_really_lost_no_single_safe_rescue": 51,
+          "target_savable_here_wrong_move": 8
+        },
+        "draft": {
+          "anysafe": 73,
+          "no_correct_proposed_move_anywhere": 21,
+          "some_proposed_move_would_work": 52,
+          "alarms": 237,
+          "target_savable_at_other_time_only": 16,
+          "risk_sum_at_alarm": 107.3202958671609,
+          "rescue_sum_at_alarm": 40.01037710871467,
+          "harm_sum_at_alarm": 13.311944143082718,
+          "risk_events": 99,
+          "rescue_events": 22,
+          "harm_events": 30,
+          "already_had_a_good_move_but_timing_missed": 25,
+          "has_another_later_alarm": 153,
+          "actual_now_better_than_skip_first": 29,
+          "actual_now_worse_than_skip_first": 33,
+          "actual_same_as_skip_first": 175,
+          "native_keeps_target": 138,
+          "passed_possible_head_rescue": 5,
+          "target_saved": 22,
+          "target_really_lost_no_single_safe_rescue": 55,
+          "target_savable_here_wrong_move": 6
+        }
+      },
+      "examples": {
+        "rescued": {
+          "source": 2,
+          "root": 61200000,
+          "served_model": "p20",
+          "t": 7,
+          "goal": 1,
+          "current_heat": 7.0,
+          "time_to_due": 2.0,
+          "native_action": 2,
+          "chosen_action": 3,
+          "native": 0,
+          "served": 1,
+          "all_four": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "predicted": {
+            "risk": 0.5830366611480713,
+            "rescue": 0.3507729172706604,
+            "harm": 0.012245104648172855,
+            "wait": -0.05914313718676567
+          },
+          "warm": {
+            "t": 5,
+            "g": 1,
+            "b": 3
+          },
+          "warm_outcome": 0,
+          "half": null,
+          "half_outcome": 0
+        },
+        "harm": {
+          "source": 2,
+          "root": 61210003,
+          "served_model": "p20",
+          "t": 7,
+          "goal": 2,
+          "current_heat": 3.0,
+          "time_to_due": 5.0,
+          "native_action": 2,
+          "chosen_action": 3,
+          "native": 3,
+          "served": 1,
+          "all_four": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "predicted": {
+            "risk": 0.2096485197544098,
+            "rescue": 0.1171279102563858,
+            "harm": 0.05325499176979065,
+            "wait": -0.029778379946947098
+          },
+          "warm": {
+            "t": 2,
+            "g": 2,
+            "b": 2
+          },
+          "warm_outcome": 3,
+          "half": {
+            "t": 3,
+            "g": 2,
+            "b": 1
+          },
+          "half_outcome": 3
+        }
+      }
+    },
+    {
+      "i": 3,
+      "arms": {
+        "served": {
+          "anysafe": 58,
+          "no_correct_proposed_move_anywhere": 17,
+          "some_proposed_move_would_work": 41,
+          "passed_possible_head_rescue": 3,
+          "alarms": 228,
+          "native_keeps_target": 120,
+          "risk_sum_at_alarm": 110.96295249368995,
+          "rescue_sum_at_alarm": 34.43322382546732,
+          "harm_sum_at_alarm": 7.435443284123421,
+          "risk_events": 108,
+          "rescue_events": 7,
+          "harm_events": 8,
+          "already_had_a_good_move_but_timing_missed": 31,
+          "has_another_later_alarm": 212,
+          "actual_now_better_than_skip_first": 8,
+          "actual_now_worse_than_skip_first": 9,
+          "actual_same_as_skip_first": 211,
+          "target_saved": 7,
+          "target_really_lost_no_single_safe_rescue": 82,
+          "target_savable_at_other_time_only": 15,
+          "target_savable_here_wrong_move": 4
+        },
+        "draft": {
+          "anysafe": 58,
+          "no_correct_proposed_move_anywhere": 13,
+          "some_proposed_move_would_work": 45,
+          "passed_possible_head_rescue": 3,
+          "alarms": 235,
+          "native_keeps_target": 132,
+          "risk_sum_at_alarm": 107.84695736647336,
+          "rescue_sum_at_alarm": 20.8836661703155,
+          "harm_sum_at_alarm": 5.059917528927401,
+          "risk_events": 103,
+          "rescue_events": 15,
+          "harm_events": 11,
+          "already_had_a_good_move_but_timing_missed": 27,
+          "has_another_later_alarm": 167,
+          "actual_now_better_than_skip_first": 11,
+          "actual_now_worse_than_skip_first": 14,
+          "actual_same_as_skip_first": 210,
+          "target_saved": 15,
+          "target_really_lost_no_single_safe_rescue": 67,
+          "target_savable_at_other_time_only": 20,
+          "target_savable_here_wrong_move": 1
+        }
+      },
+      "examples": {
+        "rescued": {
+          "source": 3,
+          "root": 61210001,
+          "served_model": "p16",
+          "t": 4,
+          "goal": 1,
+          "current_heat": 14.0,
+          "time_to_due": 5.0,
+          "native_action": 1,
+          "chosen_action": 3,
+          "native": 0,
+          "served": 1,
+          "all_four": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "predicted": {
+            "risk": 0.9153854846954346,
+            "rescue": 0.4865204989910126,
+            "harm": 0.0027524668257683516,
+            "wait": 0.25146913528442383
+          },
+          "warm": {
+            "t": 3,
+            "g": 1,
+            "b": 3
+          },
+          "warm_outcome": 0,
+          "half": null,
+          "half_outcome": 0
+        },
+        "harm": {
+          "source": 3,
+          "root": 61210006,
+          "served_model": "p16",
+          "t": 3,
+          "goal": 2,
+          "current_heat": 0.0,
+          "time_to_due": 3.0,
+          "native_action": 3,
+          "chosen_action": 1,
+          "native": 1,
+          "served": 0,
+          "all_four": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "predicted": {
+            "risk": 0.8304673433303833,
+            "rescue": 0.23092055320739746,
+            "harm": 0.08634110540151596,
+            "wait": -0.2041032910346985
+          },
+          "warm": {
+            "t": 3,
+            "g": 1,
+            "b": 1
+          },
+          "warm_outcome": 0,
+          "half": {
+            "t": 7,
+            "g": 1,
+            "b": 3
+          },
+          "half_outcome": 1
+        }
+      }
+    },
+    {
+      "i": 4,
+      "arms": {
+        "served": {
+          "anysafe": 99,
+          "no_correct_proposed_move_anywhere": 26,
+          "some_proposed_move_would_work": 73,
+          "alarms": 263,
+          "target_savable_at_other_time_only": 30,
+          "risk_sum_at_alarm": 157.2426214237057,
+          "rescue_sum_at_alarm": 55.29629473521419,
+          "harm_sum_at_alarm": 21.27605247498183,
+          "risk_events": 146,
+          "rescue_events": 30,
+          "harm_events": 27,
+          "already_had_a_good_move_but_timing_missed": 41,
+          "has_another_later_alarm": 224,
+          "actual_now_better_than_skip_first": 19,
+          "actual_now_worse_than_skip_first": 37,
+          "actual_same_as_skip_first": 207,
+          "target_really_lost_no_single_safe_rescue": 71,
+          "native_keeps_target": 117,
+          "target_saved": 30,
+          "passed_possible_head_rescue": 2,
+          "target_savable_here_wrong_move": 15
+        },
+        "draft": {
+          "anysafe": 99,
+          "no_correct_proposed_move_anywhere": 25,
+          "some_proposed_move_would_work": 74,
+          "alarms": 280,
+          "target_savable_at_other_time_only": 30,
+          "risk_sum_at_alarm": 121.90660684672184,
+          "rescue_sum_at_alarm": 37.8322334324415,
+          "harm_sum_at_alarm": 11.70872836434374,
+          "risk_events": 126,
+          "rescue_events": 28,
+          "harm_events": 23,
+          "already_had_a_good_move_but_timing_missed": 45,
+          "has_another_later_alarm": 247,
+          "actual_now_better_than_skip_first": 26,
+          "actual_now_worse_than_skip_first": 41,
+          "actual_same_as_skip_first": 213,
+          "native_keeps_target": 154,
+          "target_really_lost_no_single_safe_rescue": 48,
+          "target_saved": 28,
+          "target_savable_here_wrong_move": 20,
+          "passed_possible_head_rescue": 1
+        }
+      },
+      "examples": {
+        "rescued": {
+          "source": 4,
+          "root": 61200001,
+          "served_model": "p20",
+          "t": 6,
+          "goal": 1,
+          "current_heat": 0.0,
+          "time_to_due": 4.0,
+          "native_action": 1,
+          "chosen_action": 2,
+          "native": 2,
+          "served": 3,
+          "all_four": [
+            2,
+            2,
+            3,
+            2
+          ],
+          "predicted": {
+            "risk": 0.7345659732818604,
+            "rescue": 0.3420686423778534,
+            "harm": 0.02807670459151268,
+            "wait": 0.20604373514652252
+          },
+          "warm": {
+            "t": 6,
+            "g": 1,
+            "b": 3
+          },
+          "warm_outcome": 2,
+          "half": {
+            "t": 6,
+            "g": 1,
+            "b": 2
+          },
+          "half_outcome": 3
+        },
+        "harm": {
+          "source": 4,
+          "root": 61210009,
+          "served_model": "p20",
+          "t": 2,
+          "goal": 2,
+          "current_heat": 4.0,
+          "time_to_due": 6.0,
+          "native_action": 1,
+          "chosen_action": 0,
+          "native": 1,
+          "served": 2,
+          "all_four": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "predicted": {
+            "risk": 0.30032896995544434,
+            "rescue": 0.17408257722854614,
+            "harm": 0.17215116322040558,
+            "wait": -0.05784282833337784
+          },
+          "warm": {
+            "t": 2,
+            "g": 1,
+            "b": 3
+          },
+          "warm_outcome": 1,
+          "half": {
+            "t": 11,
+            "g": 1,
+            "b": 3
+          },
+          "half_outcome": 1
+        }
+      }
+    },
+    {
+      "i": 5,
+      "arms": {
+        "served": {
+          "anysafe": 67,
+          "no_correct_proposed_move_anywhere": 11,
+          "some_proposed_move_would_work": 56,
+          "passed_possible_head_rescue": 10,
+          "alarms": 189,
+          "native_keeps_target": 130,
+          "risk_sum_at_alarm": 82.67924556095386,
+          "rescue_sum_at_alarm": 35.767692104840926,
+          "harm_sum_at_alarm": 7.02761431251,
+          "risk_events": 59,
+          "rescue_events": 17,
+          "harm_events": 13,
+          "already_had_a_good_move_but_timing_missed": 29,
+          "has_another_later_alarm": 140,
+          "actual_now_better_than_skip_first": 12,
+          "actual_now_worse_than_skip_first": 19,
+          "actual_same_as_skip_first": 158,
+          "target_saved": 17,
+          "target_savable_here_wrong_move": 7,
+          "target_savable_at_other_time_only": 15,
+          "target_really_lost_no_single_safe_rescue": 20
+        },
+        "draft": {
+          "anysafe": 67,
+          "no_correct_proposed_move_anywhere": 11,
+          "some_proposed_move_would_work": 56,
+          "passed_possible_head_rescue": 10,
+          "alarms": 189,
+          "native_keeps_target": 130,
+          "risk_sum_at_alarm": 82.67924556095386,
+          "rescue_sum_at_alarm": 35.767692104840926,
+          "harm_sum_at_alarm": 7.02761431251,
+          "risk_events": 59,
+          "rescue_events": 17,
+          "harm_events": 13,
+          "already_had_a_good_move_but_timing_missed": 29,
+          "has_another_later_alarm": 140,
+          "actual_now_better_than_skip_first": 12,
+          "actual_now_worse_than_skip_first": 19,
+          "actual_same_as_skip_first": 158,
+          "target_saved": 17,
+          "target_savable_here_wrong_move": 7,
+          "target_savable_at_other_time_only": 15,
+          "target_really_lost_no_single_safe_rescue": 20
+        }
+      },
+      "examples": {
+        "rescued": {
+          "source": 5,
+          "root": 61220000,
+          "served_model": "p24",
+          "t": 1,
+          "goal": 2,
+          "current_heat": 6.0,
+          "time_to_due": 2.0,
+          "native_action": 2,
+          "chosen_action": 0,
+          "native": 0,
+          "served": 2,
+          "all_four": [
+            2,
+            2,
+            0,
+            1
+          ],
+          "predicted": {
+            "risk": 0.916682243347168,
+            "rescue": 0.3313335180282593,
+            "harm": 0.045055877417325974,
+            "wait": 0.09510712325572968
+          },
+          "warm": {
+            "t": 1,
+            "g": 2,
+            "b": 3
+          },
+          "warm_outcome": 1,
+          "half": null,
+          "half_outcome": 0
+        },
+        "harm": {
+          "source": 5,
+          "root": 61220005,
+          "served_model": "p24",
+          "t": 4,
+          "goal": 2,
+          "current_heat": 0.0,
+          "time_to_due": 2.0,
+          "native_action": 3,
+          "chosen_action": 0,
+          "native": 3,
+          "served": 2,
+          "all_four": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "predicted": {
+            "risk": 0.6570857763290405,
+            "rescue": 0.4034162759780884,
+            "harm": 0.17994371056556702,
+            "wait": 0.020052697509527206
+          },
+          "warm": {
+            "t": 4,
+            "g": 1,
+            "b": 2
+          },
+          "warm_outcome": 3,
+          "half": null,
+          "half_outcome": 3
+        }
+      }
+    },
+    {
+      "i": 6,
+      "arms": {
+        "served": {
+          "anysafe": 75,
+          "no_correct_proposed_move_anywhere": 22,
+          "some_proposed_move_would_work": 53,
+          "alarms": 180,
+          "native_keeps_target": 120,
+          "risk_sum_at_alarm": 76.00293999630958,
+          "rescue_sum_at_alarm": 37.7842328929403,
+          "harm_sum_at_alarm": 5.63295113636976,
+          "risk_events": 60,
+          "rescue_events": 14,
+          "harm_events": 14,
+          "already_had_a_good_move_but_timing_missed": 33,
+          "has_another_later_alarm": 132,
+          "actual_now_better_than_skip_first": 8,
+          "actual_now_worse_than_skip_first": 24,
+          "actual_same_as_skip_first": 148,
+          "passed_possible_head_rescue": 6,
+          "target_really_lost_no_single_safe_rescue": 19,
+          "target_saved": 14,
+          "target_savable_at_other_time_only": 20,
+          "target_savable_here_wrong_move": 7
+        },
+        "draft": {
+          "anysafe": 75,
+          "no_correct_proposed_move_anywhere": 6,
+          "some_proposed_move_would_work": 69,
+          "alarms": 232,
+          "native_keeps_target": 151,
+          "risk_sum_at_alarm": 118.6276362258941,
+          "rescue_sum_at_alarm": 47.835917368776904,
+          "harm_sum_at_alarm": 16.893694488445956,
+          "risk_events": 81,
+          "rescue_events": 20,
+          "harm_events": 32,
+          "already_had_a_good_move_but_timing_missed": 47,
+          "has_another_later_alarm": 173,
+          "actual_now_better_than_skip_first": 18,
+          "actual_now_worse_than_skip_first": 31,
+          "actual_same_as_skip_first": 183,
+          "passed_possible_head_rescue": 2,
+          "target_savable_at_other_time_only": 25,
+          "target_saved": 20,
+          "target_really_lost_no_single_safe_rescue": 33,
+          "target_savable_here_wrong_move": 3
+        }
+      },
+      "examples": {
+        "rescued": {
+          "source": 6,
+          "root": 61220003,
+          "served_model": "p20",
+          "t": 10,
+          "goal": 2,
+          "current_heat": 2.0,
+          "time_to_due": -1.0,
+          "native_action": 3,
+          "chosen_action": 2,
+          "native": 0,
+          "served": 2,
+          "all_four": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "predicted": {
+            "risk": 0.14103788137435913,
+            "rescue": 0.11898685246706009,
+            "harm": 0.007798163685947657,
+            "wait": 0.09287554770708084
+          },
+          "warm": {
+            "t": 2,
+            "g": 1,
+            "b": 1
+          },
+          "warm_outcome": 0,
+          "half": {
+            "t": 10,
+            "g": 2,
+            "b": 1
+          },
+          "half_outcome": 0
+        },
+        "harm": {
+          "source": 6,
+          "root": 61210010,
+          "served_model": "p20",
+          "t": 8,
+          "goal": 2,
+          "current_heat": 0.0,
+          "time_to_due": -1.0,
+          "native_action": 3,
+          "chosen_action": 2,
+          "native": 2,
+          "served": 0,
+          "all_four": [
+            2,
+            2,
+            0,
+            2
+          ],
+          "predicted": {
+            "risk": 0.5799054503440857,
+            "rescue": 0.36292925477027893,
+            "harm": 0.006053335033357143,
+            "wait": 0.2602798640727997
+          },
+          "warm": {
+            "t": 5,
+            "g": 2,
+            "b": 0
+          },
+          "warm_outcome": 0,
+          "half": {
+            "t": 5,
+            "g": 2,
+            "b": 1
+          },
+          "half_outcome": 2
+        }
+      }
+    },
+    {
+      "i": 7,
+      "arms": {
+        "served": {
+          "anysafe": 93,
+          "no_correct_proposed_move_anywhere": 23,
+          "some_proposed_move_would_work": 70,
+          "alarms": 263,
+          "native_keeps_target": 162,
+          "risk_sum_at_alarm": 143.313167609449,
+          "rescue_sum_at_alarm": 66.89705680698498,
+          "harm_sum_at_alarm": 11.405009447225392,
+          "risk_events": 101,
+          "rescue_events": 22,
+          "harm_events": 16,
+          "already_had_a_good_move_but_timing_missed": 45,
+          "has_another_later_alarm": 222,
+          "actual_now_better_than_skip_first": 20,
+          "actual_now_worse_than_skip_first": 30,
+          "actual_same_as_skip_first": 213,
+          "target_really_lost_no_single_safe_rescue": 33,
+          "target_saved": 22,
+          "passed_possible_head_rescue": 3,
+          "target_savable_at_other_time_only": 33,
+          "target_savable_here_wrong_move": 13
+        },
+        "draft": {
+          "anysafe": 93,
+          "no_correct_proposed_move_anywhere": 23,
+          "some_proposed_move_would_work": 70,
+          "alarms": 263,
+          "native_keeps_target": 162,
+          "risk_sum_at_alarm": 143.313167609449,
+          "rescue_sum_at_alarm": 66.89705680698498,
+          "harm_sum_at_alarm": 11.405009447225392,
+          "risk_events": 101,
+          "rescue_events": 22,
+          "harm_events": 16,
+          "already_had_a_good_move_but_timing_missed": 45,
+          "has_another_later_alarm": 222,
+          "actual_now_better_than_skip_first": 20,
+          "actual_now_worse_than_skip_first": 30,
+          "actual_same_as_skip_first": 213,
+          "target_really_lost_no_single_safe_rescue": 33,
+          "target_saved": 22,
+          "passed_possible_head_rescue": 3,
+          "target_savable_at_other_time_only": 33,
+          "target_savable_here_wrong_move": 13
+        }
+      },
+      "examples": {
+        "rescued": {
+          "source": 7,
+          "root": 61210002,
+          "served_model": "p24",
+          "t": 4,
+          "goal": 1,
+          "current_heat": 4.0,
+          "time_to_due": 3.0,
+          "native_action": 2,
+          "chosen_action": 3,
+          "native": 0,
+          "served": 1,
+          "all_four": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "predicted": {
+            "risk": 0.8738731741905212,
+            "rescue": 0.6743070483207703,
+            "harm": 0.04148126766085625,
+            "wait": 0.31815478205680847
+          },
+          "warm": {
+            "t": 6,
+            "g": 2,
+            "b": 0
+          },
+          "warm_outcome": 0,
+          "half": {
+            "t": 6,
+            "g": 2,
+            "b": 1
+          },
+          "half_outcome": 0
+        },
+        "harm": {
+          "source": 7,
+          "root": 61200010,
+          "served_model": "p24",
+          "t": 3,
+          "goal": 1,
+          "current_heat": 6.0,
+          "time_to_due": 3.0,
+          "native_action": 1,
+          "chosen_action": 0,
+          "native": 1,
+          "served": 0,
+          "all_four": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "predicted": {
+            "risk": 0.7290723323822021,
+            "rescue": 0.3434850573539734,
+            "harm": 0.09318132698535919,
+            "wait": -0.07862431555986404
+          },
+          "warm": {
+            "t": 5,
+            "g": 1,
+            "b": 0
+          },
+          "warm_outcome": 0,
+          "half": {
+            "t": 12,
+            "g": 1,
+            "b": 3
+          },
+          "half_outcome": 1
+        }
+      }
+    }
+  ]
+}

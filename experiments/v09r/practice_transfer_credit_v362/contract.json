@@ -1,0 +1,110 @@
+{
+  "version": 362,
+  "receiver_seed": 36258931,
+  "seed": 36240271,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "receiver_banks": {
+    "teachA_near": [
+      135100000,
+      1024
+    ],
+    "teachA_tight": [
+      135200000,
+      1024
+    ],
+    "checkB_near": [
+      135300000,
+      1024
+    ],
+    "checkB_tight": [
+      135400000,
+      1024
+    ]
+  },
+  "receiver_per_source_per_bank": 6144,
+  "receiver_chunk": 384,
+  "banks": {
+    "buy_near": [
+      136100000,
+      640
+    ],
+    "buy_tight": [
+      136200000,
+      640
+    ],
+    "challenge_near": [
+      136300000,
+      2304
+    ],
+    "challenge_tight": [
+      136400000,
+      2304
+    ],
+    "try_near": [
+      136500000,
+      800
+    ],
+    "try_tight": [
+      136600000,
+      800
+    ],
+    "blind_near": [
+      136700000,
+      1280
+    ],
+    "blind_tight": [
+      136800000,
+      1280
+    ]
+  },
+  "origins": [
+    0,
+    8640,
+    17280,
+    34560,
+    0,
+    8640,
+    17280,
+    34560
+  ],
+  "buy_per_bout": 480,
+  "challenge_wave": 288,
+  "waves": 6,
+  "group": 8,
+  "try_per_bout": 600,
+  "blind_per_bout": 960,
+  "meta_ridge": 64,
+  "online_ridge": 2,
+  "order": [
+    "Z",
+    "O",
+    "U",
+    "P",
+    "L",
+    "K",
+    "T"
+  ],
+  "max_receiver_episodes": 196608,
+  "max_receiver_steps": 4000000,
+  "max_eval_episodes": 482304,
+  "max_eval_steps": 9500000,
+  "history": "Use only V361b original first-stage D4 support paths, six archived investigation waves, and own U purchases. No V361b try/blind terminal, choice or performance target, no later eval learning. Exact earlier U history; add one uniformly purchased true outcome by itself (rather than slicing up the batch net). Z/F policies and source-specific historical head inherited intact. Common pair outcomes on fresh receiver banks A and B. Reuse physical receipt across counterfactual readouts; not extra independent trials. Credit per 100 eligible consensus receivers, A only labels training, B is a separate check of measurement reliability. Joint-batch minus sum-of-individuals explicitly reported.",
+  "learning": "Prospective features only: public prefix/offer/goal/probabilities, pre/post-candidate margins, real observation count, and first-order softmax-head influence of each hypothetical result on other pre-opened consensual candidates of that same wave (exclude itself). Imagined branches are covariates, never actual labels or committed writes. Learn two identically standardized ridge heads excluding the evaluation lineage: T targets true signed change in future actions on A after one actual experience; K targets whether the same individual trial found a counterexample. Same examples/features/penalty; only the teaching target changes. No tuning to B, try or blind.",
+  "comparison": "New roots and arena seed, 64 matched bouts/eight actor lineages. U same-group uniform; P frozen historical p+; L its own updated p+; K matched learned rank for local discovery; T matched learned rank for subsequent action value. Same one ticket per group <=8 within common action, origin and goal. Six waves, decisions sealed before actual terminal, only paid evidence updates arm clone by V361b convex law. Whole try before separate blind, order favors Z on ties; predeclared T vs Z and T vs P choices. Report discoveries, harmful/neutral paid labels, physical and logical practice costs, blind flips and two goals, same-rate comparisons for T vs U/P/L/K/O; 3-vs-6 waves for T/L/U and prequential next uniform probes. No evaluation feedback for tuning/adoption, no automatic retries."
+}

@@ -1,0 +1,39 @@
+{
+  "version": "V251",
+  "parent": "factor_trial_v250; original 145 coefficient FactorNet checkpoint unchanged",
+  "target": "one free practice opportunity after 16 shared prefix + 7 actual ordinary, followed by H=32 real paired menus. Pay for the free-choice task. No new parameter training.",
+  "families": [
+    "single",
+    "either",
+    "joint",
+    "null_noise",
+    "parity"
+  ],
+  "n_per_family": 192,
+  "seed": "25110001 + 10000*family_index + index (0..191), disjoint from V250",
+  "replicas": 8,
+  "structure_paths_per_batch": 256,
+  "independent_batches": 2,
+  "workers": 6,
+  "selection": "incident at prefix 16 as V250. g=current greedy; b=best distinct V250 static32; 12 decimal ties in action ranking, g on tie between g,b; no prefix failure: g only, no planning. Scores/choices determined before opening actual fork suffixes.",
+  "policies": [
+    "ordinary:g",
+    "always_b:best distinct proposal if triggered",
+    "static32:original scores",
+    "static8:same candidates; multiply the information term by 8 rather than 32",
+    "learning:paired online-updating continuation vs ordinary"
+  ],
+  "reference": "Matched-rate randomization expectation is secondary frequency-vs-targeting diagnostic among eligible worlds (within family, not a deployed policy). Whole old V235,short4,V249 are secondary reference: first 32 seeds per family on real replica0, same prefix/scenario/pub draws; they get all 8 ordinary free tasks and learn normally. Compare only this paired subset.",
+  "endpoints": "Primary policy contrast: actual paid successes count among 1+32 episodes learning vs static32 AND ordinary; split root/deployment; also normalized rates, first 40 and 56 with history. Descriptive mechanism: perturbation in b-g from symmetric frozen vs online external continuations, predicted bias and paired squared prediction error (real 8-rep mean), direction/reversal and advantage on disagreements. At focal actual failure report mean absolute signed contrast error and top2 useful hits after the one real choice. No winner tuning.",
+  "report": "All five families and pooled equal-world summaries. Report scheduler probe rates, action frequencies, nontrigger worlds, simulation both batches agreement; cost of internal model calls separate. 6000 paired stratified world-bootstrap, seed 251099; replicas are not independent scientific seeds. Report both signs and null; no confirmatory PASS threshold.",
+  "budgets": {
+    "core_worlds": 960,
+    "core_max_episodes": 1020480,
+    "core_max_primitive_steps": 4081920,
+    "legacy_max_episodes": 26880,
+    "legacy_max_primitive_steps": 107520,
+    "model_horizon": 32,
+    "visible_choices": 16
+  },
+  "capture": "one exclusive run1. Root shared facts physically generated once; g,b roots actually executed for each suffix replica, then distinct future learn and future freeze physically executed in replayable simulator. Policies selecting same arm reference the same realized path, not independent runs; missing b in no-failure cases not synthesized. Legacy reference separately executed. No reruns of old data/matrix."
+}

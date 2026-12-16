@@ -1,0 +1,95 @@
+{
+  "version": 337,
+  "question": "Given the identical bought action trials, identical inputs and choices, does observing when each still-live goal was first lost help the learner make earlier/better real decisions, beyond terminal labels alone?",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "world": "Continuing V336 dispatch, ordinary (even)/thermal change (odd); 14 maximum steps. Public observation prefix and candidate identities/roles only at execution.",
+  "seed": 33781000,
+  "banks": {
+    "train": [
+      48200000,
+      96
+    ],
+    "curve": [
+      48300000,
+      8
+    ],
+    "panel": [
+      48400000,
+      8
+    ],
+    "held": [
+      48500000,
+      96
+    ]
+  },
+  "stride": 1000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "checks": [
+    0,
+    3,
+    6,
+    9,
+    12
+  ],
+  "warm": {
+    "seed": 337091,
+    "steps": 192,
+    "batch": 48,
+    "lr": 0.002
+  },
+  "practice": {
+    "batches": 12,
+    "roots_per_batch": 24,
+    "quota": 8,
+    "steps_after_batch": 12,
+    "old_per_step": 16,
+    "new_per_step": 16,
+    "lr": 0.0015,
+    "weight_decay": 0.0001
+  },
+  "sharing": "Common terminal-only warm weights fitted to V334 603 real K/O contrasts plus V336 384 real active-purchased K/O/N triples (training entries only). Each fresh lineage replays its own old roots with terminal supervision in ALL groups. Identical old and fresh root IDs per optimizer step, same weights/optimizer/count; no sharing newly observed lineages. No previous validation or test as a training input.",
+  "interface": "Frozen genuine V335 early gate, V336 K=current controller, O=literal old action, N=remaining action nominated live. Only reopen where old override would actually execute; if it does not, all learned arms equal. One intervention. Genuine V336 original-active draft, actually retained V336+followup feedback line, global original, online GRU, and each forced K/O/N comparator stay separate.",
+  "acquisition": "Identical real common questions. Batch scouts stop before disputed step. Uniform sample up to eight from same inherited learner's nominations before any answers from these roots; do not force successes/failures or select to suit one competing learner. Prospective predictions for each selected question recorded before resuming. Each learner charged K scout and two extra full trials per selected root, regardless of choice. Online comparator continues last actual V336 GRU at the same fresh count via its own reference and trial paths; pay actual steps.",
+  "model": "One small shared-latent mixture neural time-to-event model for all arms with exact integer lag 0..13/never. Four shared latent regimes, candidate role and identity, identical visible prefix. Discrete hazards for first irreversible loss of each still-live goal, marginalize common regime for paired preferences. Compare identical topology/readout, initialization, AdamW passes. Fresh supervision only differs: end=occurred/never; coarse=at current actual action/later/never; path=exact clock lag/never. Before-lost masked. If horizon ends unfinished with no prior deadline loss, mark last actual step separately in audit. An early completed success has no new loss, not fictitious extra experience. Full event likelihood is computed once per purchased root including its matched branches, not independent N per tick. No hand penalty for event time, no evaluator at decision time.",
+  "decision": "Expected strict goal-set dominance less strict loss in each actual action pair; choose largest average vs other two, original tie order O,K,N, incomparable trade is not ranked. Same in all three groups. Goal-set forecast uses a shared latent across all three actions, not unconditional independence. Distinguish direct end vs path trials from previous architectural baselines.",
+  "arms": [
+    "base",
+    "incumbent",
+    "v336",
+    "online",
+    "veto",
+    "closed",
+    "alt",
+    "end",
+    "coarse",
+    "path"
+  ],
+  "retention": [
+    "end",
+    "coarse",
+    "path",
+    "online"
+  ],
+  "metrics": "Predeclared primary paired path vs end on fresh held tasks (both, timeliness, intact, strict improve/regress/trade, choices changed, rescued/spoiled vs K and equal-choice-frequency reference). Real curve and adopted policies tested separately. Compare coarse; joint terminal log score, true first-loss log score and per-goal timing conditional on newly losing it on the same held branches (path information is not itself a behavioral win). Track prequential errors and actual source heterogeneity. No parameter selection using panel/curve/held, no retrospective discount or winner substitution.",
+  "budget": {
+    "parallel": 4,
+    "max_rollouts": 45000,
+    "max_steps": 630000,
+    "max_new_bundles": 768,
+    "held_roots": 2304
+  },
+  "limits": "Development experiment on 8 continuing sources with shared historical warm start, not independent sample per rollout or a new claim about general games."
+}

@@ -1,0 +1,56 @@
+"""Held-out no-purchase streams, transfer and chain. One common seal."""
+from core501 import *
+import panelA
+from ceiling501 import assess
+from mix501 import menu
+def compete(s,pool,indices,summary=False):
+ Q=menu(s,pool,indices)
+ raw=head(load(s.name),history(s.M,s.j),s.query(Q,s.left),summary)
+ val=raw[:,9].copy();val[0]=0;val[raw[:,2]<raw[0,2]]=-np.inf
+ ref=int(val.argmax())
+ # Net rescue minus harm is a difference of calibrated marginals.
+ p=prob(raw[:,2],load(s.name)['temp'])
+ utility=p-p[0]
+ return dict(menu=Q,raw=raw,ref=ref,pick=int(utility.argmax()))
+def proposals(r):
+ z=native.schedule(r,'flow',1)[0];ctx=task(r,0,11,z)
+ o=play(ctx);s=State(0,[],'r');s.observe((),o,False)
+ opts=[(a,) for a in active(o)];p=s.estimate(opts,s.left)[:,11]
+ a=opts[p.argmax()];v=play(ctx,a);s.observe(a,v,False)
+ pool=[a+(b,) for b in active(v)];w=s.estimate(pool,s.left)[:,11]
+ indices=retrieve(s,pool) if v['bit'] in (1,2) else np.argsort(-w,kind='stable')[:7].tolist()
+ final=compete(s,pool,indices)
+ summary=compete(s,pool,indices,True)
+ final.update(summary=summary['pick'],sx=summary['raw'])
+ if s.chain_ready():
+  assert s.menu()==final['menu'] and s.choose()==(final['menu'][final['pick']],False)
+ return dict(terminal=final,r=r,z=z,o=o,receipt=v,a=a,first=(opts,p),second=(pool,w),coverage=indices)
+def cover(r):
+ z=native.schedule(r,'flow',1)[0];o=play(task(r,0,11,z))
+ if o['bit']!=0:return dict(r=r,o=o)
+ return proposals(r)
+def scorecover(h):
+ if h['o']['bit']!=0 or h['receipt']['bit'] not in (1,2):return []
+ a=h['a'];rec=h['receipt']
+ if not any(u!=v for u,v in zip(h['o']['executed'],rec['executed'])):return []
+ cases=[(a[0],rec,[q[1] for q in h['second'][0]])]
+ proof=assess(dict(r=h['r'],z=h['z'],o=h['o'],repairs=cases))
+ u=h['terminal'];qs=u['menu']
+ for t,fs in enumerate(proof,701):
+  sp=task(h['r'],0,t,h['z'])
+  fs['decisions']={key:[play(sp,q) for q in ((),a,qs[u[key]][1:],qs[u[key]])] for key in ('pick','ref','summary')}
+ return proof
+
+def flow(r):
+ return [simulate((r,name,False,'full')) for name in ('r','s')]
+if __name__=='__main__':
+ check('lockT.json')
+ roots=read('roots.json')
+ cv=jobs(cover,roots['cover_test']);dump('T.cover',cv)
+ val=jobs(flow,roots['value_test']);dump('T.plan',val)
+ tr=jobs(panelA.plan,roots['transferT']);dump('T.transfer',tr)
+ seal('T.seal',['lockT.json','T.cover','T.plan','T.transfer'])
+ put('T.open',dict(time=time.time(),seal=sha('T.seal')))
+ dump('T.cgrade',jobs(scorecover,cv))
+ dump('T.grade',jobs(panelA.grade,tr))
+ seal('T.finish',['T.open','T.grade','T.cgrade'])

@@ -1,0 +1,7175 @@
+{
+  "passed": false,
+  "report": {
+    "hashes": {
+      "lockT.json": "e5ef85bdc52592244323bcaf3054b151c2342897d3f5b3b425dbc891f611c082",
+      "T.seal": "37beebd8cbe98910f33236253e8356bebbfb92bc125eab2b35ac65e99d749458",
+      "T.open": "e6c59cc4dd161fc9635f736b74b7488a04ac4c7eda3afbae3636860044ccc47d",
+      "T.finish": "4956ae1858f981a76e7087eb867f4030d31c524b42994350fc6997f1c699f838"
+    },
+    "train": {
+      "support": {
+        "n": 3712,
+        "roots": 1024,
+        "positive": 2389
+      },
+      "rows": [
+        {
+          "stats": [
+            {
+              "arm": "s",
+              "params": 240496,
+              "updates": 400,
+              "seed": 501,
+              "n": 1024,
+              "gradient": 0.004734788555651903,
+              "identical": 240496,
+              "gap": 3.1086244689504383e-15,
+              "raw32gap": 1.430511474609375e-06,
+              "prob_cost_gap": 9.5367431640625e-07,
+              "loss": 0.5235204100608826
+            },
+            {
+              "arm": "r",
+              "params": 240496,
+              "updates": 400,
+              "seed": 501,
+              "n": 1024,
+              "gradient": 0.012120290659368038,
+              "identical": 6755,
+              "gap": 1.7763568394002505e-15,
+              "raw32gap": 1.430511474609375e-06,
+              "prob_cost_gap": 4.76837158203125e-07,
+              "loss": 0.7328482866287231
+            }
+          ],
+          "offers": 1024,
+          "paid_steps": 452601,
+          "first_adv": {
+            "n": 1024,
+            "mean": -0.07389322916666666,
+            "sd": 0.5302491786678708,
+            "lo": -0.10640886473322098,
+            "hi": -0.041377593600112346
+          },
+          "streams": 256,
+          "records": 12289,
+          "base_steps": 172032,
+          "branch_steps": 2372420,
+          "combo": 3977
+        },
+        {
+          "stats": [
+            {
+              "arm": "s",
+              "params": 240496,
+              "updates": 800,
+              "seed": 501,
+              "n": 2560,
+              "gradient": 0.003936974331736565,
+              "identical": 240496,
+              "gap": 2.6645352591003757e-15,
+              "raw32gap": 1.430511474609375e-06,
+              "prob_cost_gap": 1.430511474609375e-06,
+              "loss": 0.4518043100833893
+            },
+            {
+              "arm": "r",
+              "params": 240496,
+              "updates": 800,
+              "seed": 501,
+              "n": 2560,
+              "gradient": 0.009609701111912727,
+              "identical": 5246,
+              "gap": 2.220446049250313e-15,
+              "raw32gap": 1.430511474609375e-06,
+              "prob_cost_gap": 9.5367431640625e-07,
+              "loss": 0.611052930355072
+            }
+          ],
+          "offers": 1536,
+          "paid_steps": 678357,
+          "first_adv": {
+            "n": 1536,
+            "mean": -0.03168402777777778,
+            "sd": 0.4438930850978733,
+            "lo": -0.05390041515359807,
+            "hi": -0.009467640401957491
+          },
+          "streams": 384,
+          "records": 18438,
+          "base_steps": 258048,
+          "branch_steps": 3473271,
+          "combo": 6003
+        },
+        {
+          "stats": [
+            {
+              "arm": "s",
+              "params": 240496,
+              "updates": 1250,
+              "seed": 501,
+              "n": 4096,
+              "gradient": 0.0056909481063485146,
+              "identical": 240496,
+              "gap": 3.552713678800501e-15,
+              "raw32gap": 1.9073486328125e-06,
+              "prob_cost_gap": 4.76837158203125e-07,
+              "loss": 0.5721018314361572
+            },
+            {
+              "arm": "r",
+              "params": 240496,
+              "updates": 1250,
+              "seed": 501,
+              "n": 4096,
+              "gradient": 0.014385615475475788,
+              "identical": 4099,
+              "gap": 5.995204332975845e-15,
+              "raw32gap": 1.430511474609375e-06,
+              "prob_cost_gap": 9.5367431640625e-07,
+              "loss": 0.743752121925354
+            }
+          ],
+          "offers": 1536,
+          "paid_steps": 685314,
+          "first_adv": {
+            "n": 1536,
+            "mean": -0.05577256944444444,
+            "sd": 0.4174964028537561,
+            "lo": -0.07666783031962901,
+            "hi": -0.034877308569259864
+          },
+          "streams": 384,
+          "records": 18443,
+          "base_steps": 258048,
+          "branch_steps": 3383149,
+          "combo": 5316
+        }
+      ],
+      "points": 4096,
+      "untried": 49307,
+      "categories": {
+        "combo": 1065,
+        "entry": 1671,
+        "fail": 918,
+        "win": 442
+      },
+      "calibration": {
+        "r": {
+          "n": 5125,
+          "T": 1.0,
+          "before": 0.5706151206556455,
+          "after": 0.5706151206556455
+        },
+        "s": {
+          "n": 5124,
+          "T": 1.04,
+          "before": 0.5768450572558396,
+          "after": 0.5767243964993797
+        }
+      },
+      "mix": {
+        "roots": 4096,
+        "by_axis": {
+          "2": 379,
+          "1": 2
+        },
+        "steps": 2750595
+      }
+    },
+    "coverage": {
+      "anchored": {
+        "n": 140,
+        "AO": [
+          1171,
+          924
+        ],
+        "pred": [
+          0.24928316750696727,
+          0.1958213226337518
+        ],
+        "AOdiff": {
+          "n": 140,
+          "mean": 0.05513392857142857,
+          "sd": 0.08009965920850477,
+          "lo": 0.04174911398705298,
+          "hi": 0.06851874315580415
+        },
+        "wins": [
+          1176,
+          1129
+        ],
+        "rescue_harm": [
+          112,
+          154
+        ],
+        "gain": -42,
+        "change": {
+          "n": 140,
+          "mean": -0.009375,
+          "sd": 0.05415254150821142,
+          "lo": -0.01842399889116074,
+          "hi": -0.0003260011088392599
+        }
+      },
+      "choices": {
+        "A": 14,
+        "AB": 102,
+        "B": 19,
+        "O": 5
+      },
+      "rollback": {
+        "n": 5,
+        "AO": [
+          35,
+          36
+        ],
+        "pred": [
+          0.2017261803150177,
+          0.22456946671009065
+        ],
+        "AOdiff": {
+          "n": 5,
+          "mean": -0.00625,
+          "sd": 0.040745015032516554,
+          "lo": -0.056841618272146975,
+          "hi": 0.04434161827214698
+        },
+        "wins": [
+          35,
+          36
+        ],
+        "rescue_harm": [
+          4,
+          3
+        ],
+        "gain": 1,
+        "change": {
+          "n": 5,
+          "mean": 0.00625,
+          "sd": 0.040745015032516554,
+          "lo": -0.04434161827214698,
+          "hi": 0.056841618272146975
+        }
+      },
+      "conditional": {
+        "n": 31,
+        "AO": [
+          318,
+          191
+        ],
+        "pred": [
+          0.26258247561993137,
+          0.1607527704008164
+        ],
+        "AOdiff": {
+          "n": 31,
+          "mean": 0.1280241935483871,
+          "sd": 0.09593116791999678,
+          "lo": 0.09283635707101218,
+          "hi": 0.163212030025762
+        },
+        "wins": [
+          319,
+          308
+        ],
+        "rescue_harm": [
+          38,
+          48
+        ],
+        "gain": -10,
+        "change": {
+          "n": 31,
+          "mean": -0.010080645161290322,
+          "sd": 0.06474463900254517,
+          "lo": -0.03382917047798602,
+          "hi": 0.013667880155405371
+        }
+      },
+      "exact": 0.000244140625,
+      "discordant": [
+        12,
+        0
+      ],
+      "order": "replica,oracle,independent,complementary,old_coverage,ref,pick",
+      "training_axes": [
+        [
+          102,
+          8830,
+          680
+        ],
+        [
+          221,
+          73552,
+          2502
+        ]
+      ],
+      "entry": {
+        "2": 738,
+        "3": 461,
+        "0": 312,
+        "1": 25
+      },
+      "first": {
+        "((3, 2, -100, 100, 2),)": 189,
+        "((2, 4, 2, 100, 1),)": 6,
+        "((2, 3, -100, 1, 1),)": 18,
+        "((3, 2, -100, 3, 2),)": 22,
+        "((3, 2, 1, 100, 2),)": 2,
+        "((2, 3, -100, 2, 1),)": 4,
+        "((2, 6, 3, 3, 1),)": 13,
+        "((3, 0, 1, 100, 2),)": 7,
+        "((3, 0, 2, 100, 2),)": 5,
+        "((3, 0, 3, 100, 2),)": 4,
+        "((2, 2, -100, 1, 1),)": 18,
+        "((3, 6, -100, 100, 2),)": 5,
+        "((3, 2, 2, 100, 2),)": 5,
+        "((3, 1, 0, 100, 2),)": 3,
+        "((3, 1, -100, 100, 2),)": 2,
+        "((2, 6, 3, 100, 1),)": 1,
+        "((3, 2, 3, 100, 2),)": 4,
+        "((2, 2, 1, 1, 1),)": 1,
+        "((1, 3, 2, 100, 2),)": 2,
+        "((3, 0, 5, 100, 2),)": 1
+      },
+      "after": {
+        "0": 161,
+        "2": 136,
+        "3": 11,
+        "1": 4
+      },
+      "local": {
+        "n": 140,
+        "groups": [
+          246,
+          565,
+          568
+        ],
+        "tapes": [
+          876,
+          71,
+          44,
+          47,
+          45,
+          1,
+          18
+        ],
+        "roots": [
+          132,
+          43,
+          29,
+          31,
+          31,
+          1,
+          13
+        ]
+      },
+      "timely": {
+        "n": 4,
+        "groups": [
+          7,
+          21,
+          22
+        ],
+        "tapes": [
+          17,
+          4,
+          3,
+          2,
+          2,
+          0,
+          0
+        ],
+        "roots": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      "intact": {
+        "n": 136,
+        "groups": [
+          239,
+          544,
+          546
+        ],
+        "tapes": [
+          859,
+          67,
+          41,
+          45,
+          43,
+          1,
+          18
+        ],
+        "roots": [
+          128,
+          41,
+          27,
+          29,
+          29,
+          1,
+          13
+        ]
+      },
+      "groups": {
+        "n": 140,
+        "mean": 2.2785714285714285,
+        "sd": 0.996886210739928,
+        "lo": 2.111989732415373,
+        "hi": 2.445153124727484
+      },
+      "retention": {
+        "n": 140,
+        "mean": 0.014285714285714285,
+        "sd": 0.16903085094570333,
+        "lo": -0.013959681778433338,
+        "hi": 0.04253111034986191
+      },
+      "details": [
+        {
+          "root": 8325000000000028,
+          "axis": 2,
+          "n": 1035,
+          "replica": 0,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 4,
+          "ng1": 6,
+          "ng2": 6,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            14,
+            14
+          ],
+          "AO": [
+            14,
+            15
+          ],
+          "pred": [
+            0.30277326703071594,
+            0.2785913944244385
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 14,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 14,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000038,
+          "axis": 2,
+          "n": 1152,
+          "replica": 14,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            8
+          ],
+          "AO": [
+            8,
+            2
+          ],
+          "pred": [
+            0.27504459023475647,
+            0.15049436688423157
+          ],
+          "netRH": [
+            1,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000046,
+          "axis": 2,
+          "n": 1168,
+          "replica": 5,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 4,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            12,
+            11
+          ],
+          "AO": [
+            12,
+            9
+          ],
+          "pred": [
+            0.3046228289604187,
+            0.2726070284843445
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 11,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 11,
+          "accessibleY": 9,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000049,
+          "axis": 2,
+          "n": 927,
+          "replica": 14,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 4,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 1,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            3,
+            3
+          ],
+          "AO": [
+            3,
+            2
+          ],
+          "pred": [
+            0.2361137568950653,
+            0.12093119323253632
+          ],
+          "netRH": [
+            1,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            708
+          ],
+          "summary": 1,
+          "swins": 3,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 3,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000051,
+          "axis": 2,
+          "n": 1011,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            7,
+            9
+          ],
+          "AO": [
+            7,
+            7
+          ],
+          "pred": [
+            0.3590486943721771,
+            0.334055632352829
+          ],
+          "netRH": [
+            2,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000056,
+          "axis": 2,
+          "n": 966,
+          "replica": 0,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            9
+          ],
+          "AO": [
+            9,
+            9
+          ],
+          "pred": [
+            0.1742996871471405,
+            0.1697716861963272
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000075,
+          "axis": 2,
+          "n": 912,
+          "replica": 6,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            12,
+            12
+          ],
+          "AO": [
+            12,
+            13
+          ],
+          "pred": [
+            0.26803696155548096,
+            0.17402492463588715
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 15,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 13,
+          "accessibleY": 12,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000096,
+          "axis": 2,
+          "n": 909,
+          "replica": 8,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            11,
+            8
+          ],
+          "AO": [
+            11,
+            11
+          ],
+          "pred": [
+            0.2982757091522217,
+            0.2977672219276428
+          ],
+          "netRH": [
+            0,
+            3
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 11,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 5,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000097,
+          "axis": 2,
+          "n": 1041,
+          "replica": 8,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            6
+          ],
+          "AO": [
+            6,
+            6
+          ],
+          "pred": [
+            0.2199610322713852,
+            0.16031961143016815
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000114,
+          "axis": 2,
+          "n": 1011,
+          "replica": 5,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 1,
+          "ref": 1,
+          "pick": 1,
+          "ref_AB": 1,
+          "pick_AB": 1,
+          "wins": [
+            20,
+            20
+          ],
+          "AO": [
+            19,
+            8
+          ],
+          "pred": [
+            0.4001198410987854,
+            0.2522124648094177
+          ],
+          "netRH": [
+            2,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            706
+          ],
+          "summary": 0,
+          "swins": 19,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 19,
+          "accessibleY": 19,
+          "strongpool": 1,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000133,
+          "axis": 2,
+          "n": 1097,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            10
+          ],
+          "AO": [
+            9,
+            11
+          ],
+          "pred": [
+            0.32035526633262634,
+            0.26910924911499023
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 10,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000150,
+          "axis": 2,
+          "n": 972,
+          "replica": 10,
+          "oracle": 4,
+          "base": 4,
+          "cover": 4,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 4,
+          "ref": 0,
+          "pick": 3,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            15,
+            16
+          ],
+          "AO": [
+            15,
+            5
+          ],
+          "pred": [
+            0.30055174231529236,
+            0.17283211648464203
+          ],
+          "netRH": [
+            4,
+            3
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            703,
+            715,
+            717
+          ],
+          "summary": 3,
+          "swins": 16,
+          "firsthit": 3,
+          "ordinary": 2,
+          "accessible": 2,
+          "ordinaryY": 17,
+          "accessibleY": 17,
+          "strongpool": 4,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000151,
+          "axis": 2,
+          "n": 957,
+          "replica": 6,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            2
+          ],
+          "AO": [
+            8,
+            5
+          ],
+          "pred": [
+            0.2842673063278198,
+            0.1457861363887787
+          ],
+          "netRH": [
+            0,
+            6
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 2,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 2,
+          "accessibleY": 2,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000185,
+          "axis": 2,
+          "n": 1082,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            4,
+            3
+          ],
+          "AO": [
+            4,
+            3
+          ],
+          "pred": [
+            0.145020991563797,
+            0.18685489892959595
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 3,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000187,
+          "axis": 2,
+          "n": 996,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            5,
+            6
+          ],
+          "AO": [
+            5,
+            4
+          ],
+          "pred": [
+            0.21788270771503448,
+            0.15898852050304413
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000195,
+          "axis": 2,
+          "n": 975,
+          "replica": 6,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            4
+          ],
+          "AO": [
+            6,
+            4
+          ],
+          "pred": [
+            0.17767015099525452,
+            0.18891000747680664
+          ],
+          "netRH": [
+            1,
+            3
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000213,
+          "axis": 2,
+          "n": 1026,
+          "replica": 10,
+          "oracle": 2,
+          "base": 1,
+          "cover": 2,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 2,
+          "ref": 0,
+          "pick": 2,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            17,
+            19
+          ],
+          "AO": [
+            17,
+            12
+          ],
+          "pred": [
+            0.21357929706573486,
+            0.08069508522748947
+          ],
+          "netRH": [
+            2,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            711,
+            722
+          ],
+          "summary": 2,
+          "swins": 19,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 2,
+          "ordinaryY": 17,
+          "accessibleY": 19,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000229,
+          "axis": 2,
+          "n": 987,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            4,
+            5
+          ],
+          "AO": [
+            4,
+            6
+          ],
+          "pred": [
+            0.23116184771060944,
+            0.2809886634349823
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000256,
+          "axis": 2,
+          "n": 1044,
+          "replica": 14,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            3,
+            1
+          ],
+          "AO": [
+            3,
+            1
+          ],
+          "pred": [
+            0.18662607669830322,
+            0.170974463224411
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 1,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 1,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000261,
+          "axis": 2,
+          "n": 1231,
+          "replica": 11,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            4,
+            4
+          ],
+          "AO": [
+            4,
+            4
+          ],
+          "pred": [
+            0.18887192010879517,
+            0.23427625000476837
+          ],
+          "netRH": [
+            1,
+            1
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000264,
+          "axis": 2,
+          "n": 1059,
+          "replica": 11,
+          "oracle": 1,
+          "base": 0,
+          "cover": 1,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            2,
+            0
+          ],
+          "AO": [
+            2,
+            1
+          ],
+          "pred": [
+            0.14941555261611938,
+            0.11488297581672668
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 0,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 1,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000289,
+          "axis": 2,
+          "n": 1029,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            5,
+            3
+          ],
+          "AO": [
+            5,
+            5
+          ],
+          "pred": [
+            0.211477592587471,
+            0.1669636219739914
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 3,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 3,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000293,
+          "axis": 2,
+          "n": 1071,
+          "replica": 7,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            9
+          ],
+          "AO": [
+            9,
+            5
+          ],
+          "pred": [
+            0.22653770446777344,
+            0.19356751441955566
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000295,
+          "axis": 2,
+          "n": 1132,
+          "replica": 6,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 4,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            4,
+            5
+          ],
+          "AO": [
+            4,
+            6
+          ],
+          "pred": [
+            0.26102834939956665,
+            0.26590389013290405
+          ],
+          "netRH": [
+            2,
+            1
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000318,
+          "axis": 2,
+          "n": 1183,
+          "replica": 7,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 2,
+          "ng2": 2,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            3,
+            2
+          ],
+          "AO": [
+            3,
+            2
+          ],
+          "pred": [
+            0.13620179891586304,
+            0.17851710319519043
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "O",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 2,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 2,
+          "accessibleY": 2,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000331,
+          "axis": 2,
+          "n": 966,
+          "replica": 6,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            4,
+            5
+          ],
+          "AO": [
+            4,
+            1
+          ],
+          "pred": [
+            0.32209518551826477,
+            0.18747243285179138
+          ],
+          "netRH": [
+            2,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000343,
+          "axis": 2,
+          "n": 1023,
+          "replica": 2,
+          "oracle": 1,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            9
+          ],
+          "AO": [
+            9,
+            9
+          ],
+          "pred": [
+            0.2255329042673111,
+            0.2615644931793213
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000344,
+          "axis": 2,
+          "n": 951,
+          "replica": 7,
+          "oracle": 3,
+          "base": 3,
+          "cover": 2,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 2,
+          "ref": 0,
+          "pick": 1,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            13,
+            10
+          ],
+          "AO": [
+            13,
+            6
+          ],
+          "pred": [
+            0.27971726655960083,
+            0.07385451346635818
+          ],
+          "netRH": [
+            2,
+            5
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            721
+          ],
+          "summary": 1,
+          "swins": 10,
+          "firsthit": 1,
+          "ordinary": 1,
+          "accessible": 1,
+          "ordinaryY": 10,
+          "accessibleY": 10,
+          "strongpool": 2,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000351,
+          "axis": 2,
+          "n": 978,
+          "replica": 7,
+          "oracle": 1,
+          "base": 1,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            13,
+            14
+          ],
+          "AO": [
+            13,
+            10
+          ],
+          "pred": [
+            0.3020133078098297,
+            0.21117569506168365
+          ],
+          "netRH": [
+            3,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 17,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000354,
+          "axis": 2,
+          "n": 963,
+          "replica": 12,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            7,
+            6
+          ],
+          "AO": [
+            7,
+            5
+          ],
+          "pred": [
+            0.23518231511116028,
+            0.19453734159469604
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000366,
+          "axis": 2,
+          "n": 936,
+          "replica": 7,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            9
+          ],
+          "AO": [
+            9,
+            7
+          ],
+          "pred": [
+            0.23054341971874237,
+            0.18640302121639252
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000370,
+          "axis": 2,
+          "n": 1102,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 5,
+          "ng1": 6,
+          "ng2": 6,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            11,
+            11
+          ],
+          "AO": [
+            11,
+            9
+          ],
+          "pred": [
+            0.3058098554611206,
+            0.29767870903015137
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 10,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 14,
+          "accessibleY": 14,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000371,
+          "axis": 2,
+          "n": 855,
+          "replica": 11,
+          "oracle": 1,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            6
+          ],
+          "AO": [
+            9,
+            7
+          ],
+          "pred": [
+            0.3065560460090637,
+            0.27306854724884033
+          ],
+          "netRH": [
+            0,
+            3
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000394,
+          "axis": 2,
+          "n": 1002,
+          "replica": 9,
+          "oracle": 2,
+          "base": 2,
+          "cover": 2,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 2,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            12,
+            12
+          ],
+          "AO": [
+            12,
+            7
+          ],
+          "pred": [
+            0.2750941514968872,
+            0.12827003002166748
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 12,
+          "firsthit": 2,
+          "ordinary": 2,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 12,
+          "strongpool": 2,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000422,
+          "axis": 2,
+          "n": 1011,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            4,
+            5
+          ],
+          "AO": [
+            4,
+            4
+          ],
+          "pred": [
+            0.20403316617012024,
+            0.23356777429580688
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 5,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000435,
+          "axis": 2,
+          "n": 1005,
+          "replica": 7,
+          "oracle": 3,
+          "base": 3,
+          "cover": 3,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 3,
+          "ref": 0,
+          "pick": 3,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            23,
+            26
+          ],
+          "AO": [
+            23,
+            11
+          ],
+          "pred": [
+            0.3823438882827759,
+            0.20706772804260254
+          ],
+          "netRH": [
+            4,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            705,
+            716,
+            727
+          ],
+          "summary": 3,
+          "swins": 26,
+          "firsthit": 3,
+          "ordinary": 0,
+          "accessible": 3,
+          "ordinaryY": 21,
+          "accessibleY": 26,
+          "strongpool": 3,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000454,
+          "axis": 2,
+          "n": 1065,
+          "replica": 10,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            7,
+            7
+          ],
+          "AO": [
+            7,
+            2
+          ],
+          "pred": [
+            0.19622960686683655,
+            0.0989779457449913
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000465,
+          "axis": 2,
+          "n": 984,
+          "replica": 1,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            12,
+            12
+          ],
+          "AO": [
+            12,
+            8
+          ],
+          "pred": [
+            0.28085365891456604,
+            0.18198361992835999
+          ],
+          "netRH": [
+            2,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 12,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 12,
+          "accessibleY": 12,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000469,
+          "axis": 2,
+          "n": 963,
+          "replica": 4,
+          "oracle": 1,
+          "base": 0,
+          "cover": 1,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            12,
+            11
+          ],
+          "AO": [
+            12,
+            9
+          ],
+          "pred": [
+            0.2858702838420868,
+            0.2529090642929077
+          ],
+          "netRH": [
+            2,
+            3
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 15,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 10,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000479,
+          "axis": 2,
+          "n": 1044,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            6,
+            8
+          ],
+          "AO": [
+            6,
+            6
+          ],
+          "pred": [
+            0.24392256140708923,
+            0.2764458656311035
+          ],
+          "netRH": [
+            2,
+            0
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000498,
+          "axis": 2,
+          "n": 1043,
+          "replica": 4,
+          "oracle": 1,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            10,
+            9
+          ],
+          "AO": [
+            10,
+            9
+          ],
+          "pred": [
+            0.2224390208721161,
+            0.22981132566928864
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 11,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 10,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000505,
+          "axis": 2,
+          "n": 939,
+          "replica": 9,
+          "oracle": 4,
+          "base": 3,
+          "cover": 4,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 2,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            16,
+            15
+          ],
+          "AO": [
+            16,
+            13
+          ],
+          "pred": [
+            0.3085534870624542,
+            0.15674443542957306
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 15,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 15,
+          "accessibleY": 15,
+          "strongpool": 4,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000512,
+          "axis": 2,
+          "n": 936,
+          "replica": 11,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 1,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            7
+          ],
+          "AO": [
+            9,
+            5
+          ],
+          "pred": [
+            0.2494901716709137,
+            0.11920194327831268
+          ],
+          "netRH": [
+            1,
+            3
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            722
+          ],
+          "summary": 1,
+          "swins": 7,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 1,
+          "ordinaryY": 9,
+          "accessibleY": 7,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000523,
+          "axis": 2,
+          "n": 954,
+          "replica": 9,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            2,
+            2
+          ],
+          "AO": [
+            2,
+            0
+          ],
+          "pred": [
+            0.15890787541866302,
+            0.10563381016254425
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 0,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 1,
+          "accessibleY": 2,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000537,
+          "axis": 2,
+          "n": 1011,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            4
+          ],
+          "AO": [
+            6,
+            7
+          ],
+          "pred": [
+            0.1869582086801529,
+            0.15449191629886627
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000538,
+          "axis": 2,
+          "n": 969,
+          "replica": 13,
+          "oracle": 1,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            7,
+            7
+          ],
+          "AO": [
+            7,
+            3
+          ],
+          "pred": [
+            0.14358066022396088,
+            0.03587339073419571
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 3,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000550,
+          "axis": 2,
+          "n": 951,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            15,
+            17
+          ],
+          "AO": [
+            15,
+            14
+          ],
+          "pred": [
+            0.3346704840660095,
+            0.3083837628364563
+          ],
+          "netRH": [
+            3,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 17,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 15,
+          "accessibleY": 13,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000584,
+          "axis": 2,
+          "n": 897,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            8
+          ],
+          "AO": [
+            9,
+            7
+          ],
+          "pred": [
+            0.20289763808250427,
+            0.21353834867477417
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000600,
+          "axis": 2,
+          "n": 1095,
+          "replica": 5,
+          "oracle": 1,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 2,
+          "ng2": 2,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            3,
+            3
+          ],
+          "AO": [
+            3,
+            3
+          ],
+          "pred": [
+            0.22721043229103088,
+            0.17986097931861877
+          ],
+          "netRH": [
+            3,
+            3
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 3,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 3,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000602,
+          "axis": 2,
+          "n": 1144,
+          "replica": 5,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            5,
+            6
+          ],
+          "AO": [
+            5,
+            5
+          ],
+          "pred": [
+            0.1548209935426712,
+            0.1967470645904541
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 5,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000609,
+          "axis": 2,
+          "n": 981,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            8
+          ],
+          "AO": [
+            8,
+            7
+          ],
+          "pred": [
+            0.34439796209335327,
+            0.285073846578598
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000610,
+          "axis": 2,
+          "n": 1101,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            7,
+            7
+          ],
+          "AO": [
+            7,
+            6
+          ],
+          "pred": [
+            0.2679847180843353,
+            0.22603434324264526
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000613,
+          "axis": 2,
+          "n": 1137,
+          "replica": 12,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            7
+          ],
+          "AO": [
+            8,
+            2
+          ],
+          "pred": [
+            0.30296188592910767,
+            0.1581750512123108
+          ],
+          "netRH": [
+            1,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000634,
+          "axis": 2,
+          "n": 954,
+          "replica": 7,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            11,
+            11
+          ],
+          "AO": [
+            11,
+            9
+          ],
+          "pred": [
+            0.2300332486629486,
+            0.11695241928100586
+          ],
+          "netRH": [
+            1,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 11,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 11,
+          "accessibleY": 11,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000659,
+          "axis": 2,
+          "n": 1148,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            21,
+            21
+          ],
+          "AO": [
+            21,
+            18
+          ],
+          "pred": [
+            0.3448525667190552,
+            0.32526695728302
+          ],
+          "netRH": [
+            1,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 20,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 21,
+          "accessibleY": 21,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000694,
+          "axis": 2,
+          "n": 978,
+          "replica": 7,
+          "oracle": 2,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            8,
+            8
+          ],
+          "AO": [
+            8,
+            6
+          ],
+          "pred": [
+            0.21911673247814178,
+            0.14081887900829315
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000723,
+          "axis": 2,
+          "n": 1089,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            10,
+            12
+          ],
+          "AO": [
+            10,
+            7
+          ],
+          "pred": [
+            0.2663256525993347,
+            0.15137630701065063
+          ],
+          "netRH": [
+            2,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 12,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 10,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000724,
+          "axis": 2,
+          "n": 1011,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            13
+          ],
+          "AO": [
+            8,
+            8
+          ],
+          "pred": [
+            0.2251501977443695,
+            0.19785112142562866
+          ],
+          "netRH": [
+            5,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 13,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 13,
+          "accessibleY": 13,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000726,
+          "axis": 1,
+          "n": 965,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 7,
+          "ng2": 7,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            14,
+            14
+          ],
+          "AO": [
+            14,
+            13
+          ],
+          "pred": [
+            0.3014756739139557,
+            0.2597821056842804
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 14,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 14,
+          "accessibleY": 14,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000727,
+          "axis": 2,
+          "n": 1278,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 7,
+          "ng2": 7,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            5,
+            5
+          ],
+          "AO": [
+            5,
+            4
+          ],
+          "pred": [
+            0.1959320306777954,
+            0.17281414568424225
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 5,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000728,
+          "axis": 2,
+          "n": 1035,
+          "replica": 0,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 4,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            5,
+            5
+          ],
+          "AO": [
+            5,
+            5
+          ],
+          "pred": [
+            0.2147698551416397,
+            0.23682653903961182
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "O",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 5,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000733,
+          "axis": 2,
+          "n": 966,
+          "replica": 12,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 1,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            7,
+            5
+          ],
+          "AO": [
+            7,
+            3
+          ],
+          "pred": [
+            0.2087668925523758,
+            0.06417310982942581
+          ],
+          "netRH": [
+            1,
+            3
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            714
+          ],
+          "summary": 1,
+          "swins": 5,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000737,
+          "axis": 2,
+          "n": 942,
+          "replica": 7,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 2,
+          "ng2": 2,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            2
+          ],
+          "AO": [
+            6,
+            1
+          ],
+          "pred": [
+            0.25372031331062317,
+            0.12111056596040726
+          ],
+          "netRH": [
+            0,
+            4
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 2,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 5,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000742,
+          "axis": 2,
+          "n": 990,
+          "replica": 4,
+          "oracle": 2,
+          "base": 1,
+          "cover": 2,
+          "ng0": 1,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 2,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            17,
+            21
+          ],
+          "AO": [
+            17,
+            15
+          ],
+          "pred": [
+            0.3665285110473633,
+            0.29587680101394653
+          ],
+          "netRH": [
+            4,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 21,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 16,
+          "accessibleY": 16,
+          "strongpool": 2,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000746,
+          "axis": 2,
+          "n": 999,
+          "replica": 12,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 2,
+          "ng2": 2,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            5,
+            3
+          ],
+          "AO": [
+            5,
+            2
+          ],
+          "pred": [
+            0.2326328605413437,
+            0.09773192554712296
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 3,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 3,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000762,
+          "axis": 2,
+          "n": 969,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            21,
+            21
+          ],
+          "AO": [
+            21,
+            15
+          ],
+          "pred": [
+            0.30738893151283264,
+            0.1628858894109726
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 21,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 21,
+          "accessibleY": 21,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000775,
+          "axis": 2,
+          "n": 1059,
+          "replica": 12,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 5,
+          "ng1": 5,
+          "ng2": 6,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            10,
+            10
+          ],
+          "AO": [
+            10,
+            4
+          ],
+          "pred": [
+            0.2964078485965729,
+            0.1272711455821991
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 10,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 10,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000780,
+          "axis": 2,
+          "n": 1020,
+          "replica": 18,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            3,
+            2
+          ],
+          "AO": [
+            3,
+            1
+          ],
+          "pred": [
+            0.18796494603157043,
+            0.05981713905930519
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 2,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 2,
+          "accessibleY": 2,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000789,
+          "axis": 2,
+          "n": 876,
+          "replica": 8,
+          "oracle": 1,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 6,
+          "ng2": 6,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            6
+          ],
+          "AO": [
+            6,
+            6
+          ],
+          "pred": [
+            0.185936838388443,
+            0.1804983913898468
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000791,
+          "axis": 2,
+          "n": 996,
+          "replica": 8,
+          "oracle": 2,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            5
+          ],
+          "AO": [
+            6,
+            4
+          ],
+          "pred": [
+            0.2444033920764923,
+            0.07944972813129425
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 1,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 5,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000793,
+          "axis": 2,
+          "n": 1038,
+          "replica": 10,
+          "oracle": 1,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 1,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            8
+          ],
+          "AO": [
+            9,
+            5
+          ],
+          "pred": [
+            0.3633052110671997,
+            0.1241941899061203
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000796,
+          "axis": 2,
+          "n": 918,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            4
+          ],
+          "AO": [
+            6,
+            5
+          ],
+          "pred": [
+            0.27261775732040405,
+            0.22657354176044464
+          ],
+          "netRH": [
+            2,
+            4
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000803,
+          "axis": 2,
+          "n": 918,
+          "replica": 5,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            12,
+            7
+          ],
+          "AO": [
+            12,
+            7
+          ],
+          "pred": [
+            0.27257993817329407,
+            0.1523057222366333
+          ],
+          "netRH": [
+            0,
+            5
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 1,
+          "accessible": 1,
+          "ordinaryY": 12,
+          "accessibleY": 12,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000804,
+          "axis": 1,
+          "n": 957,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            16,
+            17
+          ],
+          "AO": [
+            16,
+            12
+          ],
+          "pred": [
+            0.29826611280441284,
+            0.23987869918346405
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 17,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 17,
+          "accessibleY": 17,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000811,
+          "axis": 2,
+          "n": 1228,
+          "replica": 7,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            6
+          ],
+          "AO": [
+            6,
+            7
+          ],
+          "pred": [
+            0.32517242431640625,
+            0.28953859210014343
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000815,
+          "axis": 2,
+          "n": 1083,
+          "replica": 0,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            9,
+            8
+          ],
+          "AO": [
+            9,
+            9
+          ],
+          "pred": [
+            0.2817669212818146,
+            0.2530655264854431
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000823,
+          "axis": 2,
+          "n": 1019,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            10,
+            11
+          ],
+          "AO": [
+            10,
+            10
+          ],
+          "pred": [
+            0.2468256950378418,
+            0.24410878121852875
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 11,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 13,
+          "accessibleY": 13,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000838,
+          "axis": 2,
+          "n": 1131,
+          "replica": 9,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 4,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            7,
+            6
+          ],
+          "AO": [
+            7,
+            6
+          ],
+          "pred": [
+            0.267560213804245,
+            0.2733445167541504
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000846,
+          "axis": 2,
+          "n": 1115,
+          "replica": 5,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            8,
+            8
+          ],
+          "AO": [
+            8,
+            7
+          ],
+          "pred": [
+            0.2055358737707138,
+            0.24754388630390167
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000859,
+          "axis": 2,
+          "n": 1059,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            6
+          ],
+          "AO": [
+            6,
+            8
+          ],
+          "pred": [
+            0.19982843101024628,
+            0.1733008623123169
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000865,
+          "axis": 2,
+          "n": 1175,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            7,
+            4
+          ],
+          "AO": [
+            7,
+            4
+          ],
+          "pred": [
+            0.18419870734214783,
+            0.2116268277168274
+          ],
+          "netRH": [
+            0,
+            3
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000871,
+          "axis": 2,
+          "n": 1086,
+          "replica": 11,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            4,
+            5
+          ],
+          "AO": [
+            4,
+            1
+          ],
+          "pred": [
+            0.28139543533325195,
+            0.10723133385181427
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 1,
+          "swins": 6,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 5,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000889,
+          "axis": 2,
+          "n": 1047,
+          "replica": 11,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            1,
+            2
+          ],
+          "AO": [
+            1,
+            1
+          ],
+          "pred": [
+            0.173035129904747,
+            0.16192637383937836
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 2,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 2,
+          "accessibleY": 2,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000895,
+          "axis": 2,
+          "n": 981,
+          "replica": 3,
+          "oracle": 2,
+          "base": 1,
+          "cover": 1,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 1,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            14,
+            13
+          ],
+          "AO": [
+            14,
+            7
+          ],
+          "pred": [
+            0.2690613865852356,
+            0.18680350482463837
+          ],
+          "netRH": [
+            1,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            708
+          ],
+          "summary": 1,
+          "swins": 13,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 14,
+          "accessibleY": 14,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000898,
+          "axis": 2,
+          "n": 939,
+          "replica": 8,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 5,
+          "ng1": 6,
+          "ng2": 6,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            4,
+            2
+          ],
+          "AO": [
+            4,
+            5
+          ],
+          "pred": [
+            0.21843981742858887,
+            0.21085703372955322
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 2,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 2,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000921,
+          "axis": 2,
+          "n": 960,
+          "replica": 5,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 1,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            6
+          ],
+          "AO": [
+            6,
+            7
+          ],
+          "pred": [
+            0.26774704456329346,
+            0.21162985265254974
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000928,
+          "axis": 2,
+          "n": 1250,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 4,
+          "ng1": 6,
+          "ng2": 6,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            5,
+            5
+          ],
+          "AO": [
+            5,
+            4
+          ],
+          "pred": [
+            0.2246883660554886,
+            0.19596919417381287
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000941,
+          "axis": 2,
+          "n": 930,
+          "replica": 13,
+          "oracle": 4,
+          "base": 1,
+          "cover": 2,
+          "ng0": 3,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 2,
+          "ref": 0,
+          "pick": 1,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            3,
+            6
+          ],
+          "AO": [
+            3,
+            3
+          ],
+          "pred": [
+            0.32200995087623596,
+            0.30957555770874023
+          ],
+          "netRH": [
+            3,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            705
+          ],
+          "summary": 1,
+          "swins": 6,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 2,
+          "strongpool": 2,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000944,
+          "axis": 2,
+          "n": 1157,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 1,
+          "pick_AB": 1,
+          "wins": [
+            12,
+            9
+          ],
+          "AO": [
+            7,
+            8
+          ],
+          "pred": [
+            0.2637821435928345,
+            0.18441267311573029
+          ],
+          "netRH": [
+            2,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 12,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000951,
+          "axis": 2,
+          "n": 1184,
+          "replica": 8,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            2,
+            3
+          ],
+          "AO": [
+            2,
+            3
+          ],
+          "pred": [
+            0.14953793585300446,
+            0.17568068206310272
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 3,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 3,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000954,
+          "axis": 2,
+          "n": 1059,
+          "replica": 7,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            13
+          ],
+          "AO": [
+            9,
+            8
+          ],
+          "pred": [
+            0.21077103912830353,
+            0.19853125512599945
+          ],
+          "netRH": [
+            4,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000957,
+          "axis": 2,
+          "n": 996,
+          "replica": 8,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            14,
+            10
+          ],
+          "AO": [
+            14,
+            7
+          ],
+          "pred": [
+            0.30318596959114075,
+            0.14565524458885193
+          ],
+          "netRH": [
+            0,
+            4
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 10,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 10,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000969,
+          "axis": 2,
+          "n": 912,
+          "replica": 0,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            21,
+            21
+          ],
+          "AO": [
+            21,
+            21
+          ],
+          "pred": [
+            0.4149944484233856,
+            0.323306679725647
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 21,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 18,
+          "accessibleY": 18,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000977,
+          "axis": 2,
+          "n": 900,
+          "replica": 1,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            13,
+            13
+          ],
+          "AO": [
+            13,
+            13
+          ],
+          "pred": [
+            0.2124021053314209,
+            0.1683417409658432
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 13,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 13,
+          "accessibleY": 13,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000000986,
+          "axis": 1,
+          "n": 900,
+          "replica": 9,
+          "oracle": 3,
+          "base": 2,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            17,
+            18
+          ],
+          "AO": [
+            17,
+            9
+          ],
+          "pred": [
+            0.3036312162876129,
+            0.22532974183559418
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 18,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 18,
+          "accessibleY": 18,
+          "strongpool": 2,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000988,
+          "axis": 2,
+          "n": 1035,
+          "replica": 7,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 2,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            4
+          ],
+          "AO": [
+            6,
+            5
+          ],
+          "pred": [
+            0.27495482563972473,
+            0.21015530824661255
+          ],
+          "netRH": [
+            2,
+            4
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000000993,
+          "axis": 2,
+          "n": 1044,
+          "replica": 5,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            3,
+            4
+          ],
+          "AO": [
+            3,
+            5
+          ],
+          "pred": [
+            0.17440077662467957,
+            0.15114174783229828
+          ],
+          "netRH": [
+            3,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001010,
+          "axis": 1,
+          "n": 1044,
+          "replica": 3,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            12,
+            12
+          ],
+          "AO": [
+            12,
+            10
+          ],
+          "pred": [
+            0.2960721552371979,
+            0.230185404419899
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 12,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 12,
+          "accessibleY": 12,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001033,
+          "axis": 2,
+          "n": 1041,
+          "replica": 6,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            10
+          ],
+          "AO": [
+            9,
+            9
+          ],
+          "pred": [
+            0.24371148645877838,
+            0.25237223505973816
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 10,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 10,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001071,
+          "axis": 2,
+          "n": 1026,
+          "replica": 0,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 6,
+          "ng2": 6,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            15,
+            14
+          ],
+          "AO": [
+            15,
+            15
+          ],
+          "pred": [
+            0.28342488408088684,
+            0.2549222409725189
+          ],
+          "netRH": [
+            1,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 14,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 14,
+          "accessibleY": 16,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001083,
+          "axis": 2,
+          "n": 993,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 6,
+          "ng2": 6,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            12,
+            11
+          ],
+          "AO": [
+            12,
+            11
+          ],
+          "pred": [
+            0.2543609142303467,
+            0.2646774649620056
+          ],
+          "netRH": [
+            1,
+            2
+          ],
+          "choice": "O",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 16,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 19,
+          "accessibleY": 19,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001108,
+          "axis": 2,
+          "n": 975,
+          "replica": 5,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            12,
+            12
+          ],
+          "AO": [
+            12,
+            10
+          ],
+          "pred": [
+            0.247199147939682,
+            0.20711253583431244
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 13,
+          "accessibleY": 11,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001117,
+          "axis": 2,
+          "n": 942,
+          "replica": 12,
+          "oracle": 1,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            3
+          ],
+          "AO": [
+            6,
+            5
+          ],
+          "pred": [
+            0.20518764853477478,
+            0.09395018965005875
+          ],
+          "netRH": [
+            0,
+            3
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 3,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001122,
+          "axis": 2,
+          "n": 975,
+          "replica": 8,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            7,
+            7
+          ],
+          "AO": [
+            7,
+            7
+          ],
+          "pred": [
+            0.34326380491256714,
+            0.31045961380004883
+          ],
+          "netRH": [
+            2,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001135,
+          "axis": 2,
+          "n": 999,
+          "replica": 9,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            7,
+            7
+          ],
+          "AO": [
+            7,
+            3
+          ],
+          "pred": [
+            0.2199123203754425,
+            0.15079572796821594
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 1,
+          "internal_same": true,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001159,
+          "axis": 2,
+          "n": 909,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            10,
+            12
+          ],
+          "AO": [
+            10,
+            12
+          ],
+          "pred": [
+            0.20800523459911346,
+            0.2266605943441391
+          ],
+          "netRH": [
+            2,
+            0
+          ],
+          "choice": "O",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 12,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 11,
+          "accessibleY": 11,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001174,
+          "axis": 2,
+          "n": 1104,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            11,
+            12
+          ],
+          "AO": [
+            11,
+            9
+          ],
+          "pred": [
+            0.27577781677246094,
+            0.1809668093919754
+          ],
+          "netRH": [
+            2,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 12,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 11,
+          "accessibleY": 12,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001175,
+          "axis": 2,
+          "n": 996,
+          "replica": 2,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            7,
+            9
+          ],
+          "AO": [
+            7,
+            6
+          ],
+          "pred": [
+            0.17406541109085083,
+            0.18458592891693115
+          ],
+          "netRH": [
+            2,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001177,
+          "axis": 2,
+          "n": 1020,
+          "replica": 0,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 2,
+          "ng2": 2,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            11,
+            9
+          ],
+          "AO": [
+            11,
+            11
+          ],
+          "pred": [
+            0.2955697774887085,
+            0.2997843325138092
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 10,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 10,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001188,
+          "axis": 2,
+          "n": 993,
+          "replica": 8,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            5,
+            4
+          ],
+          "AO": [
+            5,
+            3
+          ],
+          "pred": [
+            0.2246886044740677,
+            0.12598353624343872
+          ],
+          "netRH": [
+            1,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001195,
+          "axis": 2,
+          "n": 921,
+          "replica": 16,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 1,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            10,
+            8
+          ],
+          "AO": [
+            10,
+            7
+          ],
+          "pred": [
+            0.22222405672073364,
+            0.13282614946365356
+          ],
+          "netRH": [
+            2,
+            4
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            714
+          ],
+          "summary": 1,
+          "swins": 8,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 11,
+          "accessibleY": 11,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001200,
+          "axis": 2,
+          "n": 1035,
+          "replica": 6,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            6
+          ],
+          "AO": [
+            8,
+            7
+          ],
+          "pred": [
+            0.2636148929595947,
+            0.2147669494152069
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001201,
+          "axis": 2,
+          "n": 1074,
+          "replica": 9,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            4,
+            3
+          ],
+          "AO": [
+            4,
+            5
+          ],
+          "pred": [
+            0.18135377764701843,
+            0.2183932512998581
+          ],
+          "netRH": [
+            0,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 3,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 5,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001204,
+          "axis": 2,
+          "n": 978,
+          "replica": 6,
+          "oracle": 1,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            4
+          ],
+          "AO": [
+            8,
+            6
+          ],
+          "pred": [
+            0.22077380120754242,
+            0.18980906903743744
+          ],
+          "netRH": [
+            0,
+            4
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 8,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001210,
+          "axis": 2,
+          "n": 966,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            8,
+            8
+          ],
+          "AO": [
+            8,
+            8
+          ],
+          "pred": [
+            0.24287854135036469,
+            0.2354673147201538
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001215,
+          "axis": 2,
+          "n": 1095,
+          "replica": 1,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            5,
+            6
+          ],
+          "AO": [
+            5,
+            6
+          ],
+          "pred": [
+            0.1952930986881256,
+            0.21616563200950623
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "O",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001244,
+          "axis": 2,
+          "n": 1053,
+          "replica": 6,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            2,
+            3
+          ],
+          "AO": [
+            2,
+            3
+          ],
+          "pred": [
+            0.2414264678955078,
+            0.23361530900001526
+          ],
+          "netRH": [
+            1,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 3,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 3,
+          "accessibleY": 3,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001251,
+          "axis": 2,
+          "n": 1139,
+          "replica": 6,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            7,
+            7
+          ],
+          "AO": [
+            7,
+            7
+          ],
+          "pred": [
+            0.2168639451265335,
+            0.2555273771286011
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001292,
+          "axis": 2,
+          "n": 990,
+          "replica": 14,
+          "oracle": 3,
+          "base": 2,
+          "cover": 2,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 2,
+          "ref": 0,
+          "pick": 1,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            5
+          ],
+          "AO": [
+            6,
+            4
+          ],
+          "pred": [
+            0.22150258719921112,
+            0.13110250234603882
+          ],
+          "netRH": [
+            1,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            730
+          ],
+          "summary": 1,
+          "swins": 5,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 2,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001302,
+          "axis": 2,
+          "n": 1132,
+          "replica": 5,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            2,
+            2
+          ],
+          "AO": [
+            2,
+            1
+          ],
+          "pred": [
+            0.23257045447826385,
+            0.19077977538108826
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "A",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 2,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 2,
+          "accessibleY": 2,
+          "strongpool": 0,
+          "internal_same": true,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001303,
+          "axis": 2,
+          "n": 1072,
+          "replica": 5,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            6,
+            8
+          ],
+          "AO": [
+            6,
+            8
+          ],
+          "pred": [
+            0.19394560158252716,
+            0.24703340232372284
+          ],
+          "netRH": [
+            3,
+            1
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 11,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001304,
+          "axis": 2,
+          "n": 1146,
+          "replica": 3,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            8
+          ],
+          "AO": [
+            8,
+            7
+          ],
+          "pred": [
+            0.3105465769767761,
+            0.2826427221298218
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 8,
+          "accessibleY": 8,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001306,
+          "axis": 2,
+          "n": 1080,
+          "replica": 5,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            1,
+            1
+          ],
+          "AO": [
+            1,
+            0
+          ],
+          "pred": [
+            0.15950819849967957,
+            0.13968411087989807
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 1,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 1,
+          "accessibleY": 1,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001319,
+          "axis": 2,
+          "n": 993,
+          "replica": 2,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            7,
+            7
+          ],
+          "AO": [
+            7,
+            8
+          ],
+          "pred": [
+            0.22502292692661285,
+            0.18933619558811188
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001336,
+          "axis": 2,
+          "n": 948,
+          "replica": 7,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            12,
+            6
+          ],
+          "AO": [
+            12,
+            7
+          ],
+          "pred": [
+            0.2044750303030014,
+            0.1346820443868637
+          ],
+          "netRH": [
+            0,
+            6
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 12,
+          "accessibleY": 12,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001340,
+          "axis": 2,
+          "n": 975,
+          "replica": 17,
+          "oracle": 1,
+          "base": 1,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 1,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            6,
+            5
+          ],
+          "AO": [
+            6,
+            3
+          ],
+          "pred": [
+            0.23221862316131592,
+            0.0738937109708786
+          ],
+          "netRH": [
+            1,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [
+            715
+          ],
+          "summary": 1,
+          "swins": 5,
+          "firsthit": 1,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001361,
+          "axis": 2,
+          "n": 1017,
+          "replica": 9,
+          "oracle": 2,
+          "base": 0,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            3,
+            5
+          ],
+          "AO": [
+            3,
+            2
+          ],
+          "pred": [
+            0.21219921112060547,
+            0.17647582292556763
+          ],
+          "netRH": [
+            2,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 5,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 5,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001395,
+          "axis": 2,
+          "n": 1002,
+          "replica": 8,
+          "oracle": 3,
+          "base": 3,
+          "cover": 3,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 3,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            6
+          ],
+          "AO": [
+            9,
+            4
+          ],
+          "pred": [
+            0.2264307290315628,
+            0.1047874316573143
+          ],
+          "netRH": [
+            1,
+            4
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 3,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 6,
+          "strongpool": 3,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001399,
+          "axis": 2,
+          "n": 1002,
+          "replica": 13,
+          "oracle": 2,
+          "base": 2,
+          "cover": 1,
+          "ng0": 1,
+          "ng1": 2,
+          "ng2": 2,
+          "legacy": 1,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            9
+          ],
+          "AO": [
+            9,
+            8
+          ],
+          "pred": [
+            0.21948881447315216,
+            0.17444007098674774
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 1,
+          "ordinary": 1,
+          "accessible": 0,
+          "ordinaryY": 10,
+          "accessibleY": 9,
+          "strongpool": 1,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001407,
+          "axis": 2,
+          "n": 1333,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            6,
+            3
+          ],
+          "AO": [
+            6,
+            5
+          ],
+          "pred": [
+            0.18256856501102448,
+            0.20983879268169403
+          ],
+          "netRH": [
+            0,
+            3
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 3,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001419,
+          "axis": 2,
+          "n": 972,
+          "replica": 8,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            9
+          ],
+          "AO": [
+            9,
+            6
+          ],
+          "pred": [
+            0.29165029525756836,
+            0.10323481261730194
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001421,
+          "axis": 2,
+          "n": 963,
+          "replica": 9,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            7,
+            7
+          ],
+          "AO": [
+            7,
+            3
+          ],
+          "pred": [
+            0.2492588758468628,
+            0.16776080429553986
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001467,
+          "axis": 2,
+          "n": 1156,
+          "replica": 0,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 5,
+          "ng2": 5,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            10
+          ],
+          "AO": [
+            9,
+            8
+          ],
+          "pred": [
+            0.2778864800930023,
+            0.2508595585823059
+          ],
+          "netRH": [
+            2,
+            1
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 9,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001496,
+          "axis": 2,
+          "n": 903,
+          "replica": 4,
+          "oracle": 2,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            9,
+            7
+          ],
+          "AO": [
+            9,
+            8
+          ],
+          "pred": [
+            0.25262510776519775,
+            0.17713065445423126
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001522,
+          "axis": 2,
+          "n": 1059,
+          "replica": 1,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            8
+          ],
+          "AO": [
+            8,
+            9
+          ],
+          "pred": [
+            0.27109289169311523,
+            0.23211725056171417
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 8,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 7,
+          "accessibleY": 7,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001523,
+          "axis": 2,
+          "n": 1153,
+          "replica": 1,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 3,
+          "ng1": 6,
+          "ng2": 6,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            12,
+            12
+          ],
+          "AO": [
+            12,
+            14
+          ],
+          "pred": [
+            0.2708851099014282,
+            0.26489412784576416
+          ],
+          "netRH": [
+            3,
+            3
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 12,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 15,
+          "accessibleY": 15,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001524,
+          "axis": 2,
+          "n": 1008,
+          "replica": 4,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 0,
+          "wins": [
+            6,
+            6
+          ],
+          "AO": [
+            6,
+            6
+          ],
+          "pred": [
+            0.29049596190452576,
+            0.31950485706329346
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "B",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 6,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 6,
+          "accessibleY": 6,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001527,
+          "axis": 2,
+          "n": 963,
+          "replica": 9,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 4,
+          "ng2": 4,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            5,
+            5
+          ],
+          "AO": [
+            5,
+            1
+          ],
+          "pred": [
+            0.27747973799705505,
+            0.20620225369930267
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 4,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 5,
+          "accessibleY": 5,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": false
+        },
+        {
+          "root": 8325000000001528,
+          "axis": 2,
+          "n": 885,
+          "replica": 15,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 2,
+          "ng1": 3,
+          "ng2": 3,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            4,
+            4
+          ],
+          "AO": [
+            4,
+            1
+          ],
+          "pred": [
+            0.2521216869354248,
+            0.11013539880514145
+          ],
+          "netRH": [
+            0,
+            0
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 1,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 4,
+          "accessibleY": 4,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": true,
+          "external_same": true
+        },
+        {
+          "root": 8325000000001534,
+          "axis": 2,
+          "n": 1134,
+          "replica": 9,
+          "oracle": 0,
+          "base": 0,
+          "cover": 0,
+          "ng0": 1,
+          "ng1": 2,
+          "ng2": 2,
+          "legacy": 0,
+          "ref": 0,
+          "pick": 0,
+          "ref_AB": 0,
+          "pick_AB": 1,
+          "wins": [
+            8,
+            6
+          ],
+          "AO": [
+            8,
+            5
+          ],
+          "pred": [
+            0.2572849988937378,
+            0.20231594145298004
+          ],
+          "netRH": [
+            0,
+            2
+          ],
+          "choice": "AB",
+          "hit_ids": [],
+          "summary": 0,
+          "swins": 7,
+          "firsthit": 0,
+          "ordinary": 0,
+          "accessible": 0,
+          "ordinaryY": 9,
+          "accessibleY": 9,
+          "strongpool": 0,
+          "internal_same": false,
+          "shared_same": false,
+          "external_same": false
+        }
+      ],
+      "summary": {
+        "wins": 1143,
+        "difference": {
+          "n": 140,
+          "mean": -0.003125,
+          "sd": 0.03864775324563191,
+          "lo": -0.009583117505206042,
+          "hi": 0.003333117505206043
+        },
+        "strict": 13,
+        "first_in_pool": 20
+      },
+      "ordinary_pair": {
+        "wins": 1145,
+        "roots": 6,
+        "tapes": 8,
+        "discordant": [
+          11,
+          4
+        ],
+        "p": 0.05923461914062499,
+        "effect": {
+          "n": 140,
+          "mean": -0.0035714285714285713,
+          "sd": 0.06482692983997372,
+          "lo": -0.014404139279019743,
+          "hi": 0.007261282136162601
+        }
+      },
+      "accessible_pair": {
+        "wins": 1153,
+        "roots": 6,
+        "tapes": 10,
+        "discordant": [
+          8,
+          1
+        ],
+        "p": 0.01953125,
+        "effect": {
+          "n": 140,
+          "mean": -0.005357142857142857,
+          "sd": 0.055084199307612165,
+          "lo": -0.014561823645383908,
+          "hi": 0.003847537931098193
+        }
+      },
+      "ref_pair": {
+        "wins": 1176,
+        "roots": 1,
+        "tapes": 1,
+        "discordant": [
+          12,
+          0
+        ],
+        "p": 0.000244140625,
+        "effect": {
+          "n": 140,
+          "mean": -0.010491071428571428,
+          "sd": 0.05414095654033806,
+          "lo": -0.019538134448238043,
+          "hi": -0.0014440084089048129
+        }
+      },
+      "summary_pair": {
+        "wins": 1143,
+        "roots": 13,
+        "tapes": 18,
+        "discordant": [
+          1,
+          1
+        ],
+        "p": 0.75,
+        "effect": {
+          "n": 140,
+          "mean": -0.003125,
+          "sd": 0.03864775324563191,
+          "lo": -0.009583117505206042,
+          "hi": 0.003333117505206043
+        }
+      },
+      "strongpool": 32
+    },
+    "flow": {
+      "all": {
+        "total": [
+          7767,
+          8159
+        ],
+        "early": [
+          1902,
+          1985
+        ],
+        "blocks": [
+          [
+            979,
+            923,
+            934,
+            947,
+            951,
+            996,
+            1027,
+            1010
+          ],
+          [
+            999,
+            986,
+            1001,
+            1029,
+            1005,
+            1026,
+            1066,
+            1047
+          ]
+        ],
+        "effect": {
+          "n": 256,
+          "mean": 1.53125,
+          "sd": 2.332843085752897,
+          "lo": 1.2441192158391012,
+          "hi": 1.8183807841608988
+        },
+        "steps_per_arm": 172032
+      },
+      "low": {
+        "total": [
+          3936,
+          4130
+        ],
+        "early": [
+          959,
+          1004
+        ],
+        "blocks": [
+          [
+            513,
+            446,
+            447,
+            479,
+            489,
+            520,
+            522,
+            520
+          ],
+          [
+            519,
+            485,
+            486,
+            504,
+            509,
+            535,
+            549,
+            543
+          ]
+        ],
+        "effect": {
+          "n": 128,
+          "mean": 1.515625,
+          "sd": 2.394167371253481,
+          "lo": 1.0968741400136657,
+          "hi": 1.9343758599863343
+        },
+        "steps_per_arm": 86016
+      },
+      "high": {
+        "total": [
+          3831,
+          4029
+        ],
+        "early": [
+          943,
+          981
+        ],
+        "blocks": [
+          [
+            466,
+            477,
+            487,
+            468,
+            462,
+            476,
+            505,
+            490
+          ],
+          [
+            480,
+            501,
+            515,
+            525,
+            496,
+            491,
+            517,
+            504
+          ]
+        ],
+        "effect": {
+          "n": 128,
+          "mean": 1.546875,
+          "sd": 2.2791743739283428,
+          "lo": 1.1482369429448562,
+          "hi": 1.9455130570551438
+        },
+        "steps_per_arm": 86016
+      }
+    },
+    "transfer": {
+      "Pre": {
+        "relative": {
+          "n": 384,
+          "mean": 0.0008793115552877443,
+          "sd": 0.0031138211571508385,
+          "lo": 0.0005668830099887904,
+          "hi": 0.0011917401005866982
+        },
+        "wins": [
+          3078,
+          3029
+        ]
+      },
+      "Summary": {
+        "relative": {
+          "n": 384,
+          "mean": 0.00029015481675571784,
+          "sd": 0.0013783670480422524,
+          "lo": 0.0001518548984322477,
+          "hi": 0.000428454735079188
+        },
+        "wins": [
+          3078,
+          3060
+        ]
+      },
+      "Mismatch": {
+        "relative": {
+          "n": 286,
+          "mean": 0.0002881380050014777,
+          "sd": 0.0012421054481556314,
+          "lo": 0.00014357015249264076,
+          "hi": 0.0004327058575103146
+        },
+        "wins": [
+          2145,
+          2120
+        ]
+      },
+      "StrongFull": {
+        "relative": {
+          "n": 384,
+          "mean": 0.0016858698103391215,
+          "sd": 0.0035860759345236644,
+          "lo": 0.001326057081537452,
+          "hi": 0.002045682539140791
+        },
+        "wins": [
+          3078,
+          2919
+        ]
+      }
+    },
+    "gates": {
+      "strict_roots": true,
+      "external": false,
+      "beats_A": false,
+      "beats_summary": false,
+      "relative": true,
+      "choice": true,
+      "strong": true
+    }
+  }
+}

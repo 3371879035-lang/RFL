@@ -1,0 +1,89 @@
+{
+  "version": "practice_policy_v247_fixed_mixture_addendum",
+  "seeds": [
+    1103,
+    1109,
+    1117,
+    1123,
+    1129,
+    1151,
+    1153,
+    1163,
+    1171,
+    1181,
+    1187,
+    1193,
+    1201,
+    1213,
+    1217,
+    1223
+  ],
+  "tasks": [
+    "delayed",
+    "rule_reversal",
+    "stochastic_reversal",
+    "nuisance_shift"
+  ],
+  "variants": [
+    "v235_mixture",
+    "v246_mixture"
+  ],
+  "episodes_per_run": 128,
+  "actual_episode_budget": 16384,
+  "actual_action_budget": 20480,
+  "model": {
+    "observation_dim": 5,
+    "actions": 3,
+    "outcomes": 2,
+    "distance_scale": 4.0,
+    "memory_time_constant": 32.0,
+    "prior_mass": 0.1,
+    "discount": 0.95,
+    "depth": 4,
+    "temperature": 0.15,
+    "exploration": 0.15
+  },
+  "adaptation": {
+    "time_constants": [
+      4.0,
+      32.0,
+      128.0
+    ],
+    "error_time_constant": 12.0,
+    "eta": 24.0
+  },
+  "shared_strength": 1.0,
+  "reference_index": 1,
+  "router": {
+    "profile": "sorted original soft-policy probabilities concatenated with visible goal",
+    "prior_alpha": 1.0,
+    "prior_beta": 1.0,
+    "distance_scale": 4.0,
+    "memory_time_constant": 32.0,
+    "credit_unit": "one actual completed episode, terminal task outcome in [0,1]",
+    "heads": [
+      "original soft policy",
+      "uniform on exact Q maximizers"
+    ],
+    "selection": "draw two Beta posterior samples from actual episode memory, choose larger, retain head for complete episode"
+  },
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "action_rng_base": 960000,
+  "router_rng_base": 1960000,
+  "parameter_updates": 0,
+  "run_directory": "mixture_run1",
+  "wall_time_budget_seconds": 1200,
+  "primary_question": "Does real-outcome selection add value beyond the symmetric fixed mixture of exactly the same two execution procedures?",
+  "comparisons": [
+    "v235_practice-v235_soft",
+    "v246_practice-v246_soft",
+    "v235_practice-v235_greedy",
+    "v246_practice-v235_practice"
+  ],
+  "protocol": "Post-result declared additional control, not a new preregistered confirmation. Run only the two previously unexecuted fixed-mixture arms on the same16 paired task seeds; never rerun the five completed arms. Probability0.5 is the initial symmetric prior, not tuned to observed score or learned head rate. No retry or parameter tuning.",
+  "unit_scope": "Four directed tests of written routing arithmetic, real-trial memory, action distributions, and frozen/reloadable weights; no old suite rerun.",
+  "review_scope": "Recompute every new routing posterior, RNG choice, execution distribution, episode credit and aggregate from raw records with NumPy. Do not rerun old learning/native or full old Q review.",
+  "head_probability": 0.5,
+  "mixture_rng_base": 1960000
+}

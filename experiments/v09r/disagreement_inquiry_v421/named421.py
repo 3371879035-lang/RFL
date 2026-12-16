@@ -1,0 +1,11 @@
+"""One named legacy case, after model freeze; full native trajectories already exist for both old questions."""
+from exam421 import *
+from audit416 import frames
+from read419 import fresh,verify_trip
+def main():
+ named=read(V20/'historical'/'result.json')['named'];i,k,w,u=[named[n] for n in ('i','k','w','u')];fo=V19/'exam1'/'capture'/str(i)/f'window_{w}_{k}';rr,_,ms,_=frames(fo,k);dp=read(fo/'records.json');v=dp['rows'][u];assert v['rt']==named['id']==462146003674
+ R=rr[int(u.split(':')[0])];bo=R[k,v['first'][0]][0];ps=programs(v['opts']);cx,x=encode(bo[9],v['g'],v['opts'],ps);rt,px,stats=pack(v,cx,x,ps);M=oldactor(False);C=learned(False);rr20=loader(False);s=v['side19'];o=v['obs19'];inc=int(v['base']>=0);tar=targets(v);B=M.prepare(rt,px,stats,inc);assert int(M.view(B,inc,[])['bid'][0].argmax())==s
+ cs={u:dict(root=rt,px=px[:2],stats=stats,inc=inc,s=s,o=o,v=M.view(B,inc,[(s,o)]))};gr={str(h):([u] if inc==h else []) for h in (0,1)};p=book(M,C,rr20,weights(False),cs,gr,i,k,w)[u];j=p['newq'];j0=p['oldq'];assert j0==named['asked']
+ begin=next(t for t,a in ms if a[0]=='propose19');line,ob,lock0=next((t,a[3],a[4]) for t,a in ms if a[0]=='read19' and a[1]==u and a[2]==4);t=v['second19'][0];ds=verify_trip(R,k,v,t,ps,4,begin,line,'exam_pair19');os=[token(t,g) for g in tar];assert os[s]==ob[0] and os[1-s]==ob[1];acts=lock(p,os);assert acts['old']==named['locks']['new'];seal=next(t for t,a in ms if a[0]=='seal19');Y=np.array([fresh(R,k,v,ids,ps,t,seal,'held19') for t,ids in enumerate(v['held19'],24)]);halves=[Y[:16].mean(0).tolist(),Y[16:].mean(0).tolist()];assert halves==named['halves'];o2=os[j];from actor421 import D,DU
+ o=P/'historical';o.mkdir();dump(o/'named.json',dict(complete=True,note='one known case, not a new trial or part of the blind exam',id=v['rt'],track=k,u=u,first=s,first_y=int(DU[v['obs19']]),oldq=j0,newq=j,asked_y=int(DU[o2]),H_result_p=p['h5'][j][D[o2]],L_result_p=p['l'][j][D[o2]],weight_before=p['g'],weight_after=p['gpost'][j][o2],pre=p['pre'],post=p['post'][j][o2],retained=acts['new'],old_retained=acts['old'],emp_on_asked=acts['newQ_emp'],half_utilities=halves,forecast_access=p['access'],forecast_information=p['read'],step=ds[tar[j]],fit=sha(P/'fit1'/'exit.json'),old_named_sha=sha(V20/'historical'/'result.json')));print(read(o/'named.json'))
+if __name__=='__main__':main()

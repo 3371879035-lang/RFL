@@ -1,0 +1,62 @@
+{
+  "version": "goal_value_credit_v246",
+  "seeds": [
+    1049,
+    1051,
+    1061,
+    1063,
+    1069,
+    1087,
+    1091,
+    1093
+  ],
+  "tasks": [
+    "delayed",
+    "rule_reversal",
+    "stochastic_reversal",
+    "nuisance_shift"
+  ],
+  "variants": [
+    "v235_age",
+    "v244_path",
+    "goal_now",
+    "goal_bellman"
+  ],
+  "episodes_per_run": 128,
+  "actual_episode_budget": 16384,
+  "actual_action_budget": 20480,
+  "model": {
+    "observation_dim": 5,
+    "actions": 3,
+    "outcomes": 2,
+    "distance_scale": 4.0,
+    "memory_time_constant": 32.0,
+    "prior_mass": 0.1,
+    "discount": 0.95,
+    "depth": 4,
+    "temperature": 0.15,
+    "exploration": 0.15
+  },
+  "adaptation": {
+    "time_constants": [
+      4.0,
+      32.0,
+      128.0
+    ],
+    "error_time_constant": 12.0,
+    "eta": 24.0
+  },
+  "shared_strength": 1.0,
+  "reference_index": 1,
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "run_directory": "run1",
+  "parameter_updates": 0,
+  "wall_time_budget_seconds": 1200,
+  "retry_policy": "One fixed fresh comparison; retain first failure/partial, no automatic native retry or effect-driven tuning.",
+  "unit_scope": "Four new directed tests: pre-event critic timing, independent numerical formula, single-step equivalence, and fixed weights.",
+  "primary_question": "Do goal-projected real-transition errors select more useful applicability scopes than generic factual-distribution errors?",
+  "controls": "Unmodified V235 and V244. Goal-now isolates scoring the immediate objective; goal-bellman includes frozen-prehistory successor value. Both retain V244 temporal credit.",
+  "interpretation": "21 candidates and 1155 fixed parameters, no optimization. Bootstrap target is a fixed prehistory function evaluated on actual observed successor, not realized episode return.",
+  "action_rng_base": 950000
+}

@@ -1,0 +1,38 @@
+{
+  "version": "V253",
+  "selection_time": "after V252; before any V253 world outcome",
+  "families": [
+    "single",
+    "either",
+    "joint",
+    "null_noise",
+    "parity",
+    "random_four_cell",
+    "three_way_parity"
+  ],
+  "n": 128,
+  "replicas": 4,
+  "seeds": "25350001+10000*family_idx+k, k=0..127",
+  "arms": [
+    "old",
+    "independent_cells",
+    "learn_sharing"
+  ],
+  "schedules": [
+    "ordinary",
+    "balanced"
+  ],
+  "episode_plan": "One paid common real 16-episode prefix, 8 equal-cost unrestricted choices or opposite-parity balanced set in stored random order, 64 real subsequent two-plan uniform-menu tasks, all continue ordinary learning. Same seed/replica menus/outcome noise/tie draws. No gradient updates. If original prefix has no failure both schedules ordinary, no fake anchor.",
+  "world_changes": "For first five unchanged V250 generator. Random four-cell uses same world with independent uniform hidden pair and 4 independent U(.10,.90) rates, all observable causal choices unchanged. Three-way parity uses 3 distinct hidden bits and levels, same safe/risky success ranges; not in a single pair-response model. Do not pool the two new families into original 5.",
+  "main": "First five equal-weight, paid 8+32, learned sharing vs old and vs independent under ordinary. Same comparisons under balanced. Also individual families + two separate new tasks. 8+64 and second32 are secondary. Compare balanced to ordinary in same architecture.",
+  "identification": "For balanced cases with an actual prefix failure check all three histories through the first 24 real episodes are identical. Then compare menu regret and signed repair contrast error at that state, separate from on-policy outcomes. Pooling posterior mean for outcome-equivalent vs non-equivalent pairs. No grading signal or true partition given to model.",
+  "unit": "world seed, 4 replicate futures average before paired stratified 6000 resamples seed 253192. Descriptive intervals, not independent episode N or population confirmation.",
+  "budget": {
+    "max_worlds": 896,
+    "max_real_episodes": 1562624,
+    "max_primitive_steps": 6250496,
+    "workers": 6,
+    "optimizer_steps": 0
+  },
+  "adoption": "Keep normal practice as reference. If capacity change produces repeatable paid-task gains, retain the simplest supported model in a new local inference entry, without altering V250-V252 or claiming everything improves. If 77-model sharing fails to beat simpler 11 model say so. No post-result tuning."
+}

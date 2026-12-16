@@ -1,0 +1,19 @@
+{
+  "version": 317,
+  "seed_start": 31746000,
+  "life_count": 72,
+  "workers": 8,
+  "zones": ["A", "B", "C"],
+  "worlds": ["thermal_change", "thermal_change", "ordinary"],
+  "development_each": 3,
+  "deep_questions": 8,
+  "practice_each": 7,
+  "panel_each": 4,
+  "held_each": 5,
+  "folds": 3,
+  "sweeps": 20,
+  "max_episodes": 53568,
+  "max_steps": 749952,
+  "parameter_updates": 0,
+  "design": "Resume all actual V316 policies. Develop a continuation using only previous matching incumbent and new disjoint development roots. Freeze it before practice. At common practice roots run incumbent, first-act, forced wait-then-act, and actual learned waiting continuation. The two primary entry learners differ only in which actual wait result they read; both later execute the same learned continuation. Equal roles and physical costs; separate adoption and held banks. Practice facts only become future continuation evidence, never alter that wave's measured policy. No success-triggered diagnostic, assumed best branch, gradient update, or replay of old worlds."
+}

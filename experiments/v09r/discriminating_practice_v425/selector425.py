@@ -1,0 +1,7 @@
+"""Exact paired decomposition of question selection; descriptive only, no oracle selecting a live action."""
+import numpy as np
+def decompose(rows):
+ if not rows:return dict(n=0)
+ a=np.asarray([r['keep']['active'] for r in rows]);r=np.asarray([o['keep']['repeat'] for o in rows]);b=np.asarray([o['keep']['alternative'] for o in rows]);ch=np.asarray([o['asked'] for o in rows]);assert np.array_equal(a,np.where(ch,b,r));yc=np.asarray([o['halves'] for o in rows])/16;y=yc.mean(1);pivot=r!=b;z=(2*a-r-b)*y
+ src=np.asarray([o['i'] for o in rows]);diff=(a-(r+b)/2)*y;cost=np.asarray([o['step6'] for o in rows],float);ids=np.asarray([o['id'] for o in rows]);_,j,cs=np.unique(ids,return_inverse=True,return_counts=True)
+ return dict(n=len(rows),different_final_actions=int(pivot.sum()),future_prefers_selected=int((z>0).sum()),future_prefers_unselected=int((z<0).sum()),tied_despite_different=int(((z==0)&pivot).sum()),active_minus_50_50_exact=float(diff.mean()),active_minus_50_50_equal_root=float(np.average(diff,weights=1/cs[j])),halves=((a-(r+b)/2)[:,None]*yc).mean(0).tolist(),sources={str(s):float(diff[src==s].mean()) for s in np.unique(src)},t6_step_difference_selected_vs_50_50=float((cost[np.arange(len(cost)),ch]-cost.mean(1)).sum()),description='precommitted questions, same decoder and same final target try; integrate over exactly half of each question rather than a noisy realized coin; conditional better/worse is diagnostic, not an oracle policy')

@@ -1,0 +1,43 @@
+{
+  "version": 377,
+  "seed": 37705681,
+  "lottery": 37794253,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "phases": {
+    "practice": 600,
+    "trial": 720,
+    "blind": 1200
+  },
+  "starts": {
+    "practice": 452000000,
+    "trial": 458000000,
+    "blind": 464000000
+  },
+  "stride": 330000,
+  "side": 1280000,
+  "seconds": 1800,
+  "max_waves": 160,
+  "blind_panels": 4,
+  "tickets": 48,
+  "batch": 96,
+  "warm_steps": 360,
+  "steps": 48,
+  "width": 64,
+  "lr": 0.0015,
+  "slate": 24,
+  "price": 0.025,
+  "comparison": "Two inquiries (uniform vs half uniform, half maximum disagreement of signed forecasts), crossed with two equal-size outcome learners (observe actual signed feedback vs observe actual execution divergence and both changes in target/non-target outcome). Each equal-ticket inquiry trains both models from the same paid pairs, minibatches and initial network. Only actually purchased pairs are credited. No hidden-state explanation, assigned action label or placement decision from end result.",
+  "deployment": "Both start at KEEP; every new policy must improve original net vs its whole retained incumbent in an independent ordinary trial. Compare retained policies with KEEP and the unchanged V376 post policy applied to same new tasks. Also report freely proposing but unadopted candidates. No ranking by final holdout, no repeat or population claim.",
+  "holdout": "Four ordinary panels per source; one uniformly drawn nondefault audit action per reached opportunity opened solely for common held-out forecast evaluation; never teaches/adopts. Unique physical roots shared across arms, not new N. Split scores by inherited history and lineage.",
+  "warm": "Only the six archived V376 practice panels per source; no V376 trial or blind labels. Fresh early V375 behavior, true reached public observations. In each inquiry compare each latest full practice update with exactly as many optimizer steps on previously observed data only (local compute shadow for targeted joint learner); compare causal effect of substituting a new batch on predictions, requests, trial results, and next investigation. Trial/blind facts never used as training labels.",
+  "clock": "Start after historical warmup in all 8 workers. Stop after first wave barrier past 1800s, or max_waves once; 4 held panels after freeze. No extension for directions of scores."
+}

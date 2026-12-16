@@ -1,0 +1,57 @@
+{
+  "version": 341,
+  "question": "For a first live alarm issued by its own already-served V340, does the learner correct its diagnosis/action using prospective real now/later/unmodified outcomes, and does the tested whole correction deserve retention?",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 34171300,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "banks": {
+    "train": [
+      71000000,
+      768
+    ],
+    "whole": [
+      71100000,
+      128
+    ],
+    "held": [
+      71200000,
+      128
+    ],
+    "ordinary": [
+      71300000,
+      2304
+    ]
+  },
+  "cycles": 8,
+  "tranches_per_cycle": 4,
+  "roots_per_tranche": 72,
+  "whole_per_cycle": 48,
+  "held_per_source": 384,
+  "matched_batch": 48,
+  "updates_per_tranche": 80,
+  "batch": 48,
+  "lr": 0.0015,
+  "parallel_sources": 4,
+  "max_episodes": 200000,
+  "max_steps": 2800000,
+  "inherit": "Freeze own actually served V340 first literal/target proposal. If no alarm no intervention. At the first alarm act now N, defer and honor exactly next actual positive proposal L (no future supplied; if absent no change), or relinquish K. Shared first goal g for all three comparisons, even if the second local proposer names another. K retains all original V339 task actions. No new literal besides that frozen proposer's first or second option; no test on new goals or chasing map.",
+  "model": "Two identically sized new neural readers, identical init, online inputs and optimizer. Paired heads predict categorical no-risk-stable / lost-not-rescued / safe named rescue / any original lost on N,L; third predicts factual K mask. Scores calibrated as safe-rescue minus any-harm; K zero. Factual ordinary heads learn their own achieved two-bit mask by random/greedy ordinary practice; maximize expected count of achieved goals. Same permissions as paired. Different estimator and objective: package comparison, not single-factor ablation.",
+  "practice": "Run the frozen current decision before training it. For a first alarm, run the other two courses from same natural prefix; label only from three paid simulator trajectories. If none, pay only actual one path and do not add a made-up example. Ordinary gets the same number of different real roots, 50% choose random of N,L,K else choose own current forecast; one observed outcome, never the counterfactuals. Independent from the old proposer training and disjoint from whole and held. All trials are paid including harmful, later without signal, identical endpoint. Update every tranche with 48 root samples: 24 all own alarm experience, 24 latest, 80 gradient steps. No held-based calibration or retuning.",
+  "whole": "Per cycle on 48 fresh tasks, run original V340 now, previously retained and new candidate fully for BOTH learners. Choose max net strict-goal gain minus strict-loss vs its incumbent, trade zero, tied priority incumbent then V340 then draft. Shared reference charged to both. No requirement to adopt. Record half, final and latest candidate. No further updates in final test.",
+  "held": "Natural tasks unselected. Primary served vs V340 and same-budget ordinary, prequential decision/prediction at each first alarm; phase change, rescues vs explicit target, failures/offsets, root-equal forecasts on matched common questions, harmful losses/trades, hit/miss, false refusal, opportunities within N/L/K only. After ALL decisions, run L for diagnosis, use actual N and K traces and prefix checks; no re-selection. Frequency control: on 48 simultaneous live roots each tick, raw physical requests of served policy on its 1st/2nd positive V340 alarm, uniformly select as many eligible, previously unacted 1st/2nd roots in random arm regardless of state. Only equalize up to common capacity, discard excess smart requests, no replacement for them on future ticks. Both use same frozen V340 literal at the active tick. Random draw logged before stepping, realize tickets physically. K/scout is a physically run no-new-action path. Compare uncapped vs synced arms separately.",
+  "integrity": "Existing captures and programs read-only. Exclusive new capture; all native receipts counted; practice, whole and held non-overlapping, completed choices before opening held alternative diagnostic. Independent unit eight continuing sources, not number of episodes. No external API, LM, cloud, score chase or renewed scheduling."
+}

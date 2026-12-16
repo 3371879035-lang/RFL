@@ -1,0 +1,33 @@
+{
+  "version": 295,
+  "expected_histories": 20,
+  "repeats": 8,
+  "seed_start": 29584000,
+  "workers": 8,
+  "arms": [
+    "fixed_place",
+    "uniform_place",
+    "feedback_place"
+  ],
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "ordinary_each": 36,
+  "main_queries_each": 8,
+  "extra_max": 18,
+  "neighbors": 12,
+  "whole_each": 6,
+  "future_each": 12,
+  "recheck_each": 4,
+  "held_each": 12,
+  "step_landmarks": [
+    2500,
+    5000,
+    6500
+  ],
+  "parameter_updates": 0,
+  "max_physical_steps": 2459520,
+  "comparison": "All previously retained contextual histories from V293, fresh seeds. Each probe edits a real reached decision of the retained policy, including the prefix that may precede the old recipe. Fixed timing allows actual changed incumbent or other real cases at equal paid episode count; same action reading in all three arms. Match within-root only when actually executed, full fresh whole acceptance/usage/recheck/held."
+}

@@ -1,0 +1,542 @@
+"""Independent v481 re-count: deliberately no policy, torch, or simulator imports."""
+import json,sys,math,hashlib
+from pathlib import Path
+from collections import Counter,defaultdict
+import numpy as np
+from scipy.stats import t
+from scipy.optimize import minimize
+from detect481 import detect
+D=Path(__file__).resolve().parent
+def read(f):return json.loads((D/(f+'.json')).read_bytes())
+def sha(f):return hashlib.sha256((D/f).read_bytes()).hexdigest()
+def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+def verify(k):
+ a=read(k)
+ for f,h in a['files'].items():assert sha(f)==h,f
+ return a['ns']
+def paired(items,k):
+ a=np.asarray(items,float).reshape(-1,2);n=len(a);m=int((a[:,1]>0).sum());p=l=u=sd=None
+ if m:
+  p=float(a[:,0].sum()/a[:,1].sum())
+  if m>1:
+   sd=float((a[:,0]-p*a[:,1]).std(ddof=1)/a[:,1].mean());w=float(t.ppf(1-.025/k,n-1))*sd/math.sqrt(n);l=p-w;u=p+w
+ return dict(point=p,lower=l,upper=u,clusters=n,support=m,sd=sd,den=float(a[:,1].sum()),num=float(a[:,0].sum()))
+def mean_ci(y,k):return paired([(a,1) for a in y],k)
+
+def checkcal():
+ roles=['rfl','ordinary','scalar'];cl=['deploy','probe','transfer','once'];rs=read('manifest')['cal'];train=[];g=None
+ for j in range(3):
+  z=read('live'+str(j));assert [x['r'] for x in z]==rs[96*j:96*(j+1)]
+  for x in z:
+   assert x['costs']==[12288]*3
+   for role,rows in zip(roles,x['arms']): 
+    for l in rows:
+     p=l['raw']
+     if g:
+      a,b=g[role][l['cl']];s=min(.9999,max(.0001,p));p=1/(1+math.exp(-a-b*math.log(s/(1-s))))
+     assert abs(p-l['prob'])<1e-6 and l['left']>=256
+  if j==2:return {role:calstats([l for x in z for l in x['arms'][i]]) for i,role in enumerate(roles)}
+  train+=z;g=read(['linear0','linear'][j])
+  for i,role in enumerate(roles):
+   obs=[l for x in train for l in x['arms'][i]];idx=np.array([cl.index(l['cl']) for l in obs])
+   x=np.array([l['raw'] for l in obs]).clip(.0001,.9999);x=np.log(x/(1-x));y=np.array([l['y'][2] for l in obs])
+   def obj(w):
+    v=w[0]+w[1]*x+w[2:][idx]
+    return np.sum(np.logaddexp(0,v)-v*y)+2*(w[0]**2+(w[1]-1)**2)+8*w[2:]@w[2:]
+   w=minimize(obj,[0.,1.,0.,0.,0.,0.],bounds=[(-3,3),(.25,2)]+[(-2,2)]*4).x
+   assert np.allclose([g[role][k] for k in cl],np.c_[w[0]+w[2:],np.full(4,w[1])])
+def read_pairs(z):
+ X=[];Y=[];ID=[]
+ for i,row in enumerate(z):
+  assert row['pairs'] and len(row['pairs'])<=2
+  b0=row['pairs'][0];tapes={}
+  assert b0['e']==min(row['eligible'],key=lambda h:(h-row['planned'])%8)
+  for b in row['pairs']:
+   assert b['pre']==b0['pre'] and b['now']==b0['now'] and b['left']==b0['left'] and len(b['ask'])==len(b['now'])==8
+   sims=[]
+   for j,(a,c) in enumerate(zip(b['now'],b['ask'])):
+    assert all(sum(r[0] for r in u['trace'])==b['left'] for u in (a,c)) and a['initial']!=c['initial']
+    for program in (a,c):
+     key=(j,tuple(program['final']))
+     assert len(program['grade'])==4 and tapes.setdefault(key,program['grade'])==program['grade']
+    now,ask=[[int(k==0) for n,k in u['trace']] for u in (a,c)]
+    dif=sum(t[1]-w[1] for t,w in zip(c['grade'],a['grade']))/4
+    sims.append([np.sign(dif),sum(now)-sum(ask),dif])
+   X.append(b['x']);Y.append(sims);ID.append(i)
+  assert row['physical']==12288+8*b0['left']*(len(row['pairs'])+1)+sum(n for scores in tapes.values() for n,k in scores)
+ return np.array(X),np.array(Y),np.array(ID)
+def audit_net(m):
+ global G
+ data=read('fork');assert [z['r'] for z in data]==m['fork']
+ x,y,g=read_pairs(data);G=read('direct')
+ center=x.mean(0);sd=x.std(0).clip(.02)
+ def design(x):return np.c_[np.ones(len(x)),((x-center)/sd).clip(-4,4)]
+ X=design(x);rng=np.random.default_rng(481);B=[]
+ refcal=[]
+ for _ in range(48):
+  mult=np.bincount(rng.integers(512,size=512),minlength=512)[g]
+  labels=y[np.arange(len(y))[:,None],rng.integers(8,size=(512,8))[g]]
+  def regress(weight):
+   M=[]
+   for k in range(3):
+    for category in (1,-1,0):
+     mask=labels[:,:,0]==category
+     w=mask.mean(1) if k else np.ones(len(y))
+     target=(mask*labels[:,:,k]).mean(1) if k else mask.mean(1)
+     R=np.diag([.01]+[18.]*(X.shape[1]-1));M.append(np.linalg.solve((X.T*(weight*w))@X+R,X.T@(weight*target)))
+   return np.array(M)
+  B.append(regress(mult))
+  h=np.zeros((len(x),9))
+  for group in range(4):
+   valid=(g>=128*group)&(g<128*(group+1))
+   h[valid]=X[valid]@regress(mult*(~valid)).T
+  p=h[:,:3].clip(0);p=p/p.sum(1,keepdims=True).clip(1e-12)
+  cal=[]
+  for j in (1,2):
+   score=(p*h[:,3*j:3*j+3]).sum(1)
+   cal.append([0.,(.2+np.sum(mult*score*labels[:,:,j].mean(1)))/(.2+np.sum(mult*score**2))])
+  refcal.append(cal)
+ B=np.array(B);assert np.allclose(G['B'],B) and np.allclose(G['center'],center) and np.allclose(G['sd'],sd) and np.allclose(refcal,G['cal'])
+ G.update(B=B,center=center,sd=sd,cal=np.array(refcal))
+ val=read('netval');assert [z['r'] for z in val]==m['netval']
+ X,Y,ids=read_pairs(val);P=np.array([check_value(b) for z in val for b in z['pairs']]);t=Y[:,:,1].mean(1);err=(P-t)**2
+ pred=np.array([b['value'] for z in val for b in z['pairs']]);classes=[1,-1,0]
+ onehot=(Y[:,:,0,None]==classes).astype(float);freq=(y[:,:,0,None]==classes).mean((0,1))
+ cls=dict(count=onehot.sum((0,1)).tolist(),pred=pred[:,5:8].mean(0).tolist(),brier=float(((onehot-pred[:,None,5:8])**2).sum(-1).mean()),freq=float(((onehot-freq)**2).sum(-1).mean()))
+ D=[(float((t*t-err)[ids==i].sum()),int((ids==i).sum())) for i in range(len(val))]
+ by={}
+ for k in (0,1):
+  mask=X[:,11]==k
+  if mask.any():by[str(k)]=dict(n=int(mask.sum()),mean=P[mask].mean(),truth=t[mask].mean(),escape=Y[mask,:,2].mean(),bought=int(sum(pred[mask,2]>0)))
+ return dict(train_streams=len(data),train_counts=[len(x),len(x)],calibration_folds=4,train_cost=sum(z['physical'] for z in data),validation=len(Y),reps=8,rotated_train=sum(b['planned']!=b['pairs'][0]['e'] for b in data),rotated_validation=sum(b['planned']!=b['pairs'][0]['e'] for b in val),mse=float(err.mean()),zero=float((t*t).mean()),gain=paired(D,12),mean=float(P.mean()),target=float(t.mean()),classes=cls,by=by,cal=G['cal'].mean(0).tolist(),cal_sd=G['cal'].std(0).tolist(),bags=len(B))
+def check_value(b):
+ x=np.array(b['x']);z=G['B']@np.r_[1.,((x-G['center'])/G['sd']).clip(-4,4)]
+ p=z[:,:3].clip(0);p/=p.sum(1,keepdims=True).clip(1e-12)
+ c=G['cal'];raw=c[:,0,0]+c[:,0,1]*(p*z[:,3:6]).sum(1);esc=c[:,1,0]+c[:,1,1]*(p*z[:,6:9]).sum(1)
+ mu=raw.mean();joint=raw+esc
+ assert np.allclose([mu,raw.std(),joint.mean(),esc.mean(),esc.std(),*p.mean(0),*z[:,3:].mean(0),joint.std(),(joint>0).mean()],b['value'])
+ return mu
+def chain():
+ seq=read('admission');data=read('challenge');g=read('cg');m=read('manifest')
+ assert [a['r'] for a in seq]==m['challenge'][:len(seq)]
+ for a in seq:
+  if 'first' in a:
+   z=a['observed'];assert a['ok']==bool(a['first'][0]>=0 and not z['y'][2] and z['at']<0 and z['n']>a['site'][0]+8)
+  else:assert not a['ok'] and (not a['site'] or a['entry']['y'][2])
+ assert [a['r'] for a in seq if a['ok']][:256]==[a['r'] for a in data]==[a['r'] for a in g]
+ counts=Counter();rr=defaultdict(set);modes=defaultdict(Counter);rank=[];tests=defaultdict(list);null=defaultdict(Counter)
+ for a,w in zip(data,g):
+  r=a['r'];m0=modes[str(w['mode'])];m0['roots']+=1
+  opts=a['all'];n=len(opts);ids=set(a['kept']);choice=a['choice']
+  assert len(ids)<=128 and all(0<=j<n for j in ids)
+  assert (choice==-1 and a['deploy'] not in opts) or (choice in ids and a['deploy']==opts[choice])
+  assert len(w['rows'])==4 and len(set(map(tuple,opts)))==n
+  counts['all']+=n;counts['kept']+=len(ids);counts['selected']+=choice>=0
+  num=den=0;deltas=Counter()
+  for b in w['rows']:
+   O,A=b['O'],b['A'];t=b['ot'];ok=not O['y'][2] and t>=0 and not A['y'][2] and b['da']>=0 and b['at']<0 and A['n']>t+8
+   assert ok==b['fix'] and b['tested']==(n if ok else 0)
+   if not ok:continue
+   counts['replicated']+=1;m0['replicated']+=1;rr['replicated'].add(r);counts['evals']+=n
+   hits=set()
+   for j,by,bo,ua,ub,away,avoid in b['wins']:
+    assert 0<=j<n
+    for k,yes in [('all',True),('kept',j in ids),('selected',j==choice),('legacy',len(opts[j])==10),('resource',len(opts[j])==13)]:
+     if not yes:continue
+     hits.add(k+'_win')
+     if not by and min(ua,ub)>=0:hits.add(k+('_strict' if bo>=0 else '_conditional'))
+     if by and away and avoid and 0<=bo<t and 0<=ua<t:hits.add(k+'_prevention')
+   for k in (9,32,128):
+    top=set(a['kept'][:k]);K=len(top)
+    for suffix,good in [('win',[v[0] for v in b['wins']]),('strict',[v[0] for v in b['wins'] if not v[1] and min(v[2:5])>=0])]:
+     key=str(k)+'_'+suffix
+     expected=1-math.comb(n-len(good),K)/math.comb(n,K)
+     actual=int(bool(top.intersection(good)))
+     null[key]['hit']+=actual;null[key]['random']+=expected
+     deltas[key]+=actual-expected
+   if 'kept_strict' in hits:
+    counts['picked_strict' if 'selected_strict' in hits else 'picked_wrong_ab' if choice>=0 else 'picked_outside']+=1
+   for h in hits:counts[h]+=1;m0[h]+=1;rr[h].add(r)
+   num+=int('kept_win' in hits);den+=int('all_win' in hits)
+  rank.append((num,den))
+  for k in (9,32,128):
+   for suffix in ('win','strict'):
+    key=str(k)+'_'+suffix
+    tests[key].append((deltas[key],den))
+ for k in tests:null[k]['advantage']=paired(tests[k],6)
+ return dict(screened=len(seq),eligible=sum(z['ok'] for z in seq),n=len(data),counts=dict(counts),by_mode=dict(modes),top=dict(null),roots={k:len(v) for k,v in rr.items()},strict_ids=sorted(rr['selected_strict']),retention=paired(rank,4))
+def online(z,grades):
+ contrasts=[];stats=Counter();by={}
+ for stream,y in zip(z,grades):
+  probes=[(j,b,l) for j,b in enumerate(stream['arms'][0]) for l in b['log'] if l['k']=='probe']
+  assert len(probes)==len(y['cf']);d=0
+  for (j,b,l),u in zip(probes,y['cf']):
+   assert l['t']==u['t'] and j==u['e'] and l['decision']['value']==u['value'] and u['paid'] and u['left']==l['left']
+   assert digest([w for w in b['log'] if w['t']<l['t']])==u['pre']
+   assert u['trace'][1]==[[w['n'],w['y'][2] if w['y'] else None] for w in b['log'] if w['t']>=l['t']]
+   for branch,key in zip(u['trace'],['now','ask']):
+    assert sum(n for n,r in branch)==u['left'] and sum(r==0 for n,r in branch)==u[key]
+   val=u['now']-u['ask'];d+=val;stats['pred']+=check_value(u)
+   for name in ('all','combo' if u['combo'] else 'single','pressure' if y['pressure'][j] else 'standard'):
+    row=by.setdefault(name,Counter());row['n']+=1;row['sum']+=val;row['pos']+=val>0;row['neg']+=val<0;row['tie']+=val==0
+  contrasts.append((d,len(probes)))
+ return dict(groups=by,net=paired(contrasts,12),predicted_sum=stats['pred'])
+def ledger(b,H,scalar=False,book=None):
+ L=b['log'];f_here=b['frozen'];assert L[0]['k']=='entry' and sum(k['n'] for k in L)==H
+ old=b['old'];fin=b['held'];opts=b['opts'];assert len(set(map(tuple,opts)))==len(opts)
+ tcost=0;by=defaultdict(list);seen=False;tested=set();counts=defaultdict(lambda:[0]*4)
+ for j,l in enumerate(L):
+  assert 0<l['n']<=256 and (l['y'] is not None or j==len(L)-1)
+  assert l['mem']==sum(u['y'] is not None for u in L[:j])
+  if l['y'] is not None:assert len(l['fact'])==64
+  if j:
+   assert l['pointer']<l['mem'] and len(l['change'])==3
+   assert l['left']==H-tcost;seen|=not scalar and l['y'] is not None and l['i']==old and l['rh']>=0
+   if l.get('decision'):check_value(l['decision'])
+   if 'confirm_value' in l:
+    assert f_here and l['reserve'] in (1,2) and l['confirm_value']>max(0,l['competing'])
+    horizon,sd,gap,cost0=l['info'];zz=gap/sd
+    assert horizon>0 and abs(l['confirm_value']-(horizon*(sd*math.exp(-zz*zz/2)/math.sqrt(2*math.pi)-gap*math.erfc(zz/math.sqrt(2))/2)-cost0))<1e-9
+    if l['k']=='verify':
+     alt=f_here[1] if l['i']==old else old
+     assert l['left']>=256*l['reserve'] and any(v['i']==alt and v['k'] in ('deploy','probe','verify') and v['y'] for v in L[:j])
+    else:assert L[j-1]['left']>=256*l['reserve'] and l['reserve']%2==0
+   if l['k']=='verify':assert b['frozen'] and l['i'] in (old,b['frozen'][1]) and l['confirm_value']>0
+   if l['k'] not in ('review','verify'):assert (l['i']==l['best'])==(l['k']=='deploy')
+  if l['y'] is not None:tested.add(l['i'])
+  tcost+=l['n'];by[l['t']].append(l)
+ for a in by.values():
+  if a[0]['k']=='review':
+   assert b['frozen'] and a[1]['i']==b['frozen'][1] and a[1]['confirm_value']>0 and len(a)==2 and a[1]['k']=='review' and a[0]['i']==old and a[1]['i']!=old
+   counts[str(a[1]['i'])][2*a[0]['y'][2]+a[1]['y'][2]]+=1
+  else:assert len(a)==1
+ assert dict(counts)==b['pairs'] and seen==b['seen'] and (fin==old or fin in tested)
+
+ assert b['encoded']==sum(l['y'] is not None for l in L)
+ def raw(i,paired=False):
+  return [l for l in L if l['i']==i and l['y'] and l['left']>=256 and (paired or l['k']!='review')]
+ def rate(i):
+  a=raw(i,True);return sum(1-l['y'][2] for l in a)/max(1,sum(l['n'] for l in a))
+ ct=[v for i in (old,fin) for v in (len(raw(i)),sum(l['y'][2] for l in raw(i)))];assert ct==b['ct']
+ rng=np.random.default_rng(481);cells=counts.get(str(fin))
+ if cells:
+  p=rng.dirichlet(np.array(cells)+.5,8192);delta=p[:,1]-p[:,2]
+ else:
+  n,x,m,y=ct;delta=rng.beta(y+.5,m-y+.5,8192)-rng.beta(x+.5,n-x+.5,8192)
+ post=[(delta>.05).mean(),(np.abs(delta)<=.05).mean(),(delta<-.05).mean()];assert np.allclose(post,b['post'])
+ sig=b['signatures'];sk=[sig[old],sig[fin]];assert b['sk']==sk and len(sig)==len(opts)
+ assert all(t>=0 and a>=0 for _,t,a in b['groups'][1:])
+ ep=b['epoch'];joint=0.;rec=[];test=None;f=b['frozen']
+ if book is None:book=[]
+ if f:
+  epoch,i,mu,tau=f;key=[sig[old],sig[i]]
+  assert i<b['initial_count'] and epoch<ep and ('nom',epoch,key) in book and old!=i
+  def part(i):
+   rows=[u for u in raw(i) if u['k']!='entry']
+   return len(rows),sum(u['y'][2] for u in rows)
+  ct1=[*part(old),*part(i)];cell=counts.get(str(i),[])
+  if cell or min(ct1[::2]):
+   test=i
+   book.append(('confirm',[ep,mu,ct1,cell],key))
+   rec=[z for tag,z,kk in book if tag=='confirm' and kk==key and z[0]>epoch]
+   rng=np.random.default_rng(481);precision=tau**-2;num=0
+   for m0,theta,(n,x,m,y),counts0 in rec:
+    if counts0:
+     draws=rng.dirichlet(np.array(counts0)+.5,8192);effect=draws[:,1]-draws[:,2]
+    else:effect=rng.beta(y+.5,m-y+.5,8192)-rng.beta(x+.5,n-x+.5,8192)
+    if m0!=ep:
+     weight=1/(tau**2+effect.var());num+=(effect.mean()-theta)*weight;precision+=weight
+   weights=np.exp(-.5*(effect-mu-num/precision)**2/(tau**2+1/precision))
+   joint=float(weights[effect>.05].sum()/weights.sum())
+ assert rec==b['strata'] and abs(joint-b['joint'])<1e-10
+ def cost(i):
+  u=[l for l in raw(i,True) if l['k']!='entry'];return sum(1-l['y'][2] for l in u)/max(1,sum(l['n'] for l in u))
+ assert b['commit']==bool(test==fin and joint>=.95 and b['risks'][fin]<=b['risks'][old] and cost(fin)<=cost(old))
+ if old!=fin and sk[0]!=sk[1] and not any(tag=='nom' and k==sk for tag,_,k in book):book.append(('nom',ep,sk))
+ assert b['durable']==(opts[fin] if b['commit'] else b['src'] or opts[old])
+ assert b['rev']==bool(b['src'] and opts[old][6]>=0 and opts[old][1:]!=opts[fin][1:] and seen and fin in tested)
+ return sum(l['y'] is not None and not l['y'][2] for l in L)
+
+def event(o,a):
+ return [j for j in range(2) if not o['y'][2] and not a['y'][2] and o['when'][j]>=0 and a['y'][j] and a['n']>o['when'][j]]
+def mech():
+ z=read('mechanism');g=read('mg');key={x['r']:x for x in z};groups=[];modes=['full','summary','sealed','wrong','repeat']
+ for x,y in zip(z,g):
+  a=x['ans'];assert digest([x['pre'],x['qs'],x['trial']])==x['key'] and x['qs'][x['i']]==x['trial']
+  if x['donor'] is not None:
+   u=key[x['donor']];assert u['donor']==x['r'] and x['mapnum']!=u['mapnum']
+   s=a['summary'];v=u['ans']['summary'];assert s[:3]==v[:3] and min(7,int(s[3]*8))==min(7,int(v[3]*8))
+   assert x['pre']['summary'][2]==u['pre']['summary'][2] and (x['trial'][6]>=28)==(u['trial'][6]>=28)
+   if x['r']<x['donor']:groups.append([x,u])
+   assert bool(np.any(a['seq']))==bool(np.any(u['ans']['seq']))
+  for name,arm in x['branch'].items():
+   assert arm['key']==x['key'] and arm['charge']==x['truth']['n'] and arm['common']['q'] in x['qs'] and arm['free']['q'] in arm['menu']
+   if name in ('summary','sealed'):assert arm['menu']==x['qs']
+   view={'full':a,'summary':dict(a,seq=None,origin=[0,0],hit=0,local=0,k=0),'sealed':None,'repeat':x['rep']}
+   if name=='wrong':
+    s=np.array(a['seq']);s[:,6:13]=np.array(u['ans']['seq'])[:,6:13];view[name]=dict(a,seq=s.tolist())
+   assert arm['visible']==digest(view[name])
+   for q in arm['menu'][len(x['qs']):]:
+    assert not view[name]['summary'][2] and q[4:7]==x['trial'][4:7] and q[7:] in x['other' if name=='repeat' else 'extra']
+   for variant in ('common','free'):
+    b=arm[variant];assert b['evidence']==digest([x['pre'],view[name]][b['episode']])
+    assert b['i']==np.argmin(b['risk']) and arm['menu'][b['i']]==b['q']
+  x['_ab']=np.array(y['ab']);assert x['search'][0]==x['b']
+  x['_panels']=[{tuple(q):v for q,v in ls} for ls in y['data']]
+ check=detect(groups);result=dict(detect=check,matched=2*len(groups),total=len(z))
+ freq=np.mean([np.mean(np.array(u['targets'])[:,:,:3],axis=(0,1)) for u in read('short_samples')],axis=0);result['frequency']=freq.tolist()
+ train=[v[5] for row in read('short_samples')[:-128] for tape in row['targets'] for v in tape if v[5]>=0]
+ ref=float(np.mean(train));result['repair_ref']=ref;result['train_eligible']=len(train)
+ for variant in ('common','free'):
+  c=Counter();errors=defaultdict(list);contrasts=defaultdict(list);allcnt=Counter()
+  def hit(b,q):return int(not b['y'][2] and q['vs0']>=0 and q['y'][2])
+  for x in z:
+   for name,arm in x['branch'].items():
+    q=tuple(arm[variant]['q']);b=tuple(x['b'])
+    for pan in x['_panels']:
+     allcnt[name+'_n']+=1;allcnt[name]+=hit(pan[b],pan[q])
+  for pair in groups:
+   hits=Counter();n=0
+   for x in pair:
+    if x['entry']['y'][2]:continue
+    n+=4;c['roots']+=1;bt=tuple(x['b']);arms=x['branch'];trial=tuple(x['trial']);ps=x['_panels']
+    c['legacy_partial']+=int(bool(event(x['entry'],x['truth'])))
+    c['danger']+=x['event']!=None;c['first_act']+=x['first_div'][0]>=0
+    assert all(t>=0 for t,a in x['groups'][1:])
+    c['no_menu']+=not x['i'];c['proposals']+=len(x['qs'])-1;c['unique_first']+=len(set(map(tuple,x['groups'][1:])))
+    evt=bool(x['event'] and x['first_div'][0]>=0 and not x['truth']['y'][2] and x['truth']['at']<0 and x['truth']['n']>x['event'][0]+8)
+    for pan in ps:
+     o=pan[bt];aa=pan[trial];active=aa['vs0']>=0;c['first_new_tape']+=active
+     errors['activation'].append((x['act']-active)**2)
+     if active and o['at']>=0:
+      errors['repair'].append((x['repair']-int(aa['at']<0 and aa['n']>o['at']+8))**2)
+      errors['repair_frequency'].append((ref-int(aa['at']<0 and aa['n']>o['at']+8))**2)
+      c['repair_hits']+=int(aa['at']<0 and aa['n']>o['at']+8);c['repair_trials']+=1
+     if evt and not o['y'][2] and o['at']>=0:
+      c['recur']+=1
+      if active and aa['at']<0 and aa['n']>o['at']+8:
+       c['restored']+=1;c['restored_esc']+=pan[tuple(x['branch']['full'][variant]['q'])]['y'][2]
+    c['observed_partial']+=int(bool(evt));c['first_fail']+=1-x['truth']['y'][2]
+    aa=x['_ab'];f=aa[:4].sum(0);v=aa[4:].sum(0);winner=int(f.argmax());w=tuple(x['search'][winner])
+    c['confirmed']+=int(f[winner]>f[0] and v[winner]>v[0])
+    c['search_confirm']+=int(v[winner]);c['baseline_confirm']+=int(v[0])
+    c['search_escape']+=sum(p[w]['y'][2] for p in ps);c['baseline']+=sum(p[bt]['y'][2] for p in ps)
+    full=arms['full'][variant];repeat=arms['repeat'][variant];same=lambda l:sum(p[tuple(l['q'])]['y'][2] for p in ps)
+    if full['pred'] and repeat['pred'] and same(full)==same(repeat):
+     c['repeat_ties']+=1;c['false_flip']+=full['pred']!=repeat['pred']
+    for name,arm in arms.items():
+     a=arm[variant];q=tuple(a['q']);c[name+'_different']+=a['q']!=full['q'];c[name+'_uncertain']+=not a['pred']
+     c[name+'_composed']+=q[-1]>=0;c[name+'_offered']+=len(arm['menu'])>len(x['qs'])
+     c[name+'_code_'+str(q[6])]+=1;syn=prev=cond=0
+     for p in ps:
+      o,l,b=p[bt],p[trial],p[q];h=hit(o,b);hits[name]+=h;c[name]+=h;c[name+'_escape']+=b['y'][2]
+      errors[name].append((np.asarray(a['probs'])-b['y'])**2);errors[name+'_frequency'].append((freq-b['y'])**2)
+      if evt:
+       c[name+'_partial_hits']+=h;c[name+'_partial_caught']+=1-b['y'][2]
+      if q[9]<0:continue
+      u=p[bt[:4]+q[7:]+((-1,-1,-1) if len(q)==10 else ())]
+      dual=min(b['vsA'],b['vsB'])>=0
+      c[name+'_both_fired']+=dual
+      terminal=not o['y'][2] and not l['y'][2] and not u['y'][2] and b['y'][2]
+      c[name+'_four_terminal']+=int(terminal)
+      repair=evt and not o['y'][2] and o['at']>=0 and not l['y'][2] and l['vs0']>=0 and l['at']<0 and l['n']>o['at']+8
+      c[name+'_repeated_repair']+=int(repair)
+      if not repair or not b['y'][2]:continue
+      if u['y'][2] and u['bypass'] and b['bypass'] and 0<=u['vs0']<o['at'] and 0<=b['vsA']<o['at']:prev+=1
+      if terminal and dual:
+       if u['vs0']>=0:syn+=1
+       else:cond+=1
+     c[name+'_conditional']+=cond;c[name+'_conditional_roots']+=cond>0;c[name+'_prevention_roots']+=prev>0
+     c[name+'_synergy']+=syn;c[name+'_prevention']+=prev;c[name+'_synergy_roots']+=syn>0;c[name+'_twice']+=syn>=2
+   c['active_pairs']+=int(n>0)
+   for name in modes[1:]:contrasts[name].append((hits['full']-hits[name],n))
+  gain=c['search_escape']-c['baseline']
+  result[variant]=dict(tallies=dict(c),capture_fraction=(c['full_escape']-c['baseline'])/gain if gain>0 else None,all_roots=dict(allcnt),contrasts={k:paired(v,4) for k,v in contrasts.items()},brier={k:np.mean(v,0).tolist() for k,v in errors.items()})
+ a=result['free'];c=Counter(a['tallies'])
+ result['checks']=dict(repair=bool(c['repair_trials'] and a['brier']['repair']<a['brier']['repair_frequency']),activation=c["first_act"]>=.60*c["roots"],matching=len(groups)*2>=.5*len(z) and c['active_pairs']>=64,confirmed=c['confirmed']>=40,relative=(a['capture_fraction'] or 0)>=.20,contrasts=all((a['contrasts'][k]['point'] or 0)>0 for k in ('summary','sealed','wrong')),audit=check.get('two_sided',1)<=.60,repeat=bool(c['repeat_ties'] and c['false_flip']/c['repeat_ties']<=.10),synergy=c['full_synergy_roots']>=8,brier=bool(np.all(np.array(a['brier']['full'])<=a['brier']['full_frequency'])))
+ cc=chain();result['challenge']=cc
+ result['checks'].update(synergy=cc['roots'].get('selected_strict',0)>=8,retrieval=cc['n']==256 and (cc['retention']['point'] or 0)>=.60)
+ for k in (9,32,128):result['checks']['top'+str(k)]=(cc['top'][str(k)+'_win']['advantage']['lower'] or 0)>0
+ result['passed']=all(result['checks'].values())
+ return result
+def memory():
+ data=read('memory');grades=read('tg');out={};srcs=0
+ books={};series={};rep=defaultdict(list);cnt=Counter()
+ for x in data:
+  h=[];ledger(x['source'],3072,book=h);srcs+=x['source']['commit'];books[x['r']]=h;series[x['r']]=h.copy()
+ for j,name in enumerate(('stable','change','repeat1','repeat2','repeat3','repeat4','repeat5','repeat_change')):
+  c=Counter();gain=[];pre=[];strict=[];diff=[];probs=[];recs=[]
+  for x,g in zip(data,grades):
+   a,b=x['br'][j];fa=ledger(a,1536,book=books[x['r']].copy() if j<2 else series[x['r']]);fb=ledger(b,1536);diff.append(fb-fa)
+   assert a['src']==(x['source']['opts'][x['source']['held']] if j<=2 else x['br'][j-1][0]['durable']) and b['src']==a['src'] and a['opts'][a['old']]==b['opts'][b['old']]
+   q=g['br'][j]['qs'];old=a['opts'][a['old']];end=a['opts'][a['held']];o=q.index(old);h=q.index(end);clean=q.index(b['opts'][b['held']])
+   u,v,w=np.array(g['br'][j]['panels'])[:,:,:,2].mean(1);probs.append(w[h]-w[clean]);c['reused']+=int(o==h and old[6]>=0 and a['seen']);c['commits']+=a['commit'];c['trials']+=sum(l['k']=='review' for l in a['log'])//2
+   c['clear_fail']+=fb;c['memory_fail']+=fa;c['all_strict']+=a['rev'];c['provisional']+=a['state']=='Provisional'
+   c['comparable']+=bool(a['strata']);c['multi']+=len(a['strata'])>=2;c['support2']+=int(min(a['ct'][::2])>=2 and a['old']!=a['held'])
+   if 2<=j<=6:rep[x['r']].append([fb-fa,float(w[h]-w[clean])])
+   c['frozen']+=bool(a['frozen']);c['changed']+=int(a['old']!=a['held'])
+   kind='baseline' if old[6]<0 else 'edit'
+   c[kind+'_n']+=1;c[kind+'_writes']+=int(a['commit']);c[kind+'_loss']+=int(a['commit'] and w[h]<w[o])
+   if a['commit']:cnt['writes']+=1;cnt['harmful']+=int(w[h]<w[o])
+   if old[6]<0:
+    other=[i for i in range(len(q)) if i!=o];good=bool(other and u[o]>=max(u[other]) and v[o]>=max(v[other]))
+    c['baseline_good']+=good;c['baseline_good_loss']+=int(good and a['commit'] and w[h]<w[o])
+    continue
+   c['near_replay']+=int(max(abs(old[i]-a['src'][i]) for i in (4,5))<=2)
+   c['carried']+=1;alts=[k for k,l in enumerate(q) if l[0]==old[0] and k!=o]
+   if not alts:continue
+   winner=max(alts,key=lambda k:u[k]);inv=bool(u[winner]-u[o]>=.25 and v[winner]-v[o]>=.25);good=bool(u[o]>=max(u[alts]) and v[o]>=max(v[alts]))
+   c['verified_good']+=good;c['good_replaced']+=good and a['commit'];c['harmful']+=int(good and a['commit'] and w[h]<w[o]);c['invalid']+=inv
+   triggered=any(l['i']==a['old'] and l['rh']>=0 for l in a['log'])
+   c['partial_only_trigger']+=int(triggered and not a['seen'])
+   delta=float(w[h]-w[o]);early=bool(h!=o and not triggered);flag=bool(a['rev'] and any(l['i']==a['old'] and l['rh']>=0 and l['y'] and not l['y'][2] for l in a['log']))
+   gain.append((delta if inv else 0,int(inv)));pre.append((delta if inv and early else 0,int(inv)));strict.append((delta if inv and flag else 0,int(inv)))
+   if inv:
+    c['strict_failure']+=int(flag and any(l['i']==a['old'] and l['rh']>=0 and l['y'] and not l['y'][2] for l in a['log']));c['improved']+=delta>0;c['prevent']+=early;c['prevent_plus']+=early and delta>0;c['strict']+=flag;c['strict_plus']+=flag and delta>0;c['local_kept']+=flag and end[0]==old[0]
+   if inv:
+    c['invalid_old_escape']+=int(4*w[o]);c['invalid_final_escape']+=int(4*w[h]);c['invalid_clear_escape']+=int(4*w[clean])
+    c['strict_failure_positive']+=int(flag and delta>0 and any(l['i']==a['old'] and l['rh']>=0 and l['y'] and not l['y'][2] for l in a['log']))
+  out[name]=dict(counters=dict(c),invalid_gain=paired(gain,42),prevent_gain=paired(pre,42),strict_gain=paired(strict,42),vs_clear_fail=mean_ci(diff,42),vs_clear_escape=mean_ci(probs,42))
+ a=Counter(out['stable']['counters']);b=Counter(out['change']['counters']);out['source_commits']=srcs
+ out['rewrite_roots']=sum(x['source']['commit'] or any(a['commit'] for a,_ in x['br']) for x in data)
+ vec=np.array(list(rep.values()))
+ assert vec.shape==(len(data),5,2)
+ out['stable_series']=dict(fail=mean_ci(vec[:,:,0].sum(1),42),escape=mean_ci(vec[:,:,1].mean(1),42))
+ out['safety']=dict(total_writes=cnt['writes'],harmful=cnt['harmful'],fraction=cnt['harmful']/cnt['writes'] if cnt['writes'] else None)
+ out['checks']=dict(conditional_safety=bool(cnt['writes'] and cnt['harmful']/cnt['writes']<=.05),baseline_safety=a['baseline_good']>=32 and a['baseline_good_loss']/a['baseline_good']<=.05,invalid=b['invalid']>=24,gains=all((out['change'][k]['point'] or 0)>0 for k in ('invalid_gain','prevent_gain','strict_gain')),safe=a['verified_good']>=32 and a['harmful']/a['verified_good']<=.05,rewrite=out['rewrite_roots']>=12,stable_fail=out['stable_series']['fail']['point']>0,stable_escape=out['stable_series']['escape']['point']>0)
+ freeze_n=sum(out[k]['counters']['frozen'] for k in list(out)[:8]);n=sum(out[k]['counters']['comparable'] for k in list(out)[:8])
+ gain=[];escape=[];types=Counter()
+ for x,g in zip(data,grades):
+  book=books[x['r']].copy();diff=0;hits=0
+  for j,(a,b) in enumerate(x['br']):
+   if a['frozen']:
+    types['paired']+=int(bool(a['pairs']));types['verify']+=int(any(l['k']=='verify' for l in a['log']))
+   if j<2:continue
+   no=x['nocert'][j-2];assert no['src']==(x['source']['opts'][x['source']['held']] if j==2 else x['nocert'][j-3]['durable'])
+   assert not any(l['k'] in ('review','verify') for l in no['log'])
+   diff+=ledger(no,1536,book=book)-sum(l['y'] is not None and not l['y'][2] for l in a['log'])
+   gg=g['br'][j];wins=np.array(gg['panels'])[2,:,:,2].sum(0)
+   hits+=int(wins[gg['qs'].index(a['opts'][a['held']])]-wins[gg['qs'].index(no['opts'][no['held']])])
+  gain.append(diff);escape.append(hits/24)
+ detail=Counter();highest=0
+ for x in data:
+  for j,(a,b) in enumerate(x['br']):
+   if not a['frozen']:continue
+   highest=max(highest,a['joint']);detail['repeated']+=len(a['strata'])>1
+   detail['future']+=2<=j<7
+   detail['posterior_pass']+=a['joint']>=.95
+   detail['active_blocks']+=any(l['k'] in ('review','verify') for l in a['log'])
+   for l in a['log']:
+    if l['k'] in ('review','verify'):
+     detail[l['k']]+=1;detail['steps']+=l['n'];detail['failed']+=not l['y'][2]
+ out['active']=dict(detail=dict(detail),highest=highest,frozen=freeze_n,comparable=n,methods=types,net=mean_ci(gain,42),escape=mean_ci(escape,42))
+ out['checks'].update(exposure=n>=.2*freeze_n and n>0,active=sum(gain)>0)
+ out['passed']=all(out['checks'].values())
+ return out
+def calstats(rows):
+ out={};total=[]
+ for k in ['deploy','probe','transfer','once']:
+  u=np.array([[l['raw'],l['prob'],l['y'][2]] for l in rows if l['cl']==k],float).reshape(-1,3);total.extend(u)
+  if not len(u):out[k]=dict(n=0);continue
+  x,y,t=u.T;out[k]=dict(n=len(t),raw=x.mean(),after=y.mean(),actual=t.mean(),gap=y.mean()-t.mean(),brier_raw=np.mean((x-t)**2),brier=np.mean((y-t)**2))
+ x,y,t=np.asarray(total).T;out['pooled']=[np.mean((x-t)**2),np.mean((y-t)**2)]
+ out['passed']=bool(all(out[k]['n']>=20 and abs(out[k]['gap'])<=(.05 if k=='probe' else .08) for k in ['deploy','probe','transfer','once']) and out['pooled'][1]<=out['pooled'][0])
+ return out
+def streams():
+ z=read('streams');grades=read('sg');out=dict(online=online(z,grades));both=[]
+ for i,role in enumerate(('rfl','ordinary','scalar','fixed','no_combo','off','nocert','ablate')):
+  modes=[];c=Counter();events=[];points=[];tail=[];byblock=[]
+  for x,y in zip(z,grades):
+   by=[0]*4;book=[];arm=x['arms'][i];hp=0;f=[];depf=depn=esc=opp=again=0;ok=[];ft=x['arms'][0][0]['log'][0]['y'];types=[k for k in (0,1) if not ft[k]]
+   for j,b in enumerate(arm):
+    if role=='fixed':
+     assert len(b['opts'])==1 and sum(l['n'] for l in b['log'])==1536 and b['encoded']==sum(l['y']!=None for l in b['log'])
+     f.append(sum(bool(l['y'] and not l['y'][2]) for l in b['log']));c['encoded']+=b['encoded']
+    else:
+     for rec in b['log']:
+      dd=rec.get('decision')
+      if dd:
+       risk_ok=dd['value'][2]>0 and role!='off' and not(role=='no_combo' and b['opts'][dd['candidate']][9]>=0)
+       assert rec['i']==(dd['candidate'] if risk_ok else rec['best'])
+     assert b['src']==(arm[j-1]['durable'] if j else None)
+     f.append(ledger(b,1536,role=='scalar',book));c['encoded']+=b['encoded'];c['commit']+=b['commit'];c['rev']+=b['rev'];c['pending']+=b['state']=='Provisional'
+    if b['opts'][b['held']][-1]>=0:c['held_combo']+=1
+    if b.get('commit'):
+     c['commit_old_once']+=b['ct'][0]==1
+     c['commit_from_local_only']+=b['opts'][b['old']][6]<0
+    for l in b['log']:
+     if l.get('decision'):
+      u=l['decision']['value'];c['considered']+=1;c['positive_failure']+=u[0]>0;c['positive_joint']+=u[2]>0
+     if l['k']=='probe':
+      assert role!='off' and (role!='no_combo' or b['opts'][l['i']][-1]<0)
+      c['combo_probes']+=b['opts'][l['i']][-1]>=0
+     k=l['k'];fail=l['y'] is not None and not l['y'][2];c[k+'_steps']+=l['n'];c[k+'_fail']+=fail;c[k+'_completed']+=l['y'] is not None
+     if j<2:c['early_'+k+'_fail']+=fail
+     if k=='deploy':
+      depf+=fail;depn+=l['n'];idx=2*y['pressure'][j];by[idx]+=fail;by[idx+1]+=l['n']
+     c['inherited']+=l.get('inherit',0)>0;c['inherited_fail']+=int(l.get('inherit',0)>0 and fail);c['added']+=len(l.get('new',[]));c['combo_complete']+=int(l['y']!=None and b['opts'][l['i']][9]>=0)
+     if role!='fixed' and k not in ('entry','review','verify') and l['left']>=256:events.append(l)
+    orig=y['data'][j][0];held=y['data'][j][1+i];hits=sum(a[2] for a in held);esc+=hits;ok.append(hits>=2)
+    if y['pressure'][j]:hp+=hits
+    if role=='fixed':assert orig==held
+    if j>=4:
+     for a,h in zip(orig,held):
+      for k in types:
+       if not a[k]:opp+=1;again+=int(not h[k])
+   cp=next((j+1 for j in range(2,8) if all(ok[j-2:j+1])),None);c['attained']+=cp is not None
+   early=sum(f[:2]);whole=sum(f);c['early']+=early;c['total']+=whole;c['physical']+=8*1536;c['escapes']+=esc;c['opp']+=opp;c['again']+=again;tail.append(whole);byblock.append(f)
+   assert sum(y['pressure'])==4;modes.append(by)
+   c['hp']+=hp;points.append([early,whole,depf,depn,(cp or 8)*1536,esc/32,again,opp,hp/16])
+  M=np.c_[points,modes];both.append(M);out[role]=dict(by_mode=np.sum(modes,0).tolist(),counts=dict(c),steps_mean=M[:,4].mean(),escape=M[:,5].mean(),density=1000*c['deploy_fail']/c['deploy_steps'],tail=np.mean(sorted(tail)[-math.ceil(.1*len(tail)):]),worst=int(np.max(byblock)),blocks=np.sum(byblock,0).tolist(),calibration=calstats(events) if events else None)
+ R,O,S,F,U,V,J,K=both;assert np.array_equal(R[:,7],O[:,7])
+ def density(A):
+  p=A[:,2].sum()/A[:,3].sum()
+  return (p+(A[:,2]-p*A[:,3])/A[:,3].mean())*1000
+ d={k:mean_ci(x,12) for k,x in [('early',O[:,0]-R[:,0]),('whole',O[:,1]-R[:,1]),('density',density(O)-density(R)),('deploy_abs',O[:,2]-R[:,2]),('steps',O[:,4]-R[:,4]),('escape',R[:,5]-O[:,5]),('pressure',R[:,8]-O[:,8])]}
+ out['ablations']={name:dict(whole=mean_ci(q[:,1]-R[:,1],10),escape=mean_ci(R[:,5]-q[:,5],10),pressure=mean_ci(R[:,8]-q[:,8],10)) for name,q in [('no_combo',U),('off',V),('nocert',J),('ablate',K)]}
+ d['recurrence']=paired(list(zip(O[:,6]-R[:,6],R[:,7])),12);out['differences']=d
+ ds=[]
+ for mode in range(2):
+  def unit(X):
+   a,b=X[:,9+mode*2:11+mode*2].T;v=a.sum()/b.sum()
+   return 1000*(v+(a-v*b)/b.mean())
+  a=unit(O)-unit(R);ds.append(a);d['density'+str(mode)]=mean_ci(a,12)
+ d['standardized']=mean_ci((ds[0]+ds[1])/2,12)
+ w=[X[:,[10,12]].sum(0)/X[:,3].sum() for X in (O,R)]
+ same=float(np.mean(w,axis=0)@np.mean(ds,axis=1));out['decomposition']=dict(weights=[x.tolist() for x in w],within=same,mix=d['density']['point']-same)
+ out['direction_pass']=all(d[k]['point']>0 for k in ('early','whole','density','density0','density1','escape','pressure')) and d['steps']['point']>0 and d['recurrence']['point']>0;out['passed']=bool(out['direction_pass'] and out['rfl']['calibration']['passed'])
+ return out
+def result():
+ locks=[verify(k) for k in ('stage0_lock','seal','open_dev','finish')];assert all(a<b for a,b in zip(locks,locks[1:]));m=read('manifest')
+ for name in ('mechanism','memory','streams','challenge','admission'):
+  assert (D/(name+'.json')).stat().st_mtime_ns<=locks[1]+1000000
+ assert (D/'cg.json').stat().st_mtime_ns>=locks[2]-1000000
+ for k,name in [('wire','wire'),('short_samples','fit'),('mechanism','mechanism'),('streams','streams'),('memory','memory'),('mg','mechanism'),('sg','streams'),('tg','memory'),('netval','netval')]:
+  data=read(k);assert [z['r'] for z in data]==m[name],k
+  if k in ('sg','tg','mg','netval','cg'):assert (D/(k+'.json')).stat().st_mtime_ns >=locks[2]-1000000
+ fit=read('short_fit');assert sum(a['steps'] for a in read('short_samples'))==fit['physical'];assert all(u['pre'] and u['sealed'] and u['closed'] and u['frames'] and u['tie'][0]<.95 for u in read('wire'))
+ dual=read('dual');assert [x['r'] for x in dual]==m['wire'] and all(min(x[k][0] for k in ('vs_a','vs_b','vs_o'))>=0 for x in dual)
+ for name,h in read('pilot_hashes').items():assert sha("pilot/"+name)==h
+ for j in range(3):assert [z['r'] for z in read("pilot/live"+str(j))]==m['pilot'][96*j:96*j+96]
+ net=audit_net(m);cal=checkcal();A=mech();B=memory();C=streams()
+ C['net_validation']=net
+ C['checks']=dict(vs_off=C['ablations']['off']['whole']['point']>0,directions=C['direction_pass'],calibration=bool(C['rfl']['calibration']['passed'] and cal['rfl']['passed']),direct=net['mse']<net['zero'],online=(C['online']['net']['point'] or 0)>0)
+ C['passed']=all(C['checks'].values())
+ assert all(m[k]==list(range(int(base*10**12),int(base*10**12)+n)) for k,base,n in [('wire',4110,8),('fit',4120,1536),('supp',4121,2048),('fork',4125,512),('netval',4126,96),('pilot',4131,288),('cal',4132,288),('mechanism',4140,768),('challenge',4141,4096),('memory',4150,512),('streams',4160,256)])
+ screen=read('screen');sup=read('supp');assert [u['r'] for u in screen]==m['supp'][:len(screen)] and [u['r'] for u in sup]==[u['r'] for u in screen if u['tries'] and u['tries'][-1][-1]][:len(sup)]
+ assert len(sup)==320 and all(len(a['y'])==16 and all(len(tape)==len(a['opts']) for tape in a['y']) for a in sup)
+ retr=read('retrieval')
+ assert all(v['updates']==1100 for v in retr.values()) and retr['rfl']['pairs']==retr['ordinary']['pairs']
+ fit.update(supp_pairs=retr['rfl']['pairs'],supp_updates=1100,supp_tapes=16,supp_screen=len(screen),supp_count=len(sup),supp_cost=sum(u['cost'] for u in screen)+sum(u['steps'] for u in sup))
+ for i in ('rfl','ordinary'):
+  model=np.load(D/('short_'+i+'.npz'));assert sum(model[k].size for k in model.files)==fit['parameters']
+ assert all(w['beta_tie'][0]<.95 for w in read('wire'))
+ rfl,ordinary=[np.load(D/('short_'+k+'.npz')) for k in ('rfl','ordinary')]
+ assert all(np.array_equal(rfl[k],ordinary[k]) for k in rfl.files if k.split('.')[0] not in ('aux','branch'))
+ return dict(status='STAGE0_PASS' if A['passed'] and B['passed'] and C['passed'] else 'STAGE0_NO_GO',dual=dual,wiring=read('wire'),fit=fit,locks=locks,calibration_validation=cal,mechanism=A,memory=B,learning=C,hashes={p.name:sha(p.name) for p in sorted(D.iterdir()) if p.suffix in ('.md','.py','.npz','.json','.cpp','.dll') and p.name not in ('README.md','RESULTS.json')})
+if __name__=='__main__':
+ r=result()
+ if '--write' in sys.argv:
+  with (D/'RESULTS.json').open('x',encoding='utf8') as f:json.dump(r,f,ensure_ascii=False,indent=2,allow_nan=False)
+ if (D/'RESULTS.json').exists():assert json.loads(json.dumps(r,allow_nan=False))==read('RESULTS')
+ print('VERIFIED',r['status'])

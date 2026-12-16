@@ -1,0 +1,57 @@
+{
+  "version": 292,
+  "seed_start": 29260800,
+  "candidates": 160,
+  "workers": 8,
+  "arms": [
+    "one_step",
+    "uniform_locus",
+    "feedback_locus"
+  ],
+  "intake": "direction_weighted_questions",
+  "enrol_regions": [
+    "A",
+    "B",
+    "B",
+    "A"
+  ],
+  "discovery_ordinary": 8,
+  "diagnostic_limit": 4,
+  "batches": 5,
+  "ordinary_per_batch": 6,
+  "practice_per_batch": 3,
+  "panel": 8,
+  "banks": [
+    "A",
+    "B",
+    "B",
+    "A"
+  ],
+  "ordinary_per_bank": 12,
+  "follow_roots_per_bank": 4,
+  "neighbors": 8,
+  "post_regions": [
+    "A",
+    "B"
+  ],
+  "post_each": 12,
+  "recheck_regions": [
+    "A",
+    "B"
+  ],
+  "held_regions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "held_each": 8,
+  "step_landmarks": [
+    500,
+    1000,
+    1500
+  ],
+  "max_physical_steps": 1711360,
+  "parameter_updates": 0,
+  "comparison": "Common genuinely retained C/P and paid C/P/H questions. Each arm receives the common real answers in sequence and its own actual receipt history. Two new trials at every eligible root. Same-menu uniform with composition and strong full-visited single-edit control. Up to two full proposals plus current in a fresh paid common A/B panel; then actual ordinary follow-up and a fresh paid keep/revert comparison. Held final A/B/C only.",
+  "boundary": "Target/enrollment conditional efficacy; no untried labels, plant truth as a learner input, old bank replay, or tuning on held. No reward scalar; fixed formula and histories, no gradient steps."
+}

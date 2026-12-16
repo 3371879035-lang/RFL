@@ -1,0 +1,14 @@
+from data432 import parts
+from delivery432 import *
+def main():
+ fit=read(P32/'fit'/'model.json');net=ProcessNet();mt,X,M=parts('C');ids,st,_,_,observed,y0,y1,h,oldj=mt.T;y=(y0+y1)/16;Y2=np.c_[y0,y1]/8;records=[]
+ for start in range(0,len(X),96):
+  sl=slice(start,start+96);x=X[sl];n=len(x);ix=np.arange(n);J,L=net.prob(x);info=information(J,L);pi=J[:,:,1]/J.sum(2);xx=np.repeat(x,5,axis=0);zz=np.tile(np.arange(-2,3),n);v0=pred(fit['base'],with_extra(xx,zz)).reshape(n,5);ef=gain_features(xx,zz,pi.ravel(),v0.ravel());a=(ef@(np.array(fit['bridge'])/fit['bridge_scale'])).reshape(n,5)
+  vis=L[:,:,:,:,:3]/L[:,:,:,:,:3].sum(-1,keepdims=True);lr=np.log(vis[:,:,1]/vis[:,:,0]);lr=np.concatenate((lr,np.zeros((n,5,24,1))),3);ps=sigmoid(np.log(pi/(1-pi))[:,:,None,None]+fit['temperature']*lr);ps[:,:,:,3]=pi[:,:,None];v=v0[:,:,None,None]+a[:,:,None,None]*(ps-pi[:,:,None,None]);actions=(v>0).astype(int);base=(v0>0).astype(int);U=v0[:,:,None]+a[:,:,None]*(np.arange(2)[None,None,:]-pi[:,:,None]);implied=(J*U);measure=np.einsum('nzh,nzhfm->nzfm',implied,L);g=(measure*(actions-base[:,:,None,None])).sum((1,3));iQ=info.argmax(1);vQ=np.argmax(np.where(g==g.max(1,keepdims=True),info,-np.inf),axis=1)
+  z=observed[sl]+2;em0=M[sl][ix,iQ];em1=M[sl][ix,vQ];a0=base[ix,z];ai=actions[ix,z,iQ,em0];av=actions[ix,z,vQ,em1];pu=pi[ix,z];pi0=ps[ix,z,iQ,em0];pv=ps[ix,z,vQ,em1]
+  records.append(np.column_stack((iQ,vQ,a0,ai,av,g[ix,iQ],g[ix,vQ],pu,pi0,pv,np.any(actions[ix,z,:,:3]!=a0[:,None,None],axis=(1,2)))))
+ r=np.concatenate(records);iq,vq,b,ai,av,gi,gv,p0,pi,pv,anyAct=r.T;ll=lambda p:np.log(np.where(h,p,1-p));out={}
+ for nm,mask in [('DID_NOT_POOL_strata',np.ones(len(y),bool)),('primary_previous_dispute',st==1),('original_agreement',st==0)]:
+  w=weights(ids[mask],st[mask]);dd=(av-ai)[mask];d=dd*y[mask];out[nm]=dict(rotations=int(sum(mask)),roots=len(np.unique(ids[mask])),different_question=int(sum((vq!=iq)&mask)),any_question_could_change_action_on_actual_score=int(sum(mask&(anyAct==1))),different_action=int(sum(dd!=0)),different_action_roots=len(np.unique(ids[mask][dd!=0])),actual_better=int(sum(d>0)),actual_worse=int(sum(d<0)),same_after_change=int(sum((dd!=0)&(d==0))),weighted_forecast_gain_value_minus_info=float(w@(gv-gi)[mask]),value_minus_info=float(w@d),value_minus_info_halves=(w@(dd[:,None]*Y2[mask])).tolist(),info_minus_mask=float(w@((ai-b)*y)[mask]),value_minus_mask=float(w@((av-b)*y)[mask]),log_H_value_minus_info=float(w@(ll(pv)-ll(pi))[mask]),info_log_H_gain=float(w@(ll(pi)-ll(p0))[mask]),value_log_H_gain=float(w@(ll(pv)-ll(p0))[mask]))
+ dump(P32/'historical_questions.json',dict(complete=True,study='historical C only; no new native work',protocol=sha(P32/'HISTORICAL_QUESTION_COMPARISON.md'),model=sha(P32/'fit'/'model.json'),code=sha(P32/'historical_questions432.py'),groups=out));print(out)
+if __name__=='__main__':main()

@@ -1,0 +1,98 @@
+{
+  "tasks": [
+    "delayed",
+    "rule_reversal",
+    "stochastic_reversal",
+    "nuisance_shift"
+  ],
+  "model": {
+    "observation_dim": 5,
+    "actions": 3,
+    "outcomes": 2,
+    "distance_scale": 4.0,
+    "memory_time_constant": 32.0,
+    "prior_mass": 0.1,
+    "discount": 0.95,
+    "depth": 4,
+    "temperature": 0.15,
+    "exploration": 0.15
+  },
+  "adaptation": {
+    "time_constants": [
+      4.0,
+      32.0,
+      128.0
+    ],
+    "error_time_constant": 12.0,
+    "eta": 24.0
+  },
+  "shared_strength": 1.0,
+  "reference_index": 1,
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "version": "outcome_practice_v248_actual_mean_use_addendum",
+  "seeds": [
+    1231,
+    1237,
+    1249,
+    1259,
+    1277,
+    1279,
+    1283,
+    1289,
+    1291,
+    1297,
+    1301,
+    1303,
+    1307,
+    1319,
+    1321,
+    1327
+  ],
+  "variants": [
+    "outcome_mean",
+    "outcome_practice",
+    "outcome_mix"
+  ],
+  "episodes_per_run": 128,
+  "actual_episode_budget": 24576,
+  "actual_action_budget": 30720,
+  "run_directory": "mean_run1",
+  "parameter_updates": 0,
+  "action_rng_base": 970000,
+  "router_rng_base": 1970000,
+  "outcome_rng_base": 2970000,
+  "wall_time_budget_seconds": 1200,
+  "heads": [
+    "original soft",
+    "current Q maximizers",
+    "sample action value from actual completed trajectories"
+  ],
+  "outcome_memory": {
+    "prior_alpha": 1.0,
+    "prior_beta": 1.0,
+    "distance_scale": 4.0,
+    "episode_time_constant": 32.0,
+    "discount": 0.95,
+    "max_episode_mass_per_query_action": 1.0
+  },
+  "router": {
+    "heads": 2,
+    "head0": "sample actual-outcome value posterior",
+    "head1": "uniform among actual-outcome posterior mean maximizers",
+    "profile": "sorted posterior means plus visible goal, not the old policy-probability profile",
+    "prior_alpha": 1,
+    "prior_beta": 1,
+    "distance_scale": 4,
+    "episode_time_constant": 32
+  },
+  "comparisons": [
+    "v248_practice-v247_practice",
+    "v248_practice-v248_uniform",
+    "outcome_only-v235_soft",
+    "outcome_only-v246_soft",
+    "v248_practice-outcome_only"
+  ],
+  "protocol": "Post-result declared bounded completion of the observed execution gap; only three new arms. Original six runs/source/first results stay unchanged. Same16 worlds, no effect-driven scalar tuning, no old native retry. Fixed mixture0.5 is symmetric not selected from outcomes.",
+  "primary_question": "Is the observed value-mean ranking actually useful when executed, and can practice choose mean use versus posterior trials?"
+}

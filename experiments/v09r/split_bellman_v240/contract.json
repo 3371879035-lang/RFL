@@ -1,0 +1,14 @@
+{
+  "version":"split_bellman_v240",
+  "seeds":[719,727,733,739,743,751,757,761],
+  "tasks":["contextual","continuous","stochastic","delayed","rule_reversal","goal_reversal","hidden_context","localized_reversal","stochastic_reversal","nuisance_shift"],
+  "variants":["v235_age","v238_joint","v239_outcome","v239_task","split_joint","split_live"],
+  "episodes_per_run":128,"actual_episode_budget":61440,"actual_action_budget":67584,
+  "model":{"observation_dim":5,"actions":3,"outcomes":2,"distance_scale":4.0,"memory_time_constant":32.0,"prior_mass":0.1,"discount":0.95,"depth":4,"temperature":0.15,"exploration":0.15},
+  "adaptation":{"time_constants":[4.0,32.0,128.0],"error_time_constant":12.0,"eta":24.0},
+  "shared_strength":1.0,"reference_index":1,"workers":4,"torch_threads_per_worker":1,
+  "run_directory":"run1","parameter_updates":0,"wall_time_budget_seconds":900,
+  "retry_policy":"New follow-up to preserved V239, not a rerun. One fixed matrix; no automatic retry or effect-driven retuning.",
+  "unit_scope":"Five new directed tests; hand-constructed events only.",
+  "interpretation":"Expected-return decomposition with separate evidence use, same factual history and no new parameters. Not causal identification or general superiority."
+}

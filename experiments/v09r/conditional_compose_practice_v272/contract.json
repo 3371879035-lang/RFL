@@ -1,0 +1,16 @@
+{
+  "version":272,
+  "arms":["winner","compose","kept_frozen"],
+  "seed_start":27294000, "source_low":26561800, "source_count":32,
+  "source_order":["relative_active","relative_yoked","joint_active"], "replicates":3,
+  "workers":8, "cycles":8, "switch_to_new":3, "return_to_old":6,
+  "horizon":128, "upper_steps":14000000, "optimizer_steps":0,
+  "deployment":{"ordinary":6,"focal":6,"attempts":96,"diagnoses_per_arm":4},
+  "pilot":{"ordinary":0,"focal":8,"attempts":96,"comparisons_per_arm":3},
+  "validation":{"ordinary":4,"focal":5,"attempts":88},
+  "held":{"ordinary":10,"focal":8,"attempts":112},
+  "common":"Both learning arms have V271 disagreement trials, whole feedback, the same evidence-generated A/B, actual default D, and the same opportunities and independent actual adoption rule. Different learned paths may lead to different real opportunities. Frozen reference has no diagnostic trials.",
+  "compound":"In compose only, use freshly tested exact D/O program pairs with at least one actual O win. Observe the true D counterexample in this round or in previous whole receipts matching the same output pair at its public factors. Split opposite actual responses using the existing public feature grammar. Both partitions need positive local evidence for the opposing preferences, fresh O support in its partition. Select largest minimum Dirichlet-smoothed margin, then total justified difference. Conditions are per ordered exact output pair. Equal and mixed-coordinate responses contribute no direction. Appended program composes the candidates, never executes both sequentially.",
+  "retention":"Give the nominated full program one real current-vs-candidate confirmation, using disjoint never-queried task keys. No check on the confirm panel can invent new candidates. For compound nomination execute default D as a read-only shadow when different from current. Keep or leave current as before, no fallback to shadow. Same authentic old trial/candidate writer and chronological separation.",
+  "budget":"Fresh bounded hand-written execution. Slots distinct within a seed, including unpicked prefixes. Retain any first execution failure or partial bytes. No changed previous inputs and no effect-triggered resampling."
+}

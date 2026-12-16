@@ -1,0 +1,30 @@
+{
+  "name": "V398-C outcome-taught applicability and bounded factual moments (nested temporal test, no extra physical exposure)",
+  "motivation": "First 16 requested practice windows in sources 0-3: 52/332 U and 49/334 T revised forecasts have at least one flip probability outside [0,1]; versus no witness answer, realized action gain +1 and 0 respectively. Fix mathematical support; test trust separately.",
+  "fit": "Only complete A learning panels 0..39 inclusive; each root once per U/T/source. No future results used to choose representation or penalties. Freeze eight source-specific models before looking at test labels; never refit on test.",
+  "test": "All A learning panels numbered >=72 through budget stop; windows 40..71 unused by this readout. Eight original sources, U and T kept separate. Before reading third outcomes commit receiver actions+forecasts from source, paid witness and pre-outcome predictions. Read genuine exhaustive third quartet, including negative and equivalent outcomes. A issued all programs; this is a temporal linked counterfactual readout, NOT another new execution/count.",
+  "model": "Represent predicted bit flips by projection onto [0,1], utilities onto [-2,2], separately for base/source/conditional. Anchor = ordinary factual prior. Train trust in moving to source-only, then in moving towards the revised forecast, by minimizing weighted factual squared-error of real third outcomes. At each node learn contextual scalar a(x)=clip(phi@beta,0,1), regression with proximal prior; features are ONLY public discrepancies in pre-action forecasts, source/witness residual magnitudes and contrast, current proposed rule and uncertainty. Constants/grounded, no-witness-geometry and swapped answer trained same way with same prefix; plain hard revision and box-only credit are controls. No task-specific thermal condition, best-action teacher or post-hoc choice of winning arm.",
+  "regularization": "Train sequentially centered by source+history, no mixing test sources. Scalar trust loss ||y-[p0+lambda d]||_W^2; use linear parameter with ridge alpha=1 and unpenalized constant by augmentation (1e-6 for matrix solvability). Constant trust has same data with intercept only. Validate on entire later suffix regardless sign; show raw invalid rates, MSE, actions better/worse and logical third trials; opportunity counts. Do not use this to select among B outcomes.",
+  "training_until": 39,
+  "validation_from": 72,
+  "models": [
+    "base_box",
+    "source_box",
+    "split_raw",
+    "split_box",
+    "learned_const",
+    "learned_cond",
+    "geometry_cond",
+    "swapped_cond"
+  ],
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "question": "On identical saved V244 histories, identify how mixed historical support changes action values during cold start.",
+  "source": "trajectory_credit_v244/run1",
+  "seeds": [
+    941,
+    947,
+    953,
+    967,
+    971,
+    977,
+    983,
+    991
+  ],
+  "task": "delayed",
+  "episodes": [
+    0,
+    32
+  ],
+  "methods": [
+    "original_mixture",
+    "full_scope_same_time_credit"
+  ],
+  "planned_records": 512,
+  "new_environment_calls": 0,
+  "parameter_updates": 0,
+  "operations": "Reconstruct all three action values and direct versus future contributions. Evaluator action labels only for posthoc diagnosis, never input to learner.",
+  "retry": "Keep first output and errors; no learner interaction or retuning."
+}

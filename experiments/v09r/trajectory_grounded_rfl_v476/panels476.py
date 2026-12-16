@@ -1,0 +1,94 @@
+from calibrate476 import *
+import copy
+VIEWS=['full','summary','sealed','wrong','repeat']
+def wire(r):
+ w=next(i for i in read('parity.json') if i['r']==r);z=prepare(r);a=arms(z,z['rep']);u=arms(z,z['ans']);assert a['sealed']==u['sealed'] and all(l['key']==z['key'] for l in a.values())
+ m=blank();m['commit']=tuple(z['qs'][2]);h=policy(context(r),'rfl',m,read('cal.json')['rfl']);assert sum(k['n'] for k in h['log'])==H
+ assert not h['commit'] or h['post'][0]>=.95
+ assert h['encoded']==sum(k['y'] is not None for k in h['log'])
+ return dict(w,closed=True,pre=True,sealed=True,hash=z['key'],encoded=h['encoded'],tie=posterior((6,0,0,0)),beta_tie=beta((6,0,6,0)))
+
+def prepare(r):
+ c=context(r);q=incumbent(c);v=roll(c,0,q,receipt=True);st=start(v,q,'rfl',blank(),read('cal.json')['rfl'])
+ e=encode(v,v,q);ingest(st,0,e);d=choose(st,H)
+ i=1+int(np.argmin(d['risk'][1:]));trial=st['qs'][i]
+ # Compare the same pre-submitted trial under every information intervention.
+ qs=st['qs'];key0=digest([e,qs,trial]);a=roll(c,11,trial,receipt=True);u=roll(c,12,trial,receipt=True)
+ return dict(r=r,b=q,v=v,qs=qs,pre=e,key=key0,trial=trial,i=i,first_pred=st['net']['prob'][i].tolist(),ans=encode(v,a,trial),rep=encode(v,u,trial),extra=atoms(a),other=atoms(u),truth=trim(a),mapnum=initial(c)[0].map_id)
+def strata(z):
+ q=z['ans']['summary'];return (*q[:3],min(7,int(q[3]*8)),z['pre']['summary'][2],bool(np.any(z['ans']['seq'])),int(z['trial'][6]>=28))
+def matching(data):
+ ids={};nuis=[]
+ for i,z in enumerate(data):
+  ids.setdefault(strata(z),[]).append(i);e=np.array(z['pre']['seq']);nuis.append(np.r_[z['pre']['summary'],e[:,[4,5,8,11,12,17]].mean(0),z['ans']['k']/256,z['ans']['summary'][3],np.array(z['ans']['seq'])[:,[4,5,17]].mean(0)])
+ pairs=[]
+ for ind in ids.values():
+  edges=sorted((float(np.mean(np.abs(nuis[i]-nuis[j]))),i,j) for ii,i in enumerate(ind) for j in ind[ii+1:] if data[i]['mapnum']!=data[j]['mapnum'])
+  used=set()
+  for dist,i,j in edges:
+   if i in used or j in used:continue
+   used.update((i,j));pairs.append((i,j))
+ return pairs
+
+
+def decision(st):
+ d=choose(st,H);n=st['net'];i=d['best'];k=int(n['pointer'][i].argmax())
+ prob=n['prob'].copy();prob[:,2]=d['adj'];delta=prob[i]-prob[0]
+ return dict(i=i,q=st['qs'][i],probs=prob[i].tolist(),diff=delta.tolist(),pred=int(np.sign(delta[2])) if abs(delta[2])>.05 else 0,episode=k,evidence=digest(st['M'][k]),risk=d['risk'].tolist(),change=n['change'][i].tolist())
+def arms(z,wrong):
+ out={};g=read('cal.json')['rfl']
+ for name in VIEWS:
+  if name=='wrong' and wrong is None:continue
+  a={'full':z['ans'],'summary':hide(z['ans']),'sealed':None,'repeat':z['rep'],'wrong':None}[name]
+  if name=='wrong':
+   seq=np.array(z['ans']['seq']);seq[:,6:13]=np.array(wrong['seq'])[:,6:13];a=dict(z['ans'],seq=seq.tolist())
+  st=init(z['v'],z['qs'],'rfl',blank(),g);ingest(st,0,z['pre']);st['ref']=z['i'];ingest(st,z['i'],a)
+  common=decision(st)
+  if a and a['seq'] is not None and not a['summary'][2]:extend(st,z['i'],z['other'] if name=='repeat' else z['extra'])
+  out[name]=dict(key=z['key'],charge=z['truth']['n'],visible=digest(a),common=common,free=decision(st),menu=st['qs'])
+ return out
+def submit(x):
+ z,donor=x;aa=arms(z,donor['ans'] if donor else None);v=z.pop('v')
+ # Precommit a small discovery panel: first edit, capture area, fork, sprint, and composed alternatives
+ trial=z['trial'];qs=z['qs'];cand=[z['b'],trial]
+ for pool0 in [[q for q in qs if q[6]<8 and q[6]>=0],[q for q in qs if 16<=q[6]<=18],[q for q in qs if q[6]>=28],[q for q in qs if q[6]>=28 and q[4:6]!=v['path'][-1]],aa['full']['menu'][len(qs):]]:
+  cand+=next(([q] for q in pool0 if q not in cand),[])
+ cand+= [aa['full']['free']['q']]
+ return dict(**z,entry=trim(v),branch=aa,donor=donor['r'] if donor else None,search=list(dict.fromkeys(cand)))
+def memory(r):
+ cal=read('cal.json')['rfl'];m=blank();src=policy(context(r),'rfl',m,cal,2*H,1);rows=[]
+ # challenge the actually recommended source route (including provisional ones), not a hindsight winner
+ carry=src['opts'][src['held']];m['commit']=carry
+ for j in (0,1):
+  c=context(r,1,j);clear=blank();clear['commit']=carry
+  a=policy(c,'rfl',copy.deepcopy(m),cal);b=policy(c,'rfl',clear,cal)
+  assert a['opts'][a['old']]==b['opts'][b['old']];rows.append([a,b])
+ return dict(r=r,source=src,br=rows)
+def grade_mech(z):
+ c=context(z['r']);b=tuple(z['b']);trial=tuple(z['trial']);plans={tuple(a[k]['q']) for a in z['branch'].values() for k in ('common','free')};qs={b,trial,*plans}
+ for q in plans:
+  if q[9]>=0:qs.add(setedit(b,q[7:]))
+ search=list(map(tuple,z['search']));ab=[[roll(c,t,q)['y'][2] for q in search] for t in range(721,729)]
+ winner=search[np.argmax(np.sum(ab[:4],0))];qs.add(winner)
+ panels=[]
+ for t in range(701,705):
+  o=roll(c,t,b);site=o['ev'][0] or o['ev'][1] or o['path'][-1];row=[]
+  for q in sorted(qs):
+   w=o if q==b else roll(c,t,q);row.append([q,dict(trim(w),bypass=site not in w['path'])])
+  panels.append(row)
+ return dict(r=z['r'],data=panels,ab=ab)
+def grade_memory(z):
+ out=[]
+ for j,(a,b) in enumerate(z['br']):
+  c=context(z['r'],1,j);opts=list(map(tuple,a['opts']));o=opts[a['old']]
+  qs=list(dict.fromkeys([o,opts[0],opts[a['held']],tuple(b['opts'][b['held']]),opts[1],opts[2],opts[3]]))
+  out.append(dict(qs=qs,panels=[[[roll(c,t,q)['y'] for q in qs] for t in range(k,k+4)] for k in (801,811,821)]))
+ return dict(r=z['r'],br=out)
+def all_stream(r):
+ x=stream(r,read('cal.json'));x['arms'].append(flow(r,'fixed',None));return x
+def grade_stream(z):
+ out=[];mode=[]
+ for j in range(8):
+  c=context(z['r'],j,int(j>=4));qs=[incumbent(c)]+[tuple(a[j]['opts'][a[j]['held']]) for a in z['arms']];d={q:[roll(c,t,q)['y'] for t in range(901,905)] for q in set(qs)}
+  out.append([d[q] for q in qs]);mode.append(initial(c)[0].mode)
+ return dict(r=z['r'],data=out,pressure=mode)

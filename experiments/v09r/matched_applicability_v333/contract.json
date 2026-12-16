@@ -1,0 +1,84 @@
+{
+  "version": 333,
+  "question": "Can experienced agents learn when their live first or alternative proposal beats keeping the original plan, at the same real practice budget? A successful change, missed change and harmful change are different observations.",
+  "source_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "source": "Each source continues its verified final V332 live_all GRU. Keep-original means V329 controller; operational incumbent is the actually retained V332 live_all draft or that original. They are evaluated separately. These are not new independent lifetimes.",
+  "seed_start": 33361000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "world": "ordinary on even, thermal_change on odd. No world/seed/root/future index/terminal as model input.",
+  "banks": {
+    "triple": [
+      44200000,
+      16
+    ],
+    "pair_extra": [
+      44300000,
+      8
+    ],
+    "curve": [
+      44400000,
+      8
+    ],
+    "panel": [
+      44500000,
+      8
+    ],
+    "held": [
+      44600000,
+      16
+    ],
+    "witness": [
+      44700000,
+      4
+    ]
+  },
+  "arms": [
+    "online_gru",
+    "pair_context",
+    "triad_pool",
+    "triad_context"
+  ],
+  "readonly_baselines": [
+    "keep original V329",
+    "V332 live_all frozen proposal",
+    "incumbent actually retained by V332 live_all"
+  ],
+  "practice": "8 blocks/life. Each block: 6 common roots with a full keep and two distinct edits at the same live site. Both triad arms see these two answers. Pair-context sees just one, assigned before results (balanced 3 first/3 second per block), plus 3 distinct fresh two-path roots/block. Online GRU gets only its own ordinary original and live first-positive trial on all 9 roots; same V332 live_all ordinary and conditional paid updates. 144 charged full training trajectories per learning arm per life; record actual steps. Physical sharing is not extra logical evidence.",
+  "proposal": "Immutable V332 live_all ranks the three legal non-original actions on visible prefix; nominate first and second. Preassigned slot: half old first-positive and half fixed ordinal 0 or 1 among live eligible frames, schedule shuffled without results. If never reached do ordinary physical trajectories, charge them, no imagined alternative. Evaluation of ordinary policies has no slot or future information and permits a change at any reached eligible point. One actual optional edit, then finish whole original plan.",
+  "learning": "Net direction target 1 if gains with no loss, -1 if loses any prior goal (including trade), else 0. Ridge residual on frozen pre-action value, lambda=2. One unit of evidence per root, shared over the alternatives actually issued; no independent extra pseudo-label for first-versus-second. Pooled features: rank, rank-weighted frozen forecast, action identity. Context adds normalized frozen GRU state and its action interaction. Frozen encoder unchanged in new readers. Pair-context and triad-context have identical model and prior. No threshold tuning; only a positive predicted gain may beat the explicit keep option scored zero.",
+  "checkpoints": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ],
+  "witness": "Every 4th scheduled common root: whole natural triad_context on a different fixed root before and immediately after that root's update. No gradient/evidence from witnesses.",
+  "panel": "24 new paired tasks per life before retention; original select rule: preserve every incumbent goal on every panel root and gain somewhere. Final 48 independent held tasks/life use natural policies and actually execute retained full plans.",
+  "matched_held": "On each held root ALSO issue prospective common-site forecasts for all models, then actually run original and both distinct alternatives from same original prefix; never fit or select with their outcomes. Report captured/missed attainable gains and spoiled original goals; mandatory exposure to alternatives is charged separately from natural tests. Equal-edit diagnostic: within life rank offered cases by model's best alternative forecast, take k=min(natural positive offered choices of triad_pool,triad_context), no extra labels used for ordering, ties by root. This is diagnostic not executed deployment.",
+  "primary": [
+    "natural triad_context vs triad_pool, both with identical triples; compare against strong ordinary online GRU and original actual incumbent",
+    "opportunity capture/harm/missed on identical actually executed triples; compare equal numbers of edits",
+    "triad_context vs pair_context at equal training trajectories and curves at common actual step budgets"
+  ],
+  "limits": {
+    "train_trajectories_per_life_arm": 144,
+    "horizon": 14,
+    "physical_trajectories": 15600,
+    "physical_steps": 218400
+  },
+  "scope": "One small scheduling simulator with two goals, eight fixed continuing lineages. No Qwen, no adaptation to chase map, no performance-based early stop, retuning, or restoration of automated task."
+}

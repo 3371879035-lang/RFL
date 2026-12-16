@@ -1,0 +1,21 @@
+{
+  "version": "consequence_score_v239",
+  "seeds": [659,661,673,677,683,691,701,709],
+  "tasks": ["contextual","continuous","stochastic","delayed","rule_reversal","goal_reversal","hidden_context","localized_reversal","stochastic_reversal","nuisance_shift"],
+  "variants": ["v235_age","v238_joint","outcome_score","task_score","task_profile","task_both"],
+  "episodes_per_run": 128,
+  "actual_episode_budget": 61440,
+  "actual_action_budget": 67584,
+  "model": {"observation_dim":5,"actions":3,"outcomes":2,"distance_scale":4.0,"memory_time_constant":32.0,"prior_mass":0.1,"discount":0.95,"depth":4,"temperature":0.15,"exploration":0.15},
+  "adaptation": {"time_constants":[4.0,32.0,128.0],"error_time_constant":12.0,"eta":24.0},
+  "shared_strength": 1.0,
+  "reference_index": 1,
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "run_directory": "run1",
+  "parameter_updates": 0,
+  "wall_time_budget_seconds": 900,
+  "retry_policy": "One predeclared fresh paired matrix. No automatic retry or result-driven parameter tuning; keep failure or partial records.",
+  "unit_scope": "Six directed new tests using hand-constructed events, no old native bank rerun.",
+  "interpretation": "Frozen handwritten program with actual memory updates. The consequence probe is an estimate from prior facts, not an observed future return."
+}

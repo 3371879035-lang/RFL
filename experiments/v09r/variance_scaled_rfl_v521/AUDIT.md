@@ -1,0 +1,1 @@
+V 评分后的原复算错误及第一次适配见 ERRATUM.md。第二次复算发现原 metrics521 中对复本数组的循环变量 v 遮蔽了同函数的真实回执 v；checked 版只将该变量改名为 part。两个错误都只影响独立核验，未更改任何模型、聚合、行动、标签、根、门槛、统计量或容差。保留 evaluation.log 和 verify.log。以 checked.lock 在 T 之前封存。最终运行入口：本目录 python -B checked/check.py（执行原 audit521.py，使用已修正的独立数值模块）。

@@ -1,0 +1,121 @@
+{
+  "counts": {
+    "nonzero": 2746,
+    "n": 1431,
+    "chosen_both": 71,
+    "short_cases": 56,
+    "short_groups": 66,
+    "short_minority": 144,
+    "full_public_prefix_cases": 51,
+    "full_public_prefix_groups": 62,
+    "full_public_prefix_minority": 137,
+    "plus_next_public_cases": 46,
+    "plus_next_public_groups": 60,
+    "plus_next_public_minority": 114
+  },
+  "examples": {
+    "short": {
+      "root": 1102143600062,
+      "source": [
+        7,
+        "U",
+        0,
+        61
+      ],
+      "t": 5,
+      "rule": [
+        5,
+        3,
+        1
+      ],
+      "edge": 0,
+      "tapes": [
+        53,
+        45
+      ],
+      "delta": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "hashes": [
+        "7840f65faaa0151e3430ecc209cf4873fbcd8f5473f15c5d702e6f5333d2518f"
+      ]
+    },
+    "full_public_prefix": {
+      "root": 1102143600062,
+      "source": [
+        7,
+        "U",
+        0,
+        61
+      ],
+      "t": 5,
+      "rule": [
+        5,
+        3,
+        1
+      ],
+      "edge": 0,
+      "tapes": [
+        53,
+        45
+      ],
+      "delta": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "hashes": [
+        "7840f65faaa0151e3430ecc209cf4873fbcd8f5473f15c5d702e6f5333d2518f",
+        "848f6d067632cdcd56f9052cba17e3c7ce8a78cf7e2f3940903a2f32a02cd6fe"
+      ]
+    },
+    "plus_next_public": {
+      "root": 1102143600062,
+      "source": [
+        7,
+        "U",
+        0,
+        61
+      ],
+      "t": 5,
+      "rule": [
+        5,
+        3,
+        1
+      ],
+      "edge": 0,
+      "tapes": [
+        53,
+        45
+      ],
+      "delta": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "hashes": [
+        "7840f65faaa0151e3430ecc209cf4873fbcd8f5473f15c5d702e6f5333d2518f",
+        "848f6d067632cdcd56f9052cba17e3c7ce8a78cf7e2f3940903a2f32a02cd6fe",
+        "70b4b81e40463a03d9f7e358b0bf21aa2aa7e04169ddab53feb4249a6742edf1"
+      ]
+    }
+  },
+  "description": "Post-hoc opportunity diagnostic on the previously audited 48 native traces per case; not model performance. Full prefix refines the 27-feature input with all lower-side public observations, baseline and issued/executed actions up to the proposed edit, excluding the executed action at that edit. Final refinement adds only the edited controller execution for that step and its first subsequent public observation (or no next observation); no return or reference is exposed. Counts include exact same-case conflicts among nonzero outcomes; absence of identical histories after refinement does not show generalization or prove determinism."
+}

@@ -1,0 +1,86 @@
+{
+  "version": 347,
+  "scope": "Existing local dispatch / unchanged first nominal suggestion port. Test whether opposing, conditional predictions from real history guide discriminating practice and verified applicability, not maximize game score.",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 34723512,
+  "workers": 8,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "block": 192,
+  "stages": [
+    0,
+    1536,
+    3072,
+    4608
+  ],
+  "ordinary_roots": 3072,
+  "tight": "At t=0, first job work +1 and deadline -1 (floor 2); nothing else changed. Seen implicitly via public remaining work/deadline. Training first 3072 natural, last 1536 tight, no phase/region/rule/seed field to learner.",
+  "banks": {
+    "memory": [
+      112000000,
+      128
+    ],
+    "practice": [
+      112100000,
+      1536
+    ],
+    "whole_near": [
+      112200000,
+      64
+    ],
+    "whole_tight": [
+      112300000,
+      64
+    ],
+    "held_near": [
+      112400000,
+      192
+    ],
+    "held_tight": [
+      112500000,
+      192
+    ],
+    "probe_near": [
+      112600000,
+      96
+    ],
+    "probe_tight": [
+      112700000,
+      96
+    ],
+    "judge_near": [
+      112800000,
+      128
+    ],
+    "judge_tight": [
+      112900000,
+      128
+    ]
+  },
+  "warm_steps": 144,
+  "round_steps": 56,
+  "batch": 128,
+  "lr": 0.002,
+  "topic_prior": 0.5,
+  "refresh": 0.08,
+  "blind": 0.5,
+  "max_episodes": 262144,
+  "max_steps": 3670016,
+  "training": "Eight inherited independent lineages. Identical actual common full history and V344 frozen predictive offset. Branch model factorizes change probability vs outcomes conditional on difference; opening p(Z|x) also learned from B exactly once/root. Separate pooled counts and neural conditional hypothesis; frequency and directional trust learn only from same-block pre-outcome forecasts, then both predictors refit. Each block B and first frozen V343 suggestion are real on every root; first predictions conditional on actual B committed before its alternative. Eligible only if some goal not safely repaired by first. Group adjacent in seed-shuffled same topic (natural k, first suggestion b1, actual B z); partition pairs plus possible singleton. Every arm buys one actual extra per group (2 or 4 options). Pure U uniform, F greatest immediate safe rescue from frozen V344 first receipts, A greatest expected decision value of learning scope (all options and peer goals), active arms use common half blind uniform plus half favored; .25/.125 etc exact propensity from menu size, reweight to uniform. All paid histories retained, learn no unexecuted outcome. Ordinary learning all arms. Group menus and arms' choices sealed before any extra.",
+  "deployment": "Compare A,U,F with same learner/training/model/data in memory/ordinary controls, only choosing paid extra differs. A model conditional pooling removed or forced pooled on stored ablation only. Both directions, loss of original goals, real suggestions/actions, and normal/tighter strata. Old K=V346 actual retained L. Independent balanced whole 384/source chooses B,K,draft by previously used named safe rescue minus loss; ties prefer K then B then draft. Held choices sealed for all checkpoints before any held outcomes, no current z/anchor/region/etc. Test A scoped, forced pool, forced conditional on same weights last stage; ablations do not enter retention.",
+  "probe": "Same final A learner supplies frozen hypotheses to A/F/U. New probe roots: pay B and first. Each identical-topic group commits all picks and contrasting predictions (up to four candidate choices); then pay ALL legal branches to score only, no actor update. For each possible one-trial label, update only same topic frequency/direction trust from the genuine result. Independently on different clean/tight judge banks (all branches actually paid, no train access), score before vs after updates on opening-only action. Also evaluate prospective direction when real outcome masks differ, observe actual opposite benefit/harm under same b/z on the two contexts and examples; do not count repeated judge comparisons as independent training runs. Scores are observations, not sole science criteria.",
+  "resources": "Local CPU only, 8 independent process workers. Exclusive native run writes raw actual paths and forecasts. Reopen old study only for frozen pins/weights, never rerun old experiments. No task scheduler/automation, no cloud, no external domains."
+}

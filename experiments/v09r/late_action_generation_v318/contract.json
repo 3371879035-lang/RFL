@@ -1,0 +1,22 @@
+{
+  "version": 318,
+  "seed_start": 31847000,
+  "life_count": 72,
+  "workers": 8,
+  "zones": ["A", "B", "C"],
+  "worlds": ["thermal_change", "thermal_change", "ordinary"],
+  "development_each": 6,
+  "questions": 11,
+  "practice_each": 6,
+  "panel_each": 4,
+  "held_each": 5,
+  "folds": 3,
+  "sweeps": 20,
+  "neighbors": 8,
+  "forecast_noise": 0.1,
+  "switch_prior": 0.05,
+  "max_episodes": 61776,
+  "max_steps": 864864,
+  "parameter_updates": 0,
+  "design": "Resume all actual V317 retained policies. On a reached second proposal, physically compare the incumbent and the previous proposal, and only after an actual failure test one new legal act for each equal-budget learner. The primary learner prioritizes hypotheses about goal-related observed process differences; the strong exploration comparator prioritizes coverage. Both learn retained old vs new moves from terminal matched outcomes with the same readout. Preserve old reconsideration as a separate comparator. Fit entry based on out-of-development true waiting outcomes of each frozen continuation. Separate actual adoption and held banks, no gradient updates or successes triggering added diagnoses."
+}

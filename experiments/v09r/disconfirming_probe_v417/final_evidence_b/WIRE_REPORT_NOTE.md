@@ -1,0 +1,1 @@
+Wire report (not native collection and not a policy) passed a numpy boolean to a descriptive counter; JSON serialization failed. First wire report source/log preserved; cast those five subgroup counts to int. Numeric pair differences and policies/receipts are untouched. Re-read only stored data.

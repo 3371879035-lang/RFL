@@ -1,0 +1,47 @@
+from core494 import *
+def summarize(v):return v['bit'],len(v['request']),len(v['hits'])
+def evalview(m,x,w):
+ logits=head(w,m,x)
+ p=prob(logits[:,:9]);p[:,2]=prob(logits[:,2],w['temp'])
+ return p.astype('d')
+def plan(r):
+ z=native.schedule(r,'flow',1)[0];s=State(0,[],'r')
+ H=play(task(r,0,11,z));s.observe((),H,False)
+ Q=s.menu();assert len(Q)>=4
+ # Dedicated diagnostic slot: same intervention and menu in every read condition
+ j=1+int(s.estimate(Q,s.left)[1:,10].argmax())
+ q=Q[j];f=[i for i in range(1,len(Q)) if i!=j]
+ x=s.query(Q,56);m=history(s.M,0);weights=load('r')
+ pre=evalview(m,x,weights);other=load('s')
+ preds=dict(Pre=pre,StrongPre=evalview(m,x,other));cost=0
+ rec={};attempts={}
+ for arm in ('Full','Repeat','Mismatch'):
+  for k in range(48):
+   law=z if arm!='Mismatch' else (z+1+(k%2))%3
+   t={'Full':20,'Repeat':100,'Mismatch':200}[arm]+k
+   v=play(task(r,0,t,law),q);cost+=len(v['state'])
+   if arm!='Mismatch' or summarize(v)==summarize(rec['Full']):
+    rec[arm]=v;attempts[arm]=[k+1,law,t];break
+  if arm not in rec:continue
+  post=history(s.M+[(0,token(q,v,False))],0)
+  newx=x.copy();newx[:,BASE:]=rel(Q,v)
+  preds[arm]=evalview(post,newx,weights)
+  if arm=='Full':
+   preds['StrongFull']=evalview(post,newx,other)
+   mask=post.copy();mask[1,42:222]=0
+   preds['Summary']=evalview(mask,x,weights)
+   preds['Sealed']=evalview(m,x,weights)
+ return dict(r=r,z=z,H=H,Q=Q,a=j,f=f,attempts=attempts,receipt=rec,pred=preds,
+             budget=len(H['state'])+len(rec['Full']['state']),diagnostic=cost-len(rec['Full']['state']))
+def grade(row):
+ ys=[];steps=0
+ for t in range(501,525):
+  y,n=labels((row['r'],0,row['z']),row['Q'],t);steps+=n;ys.append(y)
+ return np.array(ys),steps
+if __name__=='__main__':
+ check('lockA.json');assert read('gateE.json')['passed']
+ rows=jobs(plan,read('roots.json')['A']);dump('A.plan',rows)
+ seal('A.seal',['lockA.json','A.plan'])
+ put('A.open',dict(time=time.time(),seal=sha('A.seal')))
+ dump('A.grade',jobs(grade,rows))
+ seal('A.finish',['A.open','A.grade'])

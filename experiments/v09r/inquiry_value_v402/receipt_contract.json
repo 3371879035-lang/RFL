@@ -1,0 +1,21 @@
+{
+  "why": "Observed in first 14 practice waves: 1204/1340 selected paired questions had the same coarse terminal utility. The on-actor first test receipt currently discards the actual two trial histories and reads a scalar outcome difference only. Test this bottleneck, do not assume action effects.",
+  "train": "Original V402 practice 0..71, all available roots, same as tuition1; real first trial and independent subsequent deployment. Fit only first reader, leave the originally learned question, nomination/confirmation interface and follow-on noise model fixed. New training done before new blind outcomes.",
+  "waves": 72,
+  "starts": 14701000000,
+  "wire_starts": 14901000000,
+  "seed": 4024721,
+  "panels": 5,
+  "pool": 90,
+  "tasks": 14,
+  "held": 4,
+  "ridge": 4,
+  "methods": [
+    "original_scalar",
+    "calibrated_scalar",
+    "real_facts",
+    "matched_capacity_placebo"
+  ],
+  "methods_note": "Every actor gets exactly the same first practical question, same actual pair, independently tests the whole program it nominates against its original, and locks before deployment. Scalar calibration and three residual heads learned per-source track from identical data, total weight one per paid root divided among eligible comparisons. Placebo has same dimensions and optimiser as factual route, but its extra features are deterministic nonlinear expansions of the already available scalar/context, no current paired trajectories. Neither reads test future or hidden fault. Entire model and regularizer fixed before separate test. Do not compare these cohort absolute values to previous cohorts or old four/five groups.",
+  "primary": "Can the current intervention's public observations (not only its score) improve prediction of conditional future action effects? Report squared prediction error primary on zero terminal difference with both unchanged and actually different traces, then all eligible cases. Also measure fresh whole deployment outcomes, changes in nominations and kept/executed actions, benefits/harms, costs. A reduction in estimation error is not equivalent to more effective action."
+}

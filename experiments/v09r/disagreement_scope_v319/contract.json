@@ -1,0 +1,21 @@
+{
+  "version": 319,
+  "seed_start": 31948000,
+  "life_count": 72,
+  "workers": 8,
+  "zones": ["A", "B", "C"],
+  "worlds": ["thermal_change", "thermal_change", "ordinary"],
+  "development_each": 9,
+  "seed_questions": 7,
+  "questions": 8,
+  "practice_each": 5,
+  "panel_each": 4,
+  "held_each": 5,
+  "folds": 3,
+  "sweeps": 20,
+  "neighbors": 8,
+  "max_episodes": 62640,
+  "max_steps": 876960,
+  "parameter_updates": 0,
+  "design": "Resume all true V318 retained programs. Warm only same-incumbent facts. Observe the baseline and old proposal in full. Share a small evidence seed, then give equal new root/action trial budgets to competing applicability hypotheses or coverage. Induce scopes only for the same action with real benefit and real loss examples. Refit and compare their predictions once actual answers arrive. Same scope learner for both arms, plus V318 nearest on exactly the active arm's actual answers. Entry learns each exact continuation by independent physical practice; separate full adoption and held roots. No gradient updates, success-triggered extra diagnosis, invented outcomes, or replay of old worlds."
+}

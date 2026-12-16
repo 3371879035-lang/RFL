@@ -1,0 +1,18 @@
+{
+  "version": "conditional_transition_program_v236",
+  "seeds": [503,509,521,523,541,547,557,563],
+  "tasks": ["contextual","continuous","stochastic","delayed","rule_reversal","goal_reversal","hidden_context","localized_reversal","stochastic_reversal"],
+  "variants": ["v234","v235_age","v235_adaptive","joint_local","immediate_local","joint_global"],
+  "episodes_per_run": 128,
+  "actual_episode_budget": 55296,
+  "actual_action_budget": 61440,
+  "model": {"observation_dim":5,"actions":3,"outcomes":2,"distance_scale":4.0,"memory_time_constant":32.0,"prior_mass":0.1,"discount":0.95,"depth":4,"temperature":0.15,"exploration":0.15},
+  "adaptation": {"time_constants":[4.0,32.0,128.0],"error_time_constant":12.0,"eta":24.0},
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "run_directory": "run1",
+  "parameter_updates": 0,
+  "wall_time_limit_seconds": 900,
+  "interpretation": "Frozen neural operators with real mutable factual and prequential-error memory. Online task behavior, not trained weights or held-out final-policy evaluation.",
+  "retry_policy": "One fixed matrix; preserve failure/partial; no automatic retries or result-driven retuning"
+}

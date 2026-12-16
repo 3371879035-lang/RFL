@@ -1,0 +1,2 @@
+# v526 执行勘误（所有摘要诊断、一般迁移提案及评分前）
+迁移版本时数字替换将 panelA.grade 中的 range(501,525) 误改成 range(501,526)。唯一有效口径为 v525 的 501 至 524（含），每根 24 带，审计的 24 不变。旧文件原封保留。score24.grade 是原函数仅恢复 stop；summary24/ensemble24/panelC24 接线，progress24/complete24 指向正确入口。预先设置目录占位，阻止原总控在 summary.lock 封存和运行错误评分器；因此旧日志中该处 FileExistsError 为人为暂停点。三复本均在 sample 3 完成后只续做 summary 与终期封存，不重复训练或评分。erratum.lock 绑定更正和原锁。所有新代码在第一次使用前封存；不影响 E/P，不变更任何样本、种子、训练、统计量、门槛或控制组。

@@ -1,0 +1,2 @@
+Only the first stored wire opportunity analysis (before any loops) shadowed directory variable D with a local signed receipt, raising UnboundLocalError. Original script and wire_opportunity.log kept. Renamed the local variable; no simulator, training, checkpoint selection or blind policy touched.
+The corrected wire run also showed NumPy bool addition saturating a descriptive count. Cast target_opportunity to int before the real stored analysis; this did not affect any prediction, trial, other statistic, or model.

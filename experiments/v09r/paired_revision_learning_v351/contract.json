@@ -1,0 +1,64 @@
+{
+  "version": 351,
+  "question": "Does learning the difference from an actual same-root pair improve the choice to replace a strong current policy, relative to learning each outcome from the identical practice?",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "seed": 35142819,
+  "stride": 20000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "banks": {
+    "practice_near": [
+      122100000,
+      960
+    ],
+    "practice_tight": [
+      122200000,
+      960
+    ],
+    "validation_near": [
+      122300000,
+      80
+    ],
+    "validation_tight": [
+      122400000,
+      80
+    ],
+    "held_near": [
+      122500000,
+      224
+    ],
+    "held_tight": [
+      122600000,
+      224
+    ]
+  },
+  "block": 384,
+  "stages": [
+    0,
+    1920,
+    3840,
+    5760
+  ],
+  "lr": 0.0015,
+  "steps": 64,
+  "batch": 128,
+  "max_episodes": 205000,
+  "max_steps": 2900000,
+  "rights": "Fresh roots in the unchanged V349 engine; frozen V349 A timing, N/W proposal and named goal, frozen V350 A candidate proposal and S incumbent (same prior primary estimate; original advice or no advice). No extra action in a pass slot. Candidate and incumbent can each change at most one actual recommendation. No terminal or future frame informs a prospective decision.",
+  "practice": "At reached slot, precommit a pair before observing any terminal. T trials the frozen nominee; U samples uniformly from the two alternatives to the primary with the same budget. Per active root both get the identical actual baseline and primary rollouts and exactly one actual backup rollout each. Do not screen out incumbents that subsequently succeed or make special attribution on success. Do not observe the other arm alone. Physical sharing of identical requested routes is counted once; logical expenses remain separate. Practice roots from both tiers alternate; data never from validation or held.",
+  "comparison": "Same shared 114-64-64-9 residual network and joint prior. Each practice stream feeds the exact same ordered pairs to D (actual delta likelihood), M (separate incumbent and alternative outcome likelihood), J (full two-outcome likelihood). All optimize the same decision in held: change iff predicted expected actual utility difference is positive. Contrast against S (keep incumbent), O (no practice, frozen V350 A chooser), P (V349 raw), K (V349 retained including older fallbacks), B (no advice). Held choices and all checkpoint decisions are sealed before opening any terminal for that root. Only true held branches are used to compute differences and audit; no feedback to weights or notes on held.",
+  "measure": "Retain chosen and unchosen positive/negative contrasts, benefit/two goals/harm versus actual B, calibration of chosen switches, both tiers and paired source results. Additional train cost is budgeted, and training curves indexed by logical episodes and steps. Independent validation chooses prospectively among K,P,S,O,final drafts by signed utility (first wins ties). It is an observational retention recommendation, not a policy deployment. Raw matched D vs M with T is primary; J and U are mechanism controls; no inference treating crossed roots as independent worlds. No automatic rerun of native capture."
+}

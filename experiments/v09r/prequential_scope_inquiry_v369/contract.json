@@ -1,0 +1,69 @@
+{
+  "version": 369,
+  "seed": 36956211,
+  "lottery": 36918433,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "bouts": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "histories": [
+    "U",
+    "T"
+  ],
+  "methods": [
+    "random",
+    "static",
+    "adaptive"
+  ],
+  "phases": {
+    "ask": 2400,
+    "trial": 600,
+    "blind": 1200
+  },
+  "starts": {
+    "ask": 146100000,
+    "trial": 146300000,
+    "blind": 146500000
+  },
+  "stride": 20000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "n": 48,
+  "cuts": [
+    0,
+    12,
+    24,
+    48
+  ],
+  "step_cut": 640,
+  "ridge": 2.0,
+  "workers": 8,
+  "max_episodes": 160000,
+  "max_steps": 2900000,
+  "heads": [
+    "incumbent",
+    "broad",
+    "conditional"
+  ],
+  "primary": "Forward new worlds with prospectively recorded probabilities on signed actual two-route outcomes. Frozen historical I, broad and conditional heads (=V368 W at 0,3,2). Compare adaptive vs equally budgeted random and static on ordinary untouched-eligible mean log loss and signed task outcome, at 48, and at 640 incremental practice steps. Report raw/ordinary permitted deployment; no tuning on blind, no new chase/game-wide claim.",
+  "scope": "Hypotheses learned from existing 36 actual routes predict y=1+(1-2a0)u. Three no-split assignments and six ordered distinct assignments per candidate feature/quantile split, 32 nonconstant hidden coordinates x three unconditional quantiles from previous public discovery frames. Prior half unsplit, half over splits. Factorized by root: a single observed y updates each alternative's conditional likelihood once. No outcomes used to pick thresholds. Full posterior over scopes not winner-take-all. Compare uniform expert mixture, evidence selecting one global expert, fresh split model, persistent split, context misbinding. For persistence, Bayes compares same partition identity with independently re-assigned experts each bout vs fresh partition identity for each bout; mix their evidences, no old leaf directions or counts copied into a new task. Reuse only prior paid ask evidence within same lineage/history/method, never trial/blind.",
+  "query": "Each bout 48 equally budgeted, disjoint uniform random slates of public eligible roots partitioned in random order; all methods same slates/coins per history. Uniform random, uniform/prior JS, uniform/live JS; for JS half probability uniform, half proportional to predictive info, adaptive weights from past received outcomes only. Physical pair reuse if same requested root, but no arm gets unrequested results. Wrong binding maps the receipt's update location to another pre-sealed eligible public frame with same orig/goal when possible, preserving actual likelihood evidence from correct decision. Step cap charges in-flight work but reveals only completed receipts.",
+  "beyond_choice": "Lock applicability posterior after 24 live observations; fit new residual challenger around its probabilities on separate 25..48 real outcomes with proper sampling weights and original lambda 2. In this path no receipt fits both the gate and residual. Compare balanced standard direct-refit from its original 36 and 48 genuinely new unique receipts. Both can act even where all three old heads agree. No model upgrades from in-sample diagnosis alone.",
+  "ordinary": "Compare each whole proposal against I on 600 new unscreened ordinary tasks. Also choose per sampler among I, full adaptive posterior, frozen24+residual, and direct refit only on ordinary trial, ties in that order. Freeze winners before separate blind. Pair EVERY eligible late root in trial/blind irrespective of score, so no missing opposite for proper scores. All other roots execute common actual route. Use prior utility convention (late request vs not), separately actual timely/intact/both. No penalties or cause labels. 32 bouts, 8 independent source lineages, U/T share task banks; 38,400 ordinary blind tasks not training N.",
+  "execution": "new isolated run1 no old executions, retain failure/partial versus clean corrective successor; truthful finite stage, no paid model/automation."
+}

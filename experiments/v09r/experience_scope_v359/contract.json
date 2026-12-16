@@ -1,0 +1,78 @@
+{
+  "version": "359",
+  "seed": 35910573,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "banks": {
+    "buy_near": [
+      131100000,
+      768
+    ],
+    "buy_tight": [
+      131200000,
+      768
+    ],
+    "try_near": [
+      131300000,
+      640
+    ],
+    "try_tight": [
+      131400000,
+      640
+    ],
+    "blind_near": [
+      131500000,
+      1280
+    ],
+    "blind_tight": [
+      131600000,
+      1280
+    ]
+  },
+  "origins": [
+    0,
+    8640,
+    17280,
+    34560,
+    0,
+    8640,
+    17280,
+    34560
+  ],
+  "buy_per_bout": 576,
+  "try_per_bout": 480,
+  "blind_per_bout": 960,
+  "action_ridge": 3,
+  "epochs": 18,
+  "batch_blocks": 12,
+  "lr": 0.003,
+  "fixed_choice_order": [
+    "Z",
+    "G",
+    "A",
+    "N",
+    "E",
+    "R"
+  ],
+  "max_episodes": 258048,
+  "max_steps": 9000000,
+  "training": "Fit scale and score heads using only the other seven V358 native practice logs. Each of 48 blocks per lineage uses the actual L purchases and independent probes once; even blocks are read against ridge cold and odd against the chronological L state. The two forms are readouts of actual data, not two sets of experiments. Probe target is its signed measured B-to-request difference. No validation/application/blind tape labels or new native data fit the heads.",
+  "question": "Given the very same diagnostic purchases and realized outcomes, is it possible to learn which historical outcome to trust in a new situation, beyond changing the magnitude of every correction or learning how trustworthy a source observation is irrespective of the new situation?",
+  "evaluation": "Each of 8x8 bouts starts from its specified genuine action state and a frozen D4 acquisition head; select one prior refusal per shuffled group <=4 within origin and goal for all arms. Z unchanged, G batch RLS, A learned positive strength with original relative weights; N fixed distance at same strength, E learned source-quality weights at same strength, R learned target/source weights at same strength. Full strategy chosen by greatest actual signed utility on a dedicated tryout, tie to first Z,G,A,N,E,R. Also compare restricted whole R vs A and R vs E with ties to control. Action >0 across all arms. Independent blind roots are not used to update, select or extend. Equal-send matched E and A vs R within bout, origin, goal, prior decision. Report rescues, harms, both goals, action changes and cost of the whole tryout.",
+  "boundary": "This is a fresh local intervention in eight existing actor/world lineages, not open-ended generation, independent new simulation families, population proof or deployment. No automatic retry. All fitted models in the source-fold share the same training examples and passes."
+}

@@ -1,0 +1,36 @@
+{
+  "title": "V400E: identical requests cannot earn positive immediate advantage over themselves",
+  "why": "Inspected after A finished: live closes on the current default 134/464 (U) and 160/430 (T) times; 292 of 294 had time remaining. The baseline head and four action heads learned independently; contrast() already knew the identity but the executing network did not. This is a mathematical inconsistency, not a tuning target.",
+  "identity": "A(x,a_default ; same ordinary continuation) = 0 exactly. This does NOT set an undelivered nondefault action's gain to zero ex ante. No new loss threshold, punishment, extra risk-margin or hardcoded disallowance. Use same 30-minute learned models, initial choice and wait option. Only change known nominal advantage. skip_only: when baseline would close on a nominal command, continue observing; identity: reassess all legal options with that one exact identity. Baselines unchanged live, early-only, open, ordinary, native. No parallel reference prefix fed to any candidate.",
+  "seed": 400997,
+  "starts": {
+    "practice": 9021000000,
+    "trial": 9111000000,
+    "blind": 9241000000
+  },
+  "wire_starts": {
+    "practice": 9411000000,
+    "trial": 9531000000,
+    "blind": 9641000000
+  },
+  "phases": {
+    "practice": 900,
+    "trial": 930,
+    "blind": 972
+  },
+  "workers": 4,
+  "n_panels": 2,
+  "tickets": 16,
+  "pool": 95,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "measurement": "New source-local native resets (not replay of A). Direct paired help/harm/net vs unchanged live, besides whether policy really stopped issuing nominal commitments, order/delivery before termination, impact on protected goal, reward, interventions and costs. Distinguish fixing a wrong identity from positive mean effects. 1 separate wire before formal; no parameter updates or held-out tuning."
+}

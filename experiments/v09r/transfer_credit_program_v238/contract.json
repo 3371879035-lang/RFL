@@ -1,0 +1,21 @@
+{
+  "version": "transfer_credit_program_v238",
+  "seeds": [613,617,619,631,641,643,647,653],
+  "tasks": ["contextual","continuous","stochastic","delayed","rule_reversal","goal_reversal","hidden_context","localized_reversal","stochastic_reversal","nuisance_shift"],
+  "variants": ["v235_age","v237_shared","global_credit","profile_transfer","profile_unlinked","credit_off"],
+  "episodes_per_run": 128,
+  "actual_episode_budget": 61440,
+  "actual_action_budget": 67584,
+  "model": {"observation_dim":5,"actions":3,"outcomes":2,"distance_scale":4.0,"memory_time_constant":32.0,"prior_mass":0.1,"discount":0.95,"depth":4,"temperature":0.15,"exploration":0.15},
+  "adaptation": {"time_constants":[4.0,32.0,128.0],"error_time_constant":12.0,"eta":24.0},
+  "shared_strength": 1.0,
+  "reference_index": 1,
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "run_directory": "run1",
+  "parameter_updates": 0,
+  "wall_time_budget_seconds": 900,
+  "unit_scope": "Six algebra, chronology, feedback-use and independent-forward tests, manual synthetic factual events only; no old test rerun.",
+  "retry_policy": "One fixed online matrix, no result-driven retuning or automatic retry; retain first failures and partials.",
+  "interpretation": "Frozen handwritten neural parameters; real changing factual and prequential-validation memory. Paired fresh seeds across variants. No claim of causal attribution, trained-RL superiority or general transfer."
+}

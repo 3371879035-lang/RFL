@@ -1,0 +1,69 @@
+{
+  "version": "360",
+  "seed": 36011791,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "banks": {
+    "buy_near": [
+      132100000,
+      384
+    ],
+    "buy_tight": [
+      132200000,
+      384
+    ],
+    "try_near": [
+      132300000,
+      400
+    ],
+    "try_tight": [
+      132400000,
+      400
+    ],
+    "blind_near": [
+      132500000,
+      640
+    ],
+    "blind_tight": [
+      132600000,
+      640
+    ]
+  },
+  "origins": [
+    0,
+    8640,
+    17280,
+    34560
+  ],
+  "buy_per_bout": 576,
+  "try_per_bout": 600,
+  "blind_per_bout": 960,
+  "action_ridge": 3,
+  "gate_ridge": 8,
+  "order": [
+    "Z",
+    "S",
+    "F",
+    "D",
+    "Y",
+    "H"
+  ],
+  "max_episodes": 136704,
+  "max_steps": 4900000,
+  "fixed": "Follow-up motivated by V359, not an extension of its held tape. New application, selection and support arenas. Hold original proposer, acquisition D4 and V359 leave-own-source-out relation head fixed. Train each new gate only on its OWN historical V358 practice supports and disjoint measured probe outcomes, NEVER on V358 old evaluation, V359 try or blind, or V360 native panels. No tuning, retries or repeated looks. Z pre-bout policy, S frozen V359 small-gain R, F its actual experience weights at full mass, D two empirical decisions by switch direction, Y same contextual head trained on all archived probe consequences, H same head only trained on active disagreements. When Z and F agree, D/Y/H must execute their common decision. Strict positive predicted switch value for change else keep incumbent. For whole retention, greatest measured signed effect on fresh tryout, ties ORDER; separately allow H vs Z with ties to Z. Blind raw completion plus equal-send Y vs H and D vs H. No held outcomes used for learning, every arm shares identical genuine practice."
+}

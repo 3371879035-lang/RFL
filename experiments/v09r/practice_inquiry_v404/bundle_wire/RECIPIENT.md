@@ -1,0 +1,3 @@
+# 可选的“先亲试再采用”普通任务入口
+from recipient_adapter404 import Recipient。agent=Recipient(目录,个人来源,轨道)，task=agent.begin(公开前缀,普通动作,目标,合法动作)。
+wants_trial 为假时直接执行 task.enact(0)。为真时，task.template 给出捐赠这条改法的历史经历、被替换的请求和时机；task.rule 是想在这次受体检验的历史局部预期（时刻、量、方向）。在相同练习扰动上实际执行 task.enact(0/1/2)，分别为强普通默认、历史改法的同一父方案、完整改法。用 task.after_practice(真实参照终局,[三条实际公开轨迹]) 得出各对照的去留选择、条件预期与实测。以 choices["current"] 的完整程序去下一次实践。该试验是付费的模拟器分支，不适用于真环境可无成本复刻的假设。是否优于无试期普通基线以报告实测为准，包不是普适获益承诺。

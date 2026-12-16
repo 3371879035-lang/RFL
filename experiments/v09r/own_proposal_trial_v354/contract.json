@@ -1,0 +1,66 @@
+{
+  "version": 354,
+  "question": "After nominating by possible repair, can a feedback learner change what it practices and what it later adopts by actually testing the suggestions it wants to use, compared with equally costly random practice on the same proposals?",
+  "seed": 35471293,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "banks": {
+    "practice_near": [
+      125100000,
+      3840
+    ],
+    "practice_tight": [
+      125200000,
+      3840
+    ],
+    "validation_near": [
+      125300000,
+      80
+    ],
+    "validation_tight": [
+      125400000,
+      80
+    ],
+    "blind_near": [
+      125500000,
+      224
+    ],
+    "blind_tight": [
+      125600000,
+      224
+    ]
+  },
+  "block": 576,
+  "stages": [
+    5760,
+    11520,
+    17280,
+    23040
+  ],
+  "lr": 0.0015,
+  "updates": 96,
+  "batch": 128,
+  "max_episodes": 264000,
+  "max_steps": 3950000,
+  "rights": "Same V352/V353 late reopening site and unchanged process. No fresh opening for old PASS, no rewriting already chosen advice, at most one late request. The V353 A+ proposer prioritizing possible repair across three legal requests is fixed to isolate learning adoption. It reads only actually reached public context. Recommendations, source, goal, fixed candidate and decisions log before any terminal.",
+  "practice": "Eligible reached roots grouped by public reopening origin and named target, randomly ordered and paired (possible final singleton). Both arms get the common native ordinary outcome, exactly one same-proposal paired actual practice per group. Uniform U selects a random member; F uses half the same draw and half its current favorite: predicted would-adopt first, then effect-direction ambiguity. First contract uses learned decision only, not fitness or truth labels. Favorite follows F current head, with frozen favorite logged for comparison. Actual sample probability in a pair is 1/2 for U, and 1/4+.5*[favorite] for F. Use IPW to common equal-member practice target (2/3 or 2); singleton shared, weight 1. No prediction counted as real, no adaptive spend beyond groups. Both receive only their paid pairs, spend the same number of trials and train same-sized prior-residual heads for the same number of updates.",
+  "readout": "Same proposal and frozen prior for F and U, q(y|x,a)=softmax(log p353(y|x,a)+residual_theta(x,a,p353)). Zero residual initially. Learn from real original-vs-paid paired signed outcomes only, with no extra success attribution or penalties. Adopt iff q(+1)>q(-1). Frozen Z uses p353 on that same repair-probability proposal. Old X, A3, U3, P, K, and S are preserved controls at same or original allowed slot. At blind, after sealing, measure actual common proposal even if everyone rejects; used only to decompose opportunities and beneficial/harmful choice changes, not train or select. UM/ZM/RM use U/frozen/random to match F counts by source/tier/origin before outcomes; not separate adopted policies.",
+  "extra_training": "184320 fresh practice starts total, 4 times V353's 46080; 4 checkpoints, per-source per-arm 3840 updates (V353 840). Train/evaluate only fresh native episodes; do not claim equal trial counts across stages when eligibility differs. Count actual trials, ordinary rollout, simulation step and physical sharing. Blind same size as V353 for same-root comparison. Validation independently picks whole candidate among S,K,P,X,A3,U3,Z,F/U final in order on ties; report choice and raw heads, no actual replacement.",
+  "evidence": "Report how actual practice alters F's next experimental preference, realized wins and harms versus frozen choices, both directions of judgment revision (good newly used, harm avoided, good lost, harm introduced), repair coverage vs actual use, chosen calibration, same-count comparison and stages at real paid costs, plus original two goals separately. Only local fixed-time adoption and practiced proposals, not a claim all RFL now done or no benefit at wider scale.",
+  "scope": "Local CPU 8 independent sources. First exclusive capture, failures recorded; no automatic retry, old bytes stay. Reader uses saved traces, no environment replay."
+}

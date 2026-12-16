@@ -1,0 +1,88 @@
+{
+  "version": 332,
+  "question": "Does learning from the change selected at the actual live decision, including trial cost, improve the use of feedback on ordinary new tasks relative to choosing a trial after a failure has finished?",
+  "primary": [
+    "hindsight_fail",
+    "live_marginal"
+  ],
+  "bridges": [
+    "live_fail",
+    "live_all"
+  ],
+  "arms": [
+    "hindsight_fail",
+    "live_fail",
+    "live_all",
+    "live_marginal"
+  ],
+  "source_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "initial": "Identical clone of this life's verified final V331 no-Qwen GRU (a draft, not an installed policy); actual V329/V331 incumbent and immutable hand-feature prior. No old task, warm training or LLM re-execution. V331 no-Qwen draft had been retained in zero lives.",
+  "seed_start": 33261000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "world_by_index": "ordinary even, thermal_change odd, paired within life",
+  "banks": {
+    "train": [
+      43200000,
+      16
+    ],
+    "witness": [
+      43300000,
+      8
+    ],
+    "curve": [
+      43400000,
+      8
+    ],
+    "panel": [
+      43500000,
+      8
+    ],
+    "held": [
+      43600000,
+      16
+    ]
+  },
+  "checkpoints": [
+    0,
+    12,
+    24,
+    36,
+    48
+  ],
+  "single_receipt_witness": "every second prospectively allocated training root, even if no update; separately count true paired-receipt witnesses",
+  "limits": {
+    "development_per_life": 48,
+    "logical_training_episodes_per_arm_per_life": 96,
+    "horizon": 14,
+    "source_lives": 8,
+    "physical_trajectory_cap": 12500,
+    "environment_step_cap": 175000
+  },
+  "common": "One assigned incumbent + one actual alternative-program task per arm per root. 8020 parameter GRU, SGD 0.035, no momentum/weight decay, no new heads. All choices precede any weight update on this root. Only real action differences issue paired facts. One common ordinary update after the optional paid update and its independent witness. Do not invent counterfactuals on abstention.",
+  "hindsight_fail": "On real incumbent failure choose the highest conditional value among all actually reachable site/action alternatives, then run it. On success run an ordinary current policy without a diagnosis; do not use that paired direction for weights. Same trial allowance; one slot and uniform within-root optimizer chronology rather than V331's two-slot schedule.",
+  "live_fail": "Execute the operational V331 first-positive-or-stay rule with only actually visible prefixes before incumbent terminal is produced. Pay conditional paired loss on real edit only if original fails, matching hindsight failure inclusion.",
+  "live_all": "Same live procedure, conditional paired loss on every real chosen edit, including if the independently completed original succeeds. No extra success-triggered trial.",
+  "live_marginal": "Same live procedure and real data eligibility as live_all; directly score the unconditional pre-action distribution by observed pair direction. Use logsumexp over the previously unknown original terminal. No extra labels, parameters or steps.",
+  "deployment": "All arms have exactly the same live first-positive-or-stay policy execution rule. Separate matched 24-root panel, exact old full-plan Pareto rule; 48 independent final held tasks per life. Curve bank reused read-only across checkpoints; no early look for stopping, retuning or adoption.",
+  "endpoints": [
+    "actual held policy draft vs common incumbent and primary paired arms (gain/loss/trade/same, deadline, integrity, both) and actual retained result",
+    "precommitted signed direction vs observed direction on first deployed edit plus all-root net and a common fixed-question proper-score check on shared real facts",
+    "from 0 to 48 practice roots, ordinary fixed-bank trajectories and trapezoid of paired dual-goal and net-direction differences per granted practice pair; record actual steps",
+    "witness action and objective changes caused by a single paid update; isolate from ordinary update; provenance of true negative and null feedback"
+  ],
+  "common_probe": "At final held, one physically executed fixed-question trial per root with an eligible site, chosen uniformly by independent seeded RNG from reached legal menu without consulting results or models. All final predictors judged on exactly these same observed labels using prefixes only. Never supplied to training, panel or trial selection. Charge and report this measurement separately.",
+  "separation": "Trial acquisition, paired update, ordinary update, and deployment evaluation are distinct. Report earned, unused, and actual steps. No adaptive extension or winner requirement. Descriptive paired results for eight continuing lineages, not a population estimate."
+}

@@ -1,0 +1,70 @@
+{
+  "version": 350,
+  "question": "With the learned timing unchanged, can observed counterevidence teach the model to propose a useful different suggestion, distinguish actual execution aliases, and use the proposal prospectively on new roots?",
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 35031275,
+  "workers": 8,
+  "stride": 20000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "banks": {
+    "memory": [
+      121000000,
+      96
+    ],
+    "practice": [
+      121100000,
+      2560
+    ],
+    "validation_near": [
+      121200000,
+      80
+    ],
+    "validation_tight": [
+      121300000,
+      80
+    ],
+    "held_near": [
+      121400000,
+      224
+    ],
+    "held_tight": [
+      121500000,
+      224
+    ]
+  },
+  "block": 192,
+  "near_roots": 4800,
+  "stages": [
+    0,
+    2496,
+    4800,
+    7680
+  ],
+  "warm_steps": 128,
+  "steps": 52,
+  "batch": 128,
+  "lr": 0.002,
+  "ordinary": 0.25,
+  "blind": 0.5,
+  "oracle_stride": 4,
+  "max_episodes": 335000,
+  "max_steps": 4690000,
+  "rights": "Same V349 simulator, tight first job +1/work and deadline earlier by 1, fixed actual upstream nominal owner and unchanged native dispatcher. Only one actual intervention per full path, t0 or t1. B is actual no advice. Both slots paid as separate resets when needed; nobody receives an unobserved terminal or trajectory. Common V344 pre-named risk goal and frozen V349 N/W actors and final A timer; never rewrite them.",
+  "practice": "288/source warm with B+all three legal alternatives at a precommitted single slot, ordinary exploration before terminal; baseline first nomination by frozen V349 N or W at reached slot. 7680/source practice, same precommitted alternating slot within near/tight-arrival cohorts; ordinary uniform extra allocated before terminal with p=.25. B and own primary are physically run. After real observed failure (named g unmet by B and primary has not safely rescued it), up to one follow-up from the two different suggestions. A chooses max conditional chance of adding a safe named rescue beyond already tried primary, conditioning on actual primary utility and route class relative to B; chooses uniform half. U uniformly selects at same opportunity. Equal one slot: precommitted exploration takes the slot, no extra diagnosis post-success. Weights to common uniform alternative policy .5 / exact conditional inclusion (eligible A .6875/.3125, U .5; otherwise .125); ordinary labels retained; no counterfactual completion. Same paid facts except choice of branch, equal capacity / replay / updates.",
+  "model": "Condition on only opening/reached features, original nominated move and frozen prior. Predict the jointly observed primary effect {-1,0,1} and route relation to B {identical actual full action path, same action at site then different, different at site}; from each of those states and alternative propose joint with route relation to primary and signed effect. Identical actual path constrains alternative effect to primary effect, checked in raw trajectories; same immediate action is not hard zero. Train primary prediction from all B/primary pairs; learn alternative reply from actually bought observations, direction conditional on nonalias. Test-selection may read past actually paid B/primary effect and response. At deployment marginalize over all unknown effects and response classes. Nominate one different b maximizing probability of safely rescuing a goal that primary failed to rescue. Actual selection compares expected utilities of primary, that challenger, and no advice (keep incumbent if no expected evidence). No new penalty, thought labels, or hidden mechanism truth.",
+  "eval": "Timing held fixed at V349 final raw A before first step; PASS grants no new action. Same-frame original P uses raw V349 primary behavior including wait decline. K is V349 actually retained with full fallbacks; when different it has its genuine old schedule, external only. A/U new challengers, S same A model but only primary and no advice, R same A learned effects and decision but use nominal frozen runner-up, all same timing rights. Independent whole validation 480/source selects each new draft vs P/K/B, ties incumbent K then P then B then draft; never held tuning or actual default replacement. Measure raw and retained, named rescue/harm, both goals, actual changed paths. No-peek primary/challenger nominations and plans sealed before any terminal at the actual chosen time. A paid diagnostic comparison of all legal suggestions in the scheduled slot, only after deploy plans sealed; actual B/first then diagnostic challenger {current full paid feedback, terminal-only, without paid feedback, random, frozen runner-up} plans before revealing other outcomes. On prespecified 1/4 ordinal, audit all six legal paths across both slots even for PASS, only afterwards. Opportunity decomposition full -> frozen/locked timing -> candidate coverage -> actual decision plus reported harms; no unit called independent because matched/crossed. Near/tight held disjoint; old runs read only.",
+  "storage": "Local CPU; independent lineages; first native capture exclusive, raw failures retained; arithmetic audit no physical replay. No automation, no cloud, no deployment and no archived rerun."
+}

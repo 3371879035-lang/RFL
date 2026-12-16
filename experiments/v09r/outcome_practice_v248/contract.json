@@ -1,0 +1,99 @@
+{
+  "tasks": [
+    "delayed",
+    "rule_reversal",
+    "stochastic_reversal",
+    "nuisance_shift"
+  ],
+  "model": {
+    "observation_dim": 5,
+    "actions": 3,
+    "outcomes": 2,
+    "distance_scale": 4.0,
+    "memory_time_constant": 32.0,
+    "prior_mass": 0.1,
+    "discount": 0.95,
+    "depth": 4,
+    "temperature": 0.15,
+    "exploration": 0.15
+  },
+  "adaptation": {
+    "time_constants": [
+      4.0,
+      32.0,
+      128.0
+    ],
+    "error_time_constant": 12.0,
+    "eta": 24.0
+  },
+  "shared_strength": 1.0,
+  "reference_index": 1,
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "version": "outcome_practice_v248",
+  "seeds": [
+    1231,
+    1237,
+    1249,
+    1259,
+    1277,
+    1279,
+    1283,
+    1289,
+    1291,
+    1297,
+    1301,
+    1303,
+    1307,
+    1319,
+    1321,
+    1327
+  ],
+  "variants": [
+    "v235_soft",
+    "v246_soft",
+    "v247_practice",
+    "outcome_only",
+    "v248_practice",
+    "v248_uniform"
+  ],
+  "episodes_per_run": 128,
+  "actual_episode_budget": 49152,
+  "actual_action_budget": 61440,
+  "run_directory": "run1",
+  "parameter_updates": 0,
+  "action_rng_base": 970000,
+  "router_rng_base": 1970000,
+  "outcome_rng_base": 2970000,
+  "wall_time_budget_seconds": 1200,
+  "heads": [
+    "original soft",
+    "current Q maximizers",
+    "sample action value from actual completed trajectories"
+  ],
+  "outcome_memory": {
+    "prior_alpha": 1.0,
+    "prior_beta": 1.0,
+    "distance_scale": 4.0,
+    "episode_time_constant": 32.0,
+    "discount": 0.95,
+    "max_episode_mass_per_query_action": 1.0
+  },
+  "router": {
+    "distance_scale": 4.0,
+    "episode_time_constant": 32.0,
+    "prior_alpha": 1.0,
+    "prior_beta": 1.0,
+    "heads": 3,
+    "profile": "sorted original soft policy plus visible goal"
+  },
+  "comparisons": [
+    "v248_practice-v247_practice",
+    "v248_practice-v248_uniform",
+    "outcome_only-v235_soft",
+    "outcome_only-v246_soft",
+    "v248_practice-outcome_only"
+  ],
+  "protocol": "One fresh16-seed six-arm matrix. No parameter training, task-specific switching, automatic native retry or effect-driven tuning. Old sources and old runs are unchanged. Four directed new math tests, then actual interactions; stored review checks new value-memory arithmetic, execution, feedback chronology and environment outcomes.",
+  "primary_question": "Does an actual-outcome action-value path supply better alternative actions under stochastic change, beyond choosing how strongly to follow the same Q ranking?"
+}

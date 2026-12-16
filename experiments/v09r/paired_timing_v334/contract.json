@@ -1,0 +1,83 @@
+{
+  "version": 334,
+  "question": "Can a timing rule trained on real action-at-time contrasts recognize an earlier opportunity on a fresh task, instead of simply always acting earlier? Keep the literal action and maximum number of changes fixed.",
+  "lives": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed_start": 33461000,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "world": "ordinary even, thermal_change odd, paired within fixed continuing life",
+  "banks": {
+    "train": [
+      45200000,
+      32
+    ],
+    "extra": [
+      45300000,
+      256
+    ],
+    "curve": [
+      45400000,
+      8
+    ],
+    "witness": [
+      45500000,
+      4
+    ],
+    "panel": [
+      45600000,
+      8
+    ],
+    "held": [
+      45700000,
+      32
+    ]
+  },
+  "bank_allocation": "zone spacing=1000 (not 100); extra pool supplies distinct roots for equal interaction budgets. Four 24-root checkpoints; block size 8. No old experimental roots or test labels in training.",
+  "real_incumbent": "Follow V333 triad_context actual retention chain, over V332 live_all or V329; report separately from the original unmodified intervention backbone. Ordinary GRU comparator continues from V333 online draft, not assumed installed.",
+  "proposal": "Freeze V332 live_all. On first eligible visible frame announce its best non-base action A. All matched clocks can change only to this same literal A once. V333 old clock: first positive own score, or ordinal 0 or 1 (balanced shuffled proportions 1/2,1/4,1/4 independently per bank as before). When clock rings apply A if different, otherwise consume as a natural no-op. No trigger = stay original. Also run the unmodified old LOCAL action-at-trigger rule for comparison; it is not a pure timing contrast.",
+  "timing": "Before the old clock, any originally available frame with base!=A is a possible earlier one-step test. At old trigger the window closes; never look backward from a known result to time a new task. Fixed-first = spend at first legal frame. Neutral = 1/2 hazard; clock learner = elapsed time, ordinal and action; state learner = same plus task-visible state, one-step changes/response, current base, live goal flags and frozen action-conditional probabilities. Use same outside per-root tick coin for all hazard policies. If not spent earlier, always fall back to old clock. No extra early-veto/abstention head.",
+  "feedback": "Practice book: during an ordinary reference run register EVERY actually reached legal earlier query and the old trigger before seeing terminal, regardless of success. Buy every distinct nonbaseline branch in the book from that same initial task and finish it; re-use only exact complete matching paths where explicitly logged. A branch is one execution, not a prediction. No weights trained on a terminal-picked best time. One root is one objective; all controls and learners are charged their actual resources.",
+  "estimator": "Exact expectation of stopping policy under learned Bernoulli hazard with fallback old, maximizing goal-set net improvement vs original. Full-batch prefix readout refit on equally weighted paid prior roots after each block of 8; fixed L2 penalty ||w||^2/2 on summed objective around neutral w=0, torch float64 L-BFGS max 32 iter. No retuning/no surrogate classifier. Actual policy samples same hazard used by objective. Future info only for feedback after complete practical branches.",
+  "controls": [
+    "old matched clock",
+    "always first legal",
+    "neutral half hazard",
+    "learned clock only",
+    "learned state timing",
+    "old local proposal at trigger",
+    "continuing ordinary online GRU",
+    "actually retained V333 incumbent",
+    "original unedited background"
+  ],
+  "ordinary_cost": "Per block match EXACT number of task trajectories paid by each timing learner: regular original+own trial pairs on common practice roots first, extra fresh same-zone-family roots if needed; if odd, a genuine additional ordinary task trains its terminal head. Share physically identical common original at actual cost. Do not substitute updates or simulator steps for rollouts; report both, including return/harms of trials.",
+  "checks": [
+    0,
+    24,
+    48,
+    72,
+    96
+  ],
+  "witness": "12 fresh whole-program witnesses/life: context before vs after a block of eight, same coin. No witness update.",
+  "held": "96 fresh tasks/life. Run complete policies, separately charge diagnostics. At each held root physically cover all allowed earlier sites+old; bind equivalent actually run policy paths instead of re-running when available. Measure actual sampled results and exact expectation of those same policies over paid outcomes (not another trial). Compare only strict earlier when both truly execute same action, separately new edits when old was absent/no-op. Count opportunities beating old and original, including missed & harmful advances. Panel of 24 other tasks uses identical original no-goal-loss anywhere + one gain adoption rule. Actually run selected whole programmes.",
+  "scope": "No model decides from a hindsight terminal, no extra changes within an episode, no black-box Qwen, no autonomous automation. V333 held and its supplementary branches are not training data. Eight fixed model histories are the paired replication unit.",
+  "limits": {
+    "horizon": 14,
+    "training_roots_per_life": 96,
+    "held_roots_per_life": 96,
+    "physical_rollouts_max": 48000,
+    "physical_steps_max": 672000
+  },
+  "parallel_lives": 2
+}

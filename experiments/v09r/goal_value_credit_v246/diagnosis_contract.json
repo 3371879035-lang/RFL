@@ -1,0 +1,25 @@
+{
+  "source": "decision_support_v245/run1",
+  "variant": "v244_path",
+  "task": "delayed",
+  "seeds": [
+    997,
+    1009,
+    1013,
+    1019,
+    1021,
+    1031,
+    1033,
+    1039
+  ],
+  "episode_range": [
+    0,
+    32
+  ],
+  "records": 512,
+  "new_environment_calls": 0,
+  "parameter_updates": 0,
+  "question": "On identical actual histories, does a scope favored by factual prediction score also predict a fixed pre-action continuation-value projection well?",
+  "estimand": "Mean squared error of r+gamma*(1-terminal)*V_pre(next), not actual complete return. V_pre is fixed from prior memory, no current event inserted.",
+  "output": "diagnosis.json"
+}

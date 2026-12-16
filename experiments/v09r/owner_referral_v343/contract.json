@@ -1,0 +1,59 @@
+{
+  "version": 343,
+  "seed": 34391700,
+  "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "parallel": 4,
+  "zones": [
+    "A",
+    "B",
+    "C"
+  ],
+  "stride": 20000,
+  "banks": {
+    "discovery": [
+      91000000,
+      1024
+    ],
+    "verify": [
+      91100000,
+      384
+    ],
+    "whole": [
+      91200000,
+      128
+    ],
+    "test": [
+      91300000,
+      256
+    ],
+    "ordinary": [
+      91400000,
+      2816
+    ]
+  },
+  "block": 192,
+  "discover_steps": 64,
+  "verify_steps": 72,
+  "minibatch": 96,
+  "held_match_block": 48,
+  "max_native_episodes": 350000,
+  "max_native_steps": 4900000,
+  "history": {
+    "set": "Exactly V342 historical roots with n==0 (284). V341 K original trace and alarm goal, not current B. For each root try all three distinct nominal proposals at tick zero using original plant and unchanged downstream stack; no changed final-action override. Check no-message with native on first root per source. All 852 new trials and baseline checks count separately. No history inputs to fresh fitting or evaluation."
+  },
+  "question": "At the first real action (t=0, a site that V342 could not access), can a goal/action hypothesis tested through the nominal dispatcher improve the decision of WHEN to apply that exact hypothesis on naturally arriving new tasks? Distinguish interface reach, physical actuation, diagnostic possibility, deployment and retention.",
+  "wire": "One explicit revised port permits at most one upstream message per episode, at t=0 only. Session computes native plant nominal k. Actual dispatch Drive.act receives either k or legal b in its ordinary input; old stack including reservations and its actual V341 later behavior remain live. Trace retains plant's public original k. Log submitted input and resulting actuator output. A message is charged even if downstream ignores it. New network cannot see root, source flag, resulting physical action, future old alarm or terminal when deciding.",
+  "data": "Per source 3072 discovery roots (16 tranches) then 1152 separate on-proposal verification roots (6 tranches), 384 separate whole and 768 final; balanced generation zones. D trains from original + one nominated changed literal per root: half greedy own and half uniform over three nonnominals; R uniform proposals, same learner/rights. O gets 2 independent single runs per paid pair, half epsilon-exploratory mixture and natural keep sample; factual marginal likelihood; never receives cross-world labels. Three groups billed equally including 2 whole runs per task. Matched-message test controls exact messages at initial decision in each 48-root arrival batch, NOT necessarily final actions. No old failure solutions used for training.",
+  "model": "Fresh same seed and dimensions per method. Public 7 numeric first-observation items and nominal action; hidden model learns original terminal and conditional changed terminal 4 masks. D/R pick b,g maximizing predicted safe named rescue minus any harm. O estimates factual expected goals and names goal of largest expected improvement. Freeze D/R proposers before verification. On every new verify root run their best b against real unchanged B even when score negative, train separate log-probability correction conditioned on public features and chosen b,g. O continues equal own factual practice. Each verifier consumes its own actual trials only. Deployed candidate may endorse or reject only the nominated proposal. No using held outcomes for calibration, thresholds or model selection.",
+  "whole": "One prospective whole comparison of each complete candidate (D/R with verifier, O own), versus actual B on 384 new per source: retain iff count(named safe gain) minus count(any harm)>0, else B. Symmetric costs and rights. Benchmark D both directions: before/after verifier on same proposed actions, before/after whole retention; equal-rate random case assignment using D's own proposal and actual retained messenger. Raw checkpoint and verification trajectory experimental diagnostics only, no retrospective promotion.",
+  "held": "Lock all candidates, whole selections and all test choices including equal-issued-message incidental control before opening held outcomes. Run natural B and all 3 possible nominal messages on every held root; same exact endpoint policies, one step-0 decision only, so can reuse these 4 real runs exactly for each precommitted method. Report named rescue, harm, both goals, actuator changes, proposal calibration including all proposals and deployed subset, paired D vs others, coverage. Never count branch/step as independent trained N. Local CPU only; no automatic repeat."
+}

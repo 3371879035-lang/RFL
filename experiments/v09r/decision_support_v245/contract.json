@@ -1,0 +1,62 @@
+{
+  "version": "decision_support_v245",
+  "seeds": [
+    997,
+    1009,
+    1013,
+    1019,
+    1021,
+    1031,
+    1033,
+    1039
+  ],
+  "tasks": [
+    "delayed",
+    "rule_reversal",
+    "stochastic_reversal",
+    "nuisance_shift"
+  ],
+  "variants": [
+    "v235_age",
+    "v241_outcome",
+    "v244_path",
+    "v245_combination"
+  ],
+  "episodes_per_run": 128,
+  "actual_episode_budget": 16384,
+  "actual_action_budget": 20480,
+  "model": {
+    "observation_dim": 5,
+    "actions": 3,
+    "outcomes": 2,
+    "distance_scale": 4.0,
+    "memory_time_constant": 32.0,
+    "prior_mass": 0.1,
+    "discount": 0.95,
+    "depth": 4,
+    "temperature": 0.15,
+    "exploration": 0.15
+  },
+  "adaptation": {
+    "time_constants": [
+      4.0,
+      32.0,
+      128.0
+    ],
+    "error_time_constant": 12.0,
+    "eta": 24.0
+  },
+  "shared_strength": 1.0,
+  "reference_index": 1,
+  "workers": 4,
+  "torch_threads_per_worker": 1,
+  "run_directory": "run1",
+  "parameter_updates": 0,
+  "wall_time_budget_seconds": 1800,
+  "retry_policy": "One fixed fresh comparison; retain first failure/partial, no automatic native retry or effect-driven tuning.",
+  "unit_scope": "Four new directed tests; no rerun of old suites.",
+  "primary_question": "Does allowing joint applicability conditions improve early multi-step action choice while retaining real-feedback history credit?",
+  "controls": "Unmodified V235, V241 and V244; all fresh seeds and all original task mechanics.",
+  "interpretation": "Scope set changes from 7 to 32, experts 21 to 96. Same 1155 frozen parameters; more runtime computation, not parameter training.",
+  "action_rng_base": 940000
+}

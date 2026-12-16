@@ -1,0 +1,6879 @@
+{
+  "native": {
+    "complete": true,
+    "done": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cost": {
+      "episodes": 191958,
+      "steps": 2548034
+    },
+    "seconds": 490.14000000001397,
+    "utc": "2026-11-30T01:19:38.272336+00:00"
+  },
+  "pooled": {
+    "phases": {
+      "practice": {
+        "episodes": 53391,
+        "steps": 709068
+      },
+      "ordinary": {
+        "episodes": 53391,
+        "steps": 706911
+      },
+      "whole": {
+        "episodes": 11520,
+        "steps": 152730
+      },
+      "held": {
+        "episodes": 25344,
+        "steps": 336476
+      },
+      "diagnostic": {
+        "episodes": 48312,
+        "steps": 642849
+      }
+    },
+    "trial_cost": {
+      "all_alternatives": {
+        "n": 48783,
+        "strict_gain": 2735,
+        "strict_loss": 6512,
+        "trade": 800,
+        "same": 38736,
+        "both_gained": 902,
+        "both_lost": 3742
+      }
+    },
+    "label": {
+      "all": {
+        "practice_roots": 2304,
+        "opportunities": 16261,
+        "continue_labels": 16261
+      }
+    },
+    "fit": {
+      "paired": {
+        "new_optimizer_steps": 13824
+      },
+      "ordinary": {
+        "new_optimizer_steps": 13824
+      }
+    },
+    "adoptions": {
+      "paired": {
+        "inc": 25,
+        "draft": 18,
+        "parent": 5
+      },
+      "ordinary": {
+        "inc": 27,
+        "draft": 13,
+        "parent": 8
+      }
+    },
+    "frequency": {
+      "all": {
+        "wanted": 1883,
+        "matched": 1858,
+        "clipped": 25
+      }
+    },
+    "forecast": {
+      "all_natural_sites": {
+        "n": 16104,
+        "risk_events": 4092,
+        "risk_pred_sum": 4654.545067521131,
+        "risk_brier_sum": 2167.0571729783055,
+        "rescue_events": 1038,
+        "rescue_pred_sum": 1463.835924505365,
+        "rescue_brier_sum": 981.3595396313126,
+        "harm_events": 1210,
+        "harm_pred_sum": 831.8558526663903,
+        "harm_brier_sum": 1041.0820374752711
+      }
+    },
+    "ceilings": {
+      "all": {
+        "roots": 2304,
+        "legal_sites": 16104,
+        "any_legal": 2272,
+        "can_rescue": 574,
+        "roots_model_move_would_work_at_some_time": 452,
+        "sites_can_rescue": 1696,
+        "sites_head_action_rescues": 1038
+      }
+    },
+    "performance": {
+      "parent": {
+        "n": 2304,
+        "both": 575,
+        "timely": 1027,
+        "intact": 1390
+      },
+      "served": {
+        "n": 2304,
+        "both": 566,
+        "timely": 1062,
+        "intact": 1427
+      },
+      "draft": {
+        "n": 2304,
+        "both": 553,
+        "timely": 1058,
+        "intact": 1419
+      },
+      "half_served": {
+        "n": 2304,
+        "both": 578,
+        "timely": 1058,
+        "intact": 1411
+      },
+      "half_draft": {
+        "n": 2304,
+        "both": 561,
+        "timely": 1061,
+        "intact": 1400
+      },
+      "warm": {
+        "n": 2304,
+        "both": 438,
+        "timely": 936,
+        "intact": 1287
+      },
+      "no_wait": {
+        "n": 2304,
+        "both": 544,
+        "timely": 1032,
+        "intact": 1410
+      },
+      "ordinary": {
+        "n": 2304,
+        "both": 567,
+        "timely": 1011,
+        "intact": 1421
+      },
+      "ordinary_draft": {
+        "n": 2304,
+        "both": 533,
+        "timely": 1014,
+        "intact": 1401
+      },
+      "yoke_smart": {
+        "n": 2304,
+        "both": 553,
+        "timely": 1058,
+        "intact": 1419
+      },
+      "yoke_random": {
+        "n": 2304,
+        "both": 536,
+        "timely": 1039,
+        "intact": 1397
+      }
+    },
+    "outcomes": {
+      "served": {
+        "n": 2304,
+        "strict_gain": 181,
+        "strict_loss": 109,
+        "trade": 28,
+        "same": 1986,
+        "both_gained": 42,
+        "both_lost": 51,
+        "recoverable_roots": 574,
+        "actions": 1764,
+        "acted_step_sum": 9637,
+        "acted_unchanged": 1446,
+        "harmed_any": 137,
+        "acted_no_possible_rescue_in_episode": 1244,
+        "at_rescuable_time": 275,
+        "at_rescuable_goal": 219,
+        "declared_goal_rescued": 154,
+        "other_strict_gain": 27,
+        "chosen_goal_not_actually_at_risk": 1083,
+        "missed_without_acting": 54,
+        "missed_move_or_goal_at_right_time": 121,
+        "early_only_miss": 146,
+        "between_rescuable_times_miss": 22,
+        "late_only_miss": 77
+      },
+      "draft": {
+        "n": 2304,
+        "strict_gain": 193,
+        "strict_loss": 130,
+        "trade": 32,
+        "same": 1949,
+        "both_gained": 48,
+        "both_lost": 70,
+        "recoverable_roots": 574,
+        "actions": 1871,
+        "acted_step_sum": 9981,
+        "acted_unchanged": 1516,
+        "harmed_any": 162,
+        "acted_no_possible_rescue_in_episode": 1348,
+        "at_rescuable_time": 283,
+        "at_rescuable_goal": 223,
+        "declared_goal_rescued": 161,
+        "other_strict_gain": 32,
+        "chosen_goal_not_actually_at_risk": 1186,
+        "missed_move_or_goal_at_right_time": 122,
+        "missed_without_acting": 51,
+        "early_only_miss": 152,
+        "between_rescuable_times_miss": 24,
+        "late_only_miss": 64
+      },
+      "half_served": {
+        "n": 2304,
+        "strict_gain": 117,
+        "strict_loss": 64,
+        "trade": 26,
+        "same": 2097,
+        "both_gained": 28,
+        "both_lost": 25,
+        "recoverable_roots": 574,
+        "actions": 1066,
+        "acted_step_sum": 6862,
+        "acted_unchanged": 859,
+        "harmed_any": 90,
+        "acted_no_possible_rescue_in_episode": 744,
+        "at_rescuable_time": 170,
+        "at_rescuable_goal": 138,
+        "declared_goal_rescued": 101,
+        "other_strict_gain": 16,
+        "chosen_goal_not_actually_at_risk": 676,
+        "missed_without_acting": 252,
+        "missed_move_or_goal_at_right_time": 69,
+        "early_only_miss": 71,
+        "between_rescuable_times_miss": 17,
+        "late_only_miss": 64
+      },
+      "half_draft": {
+        "n": 2304,
+        "strict_gain": 168,
+        "strict_loss": 118,
+        "trade": 29,
+        "same": 1989,
+        "both_gained": 39,
+        "both_lost": 53,
+        "recoverable_roots": 574,
+        "actions": 1692,
+        "acted_step_sum": 10814,
+        "acted_unchanged": 1377,
+        "harmed_any": 147,
+        "acted_no_possible_rescue_in_episode": 1200,
+        "at_rescuable_time": 240,
+        "at_rescuable_goal": 198,
+        "declared_goal_rescued": 145,
+        "other_strict_gain": 23,
+        "chosen_goal_not_actually_at_risk": 1102,
+        "missed_without_acting": 82,
+        "missed_move_or_goal_at_right_time": 95,
+        "late_only_miss": 113,
+        "early_only_miss": 112,
+        "between_rescuable_times_miss": 27
+      },
+      "warm": {
+        "n": 2304,
+        "strict_gain": 164,
+        "strict_loss": 351,
+        "trade": 57,
+        "same": 1732,
+        "both_gained": 50,
+        "both_lost": 187,
+        "recoverable_roots": 574,
+        "actions": 2254,
+        "acted_step_sum": 9255,
+        "acted_unchanged": 1682,
+        "harmed_any": 408,
+        "acted_no_possible_rescue_in_episode": 1686,
+        "at_rescuable_time": 278,
+        "at_rescuable_goal": 167,
+        "declared_goal_rescued": 93,
+        "other_strict_gain": 71,
+        "chosen_goal_not_actually_at_risk": 1240,
+        "missed_move_or_goal_at_right_time": 185,
+        "early_only_miss": 256,
+        "missed_without_acting": 6,
+        "late_only_miss": 15,
+        "between_rescuable_times_miss": 19
+      },
+      "no_wait": {
+        "n": 2304,
+        "strict_gain": 178,
+        "strict_loss": 151,
+        "trade": 36,
+        "same": 1939,
+        "both_gained": 48,
+        "both_lost": 79,
+        "recoverable_roots": 574,
+        "actions": 2061,
+        "acted_step_sum": 9783,
+        "acted_unchanged": 1696,
+        "harmed_any": 187,
+        "acted_no_possible_rescue_in_episode": 1513,
+        "at_rescuable_time": 280,
+        "at_rescuable_goal": 207,
+        "declared_goal_rescued": 139,
+        "other_strict_gain": 39,
+        "chosen_goal_not_actually_at_risk": 1320,
+        "missed_move_or_goal_at_right_time": 141,
+        "missed_without_acting": 26,
+        "late_only_miss": 45,
+        "early_only_miss": 209,
+        "between_rescuable_times_miss": 14
+      },
+      "ordinary": {
+        "n": 2304,
+        "strict_gain": 95,
+        "strict_loss": 81,
+        "trade": 17,
+        "same": 2111,
+        "both_gained": 30,
+        "both_lost": 38,
+        "recoverable_roots": 574,
+        "actions": 1082,
+        "acted_step_sum": 5003,
+        "acted_unchanged": 889,
+        "harmed_any": 98,
+        "acted_no_possible_rescue_in_episode": 802,
+        "at_rescuable_time": 146,
+        "missed_without_acting": 294,
+        "missed_move_or_goal_at_right_time": 51,
+        "late_only_miss": 8,
+        "early_only_miss": 119,
+        "between_rescuable_times_miss": 7
+      },
+      "ordinary_draft": {
+        "n": 2304,
+        "strict_gain": 191,
+        "strict_loss": 187,
+        "trade": 44,
+        "same": 1882,
+        "both_gained": 59,
+        "both_lost": 101,
+        "recoverable_roots": 574,
+        "actions": 2246,
+        "acted_step_sum": 8619,
+        "acted_unchanged": 1824,
+        "harmed_any": 231,
+        "acted_no_possible_rescue_in_episode": 1676,
+        "at_rescuable_time": 284,
+        "missed_without_acting": 4,
+        "early_only_miss": 262,
+        "missed_move_or_goal_at_right_time": 93,
+        "late_only_miss": 15,
+        "between_rescuable_times_miss": 9
+      },
+      "yoke_smart": {
+        "n": 2304,
+        "strict_gain": 192,
+        "strict_loss": 129,
+        "trade": 32,
+        "same": 1951,
+        "both_gained": 47,
+        "both_lost": 69,
+        "recoverable_roots": 574,
+        "actions": 1858,
+        "acted_step_sum": 9877,
+        "acted_unchanged": 1505,
+        "harmed_any": 161,
+        "acted_no_possible_rescue_in_episode": 1336,
+        "at_rescuable_time": 283,
+        "at_rescuable_goal": 223,
+        "declared_goal_rescued": 160,
+        "other_strict_gain": 32,
+        "chosen_goal_not_actually_at_risk": 1175,
+        "missed_move_or_goal_at_right_time": 123,
+        "missed_without_acting": 52,
+        "early_only_miss": 151,
+        "between_rescuable_times_miss": 25,
+        "late_only_miss": 63
+      },
+      "yoke_random": {
+        "n": 2304,
+        "strict_gain": 166,
+        "strict_loss": 140,
+        "trade": 28,
+        "same": 1970,
+        "both_gained": 49,
+        "both_lost": 88,
+        "recoverable_roots": 574,
+        "actions": 1858,
+        "acted_step_sum": 9877,
+        "acted_unchanged": 1524,
+        "harmed_any": 168,
+        "acted_no_possible_rescue_in_episode": 1397,
+        "at_rescuable_time": 245,
+        "at_rescuable_goal": 183,
+        "declared_goal_rescued": 129,
+        "other_strict_gain": 37,
+        "chosen_goal_not_actually_at_risk": 1271,
+        "missed_without_acting": 113,
+        "missed_move_or_goal_at_right_time": 116,
+        "late_only_miss": 42,
+        "early_only_miss": 153,
+        "between_rescuable_times_miss": 21
+      }
+    },
+    "retrospective_uniform_time": {
+      "draft": {
+        "changed_roots": 1871,
+        "uniform_expected_rescues": 174.39707792207793,
+        "model_actual_rescues": 161,
+        "uniform_expected_harm": 119.16749639249637,
+        "model_actual_harm": 162
+      }
+    },
+    "paired": {
+      "yoke_random->yoke_smart": {
+        "n": 2304,
+        "strict_gain": 152,
+        "strict_loss": 113,
+        "trade": 40,
+        "same": 1999,
+        "both_gained": 70,
+        "both_lost": 53
+      },
+      "ordinary->served": {
+        "n": 2304,
+        "strict_gain": 183,
+        "strict_loss": 125,
+        "trade": 39,
+        "same": 1957,
+        "both_gained": 55,
+        "both_lost": 56
+      },
+      "warm->draft": {
+        "n": 2304,
+        "strict_gain": 367,
+        "strict_loss": 118,
+        "trade": 75,
+        "same": 1744,
+        "both_gained": 171,
+        "both_lost": 56
+      },
+      "no_wait->draft": {
+        "n": 2304,
+        "strict_gain": 74,
+        "strict_loss": 39,
+        "trade": 14,
+        "same": 2177,
+        "both_gained": 27,
+        "both_lost": 18
+      },
+      "half_draft->draft": {
+        "n": 2304,
+        "strict_gain": 156,
+        "strict_loss": 141,
+        "trade": 41,
+        "same": 1966,
+        "both_gained": 54,
+        "both_lost": 62
+      },
+      "half_served->served": {
+        "n": 2304,
+        "strict_gain": 124,
+        "strict_loss": 104,
+        "trade": 19,
+        "same": 2057,
+        "both_gained": 32,
+        "both_lost": 44
+      },
+      "parent->served": {
+        "n": 2304,
+        "strict_gain": 181,
+        "strict_loss": 109,
+        "trade": 28,
+        "same": 1986,
+        "both_gained": 42,
+        "both_lost": 51
+      }
+    },
+    "charges": {
+      "paired": {
+        "episodes": 60303,
+        "steps": 800648
+      },
+      "ordinary": {
+        "episodes": 60303,
+        "steps": 798604
+      }
+    },
+    "verified": {
+      "stored": {
+        "events": 267570,
+        "paths": 191958,
+        "steps": 2548034,
+        "held_forecasts": 43654,
+        "unique_ordinary": 53391,
+        "native_held_roots": 2304,
+        "warm_sites": 158
+      }
+    }
+  },
+  "sources": [
+    {
+      "source": 0,
+      "world": "ordinary",
+      "parent": {
+        "decision": "current",
+        "anchor": "path",
+        "inst": "v336"
+      },
+      "models": {
+        "served": "p8",
+        "draft": "p24",
+        "half_served": "p8",
+        "half_draft": "p12",
+        "warm": "p0",
+        "no_wait": "p24",
+        "ordinary": "o12",
+        "ordinary_draft": "o24"
+      },
+      "parameters": [
+        7173,
+        4772
+      ],
+      "stats": {
+        "phases": {
+          "practice": {
+            "episodes": 3174,
+            "steps": 43842
+          },
+          "ordinary": {
+            "episodes": 3174,
+            "steps": 43960
+          },
+          "whole": {
+            "episodes": 1440,
+            "steps": 19892
+          },
+          "held": {
+            "episodes": 3168,
+            "steps": 43771
+          },
+          "diagnostic": {
+            "episodes": 2595,
+            "steps": 35795
+          }
+        },
+        "trial_cost": {
+          "all_alternatives": {
+            "n": 2598,
+            "strict_gain": 107,
+            "strict_loss": 190,
+            "trade": 25,
+            "same": 2276,
+            "both_gained": 40,
+            "both_lost": 125
+          }
+        },
+        "label": {
+          "all": {
+            "practice_roots": 288,
+            "opportunities": 866,
+            "continue_labels": 866
+          }
+        },
+        "fit": {
+          "paired": {
+            "new_optimizer_steps": 1728
+          },
+          "ordinary": {
+            "new_optimizer_steps": 1728
+          }
+        },
+        "adoptions": {
+          "paired": {
+            "inc": 5,
+            "draft": 1
+          },
+          "ordinary": {
+            "inc": 5,
+            "draft": 1
+          }
+        },
+        "frequency": {
+          "all": {
+            "wanted": 207,
+            "matched": 206,
+            "clipped": 1
+          }
+        },
+        "forecast": {
+          "all_natural_sites": {
+            "n": 865,
+            "risk_events": 118,
+            "risk_pred_sum": 104.84110593717196,
+            "risk_brier_sum": 78.7092455939671,
+            "rescue_events": 40,
+            "rescue_pred_sum": 44.01048437399498,
+            "rescue_brier_sum": 40.42623810845878,
+            "harm_events": 52,
+            "harm_pred_sum": 42.12210269942252,
+            "harm_brier_sum": 42.786756527317756
+          }
+        },
+        "ceilings": {
+          "all": {
+            "roots": 288,
+            "legal_sites": 865,
+            "any_legal": 278,
+            "can_rescue": 28,
+            "roots_model_move_would_work_at_some_time": 22,
+            "sites_can_rescue": 56,
+            "sites_head_action_rescues": 40
+          }
+        },
+        "performance": {
+          "parent": {
+            "n": 288,
+            "both": 37,
+            "timely": 39,
+            "intact": 270
+          },
+          "served": {
+            "n": 288,
+            "both": 33,
+            "timely": 40,
+            "intact": 268
+          },
+          "draft": {
+            "n": 288,
+            "both": 36,
+            "timely": 41,
+            "intact": 273
+          },
+          "half_served": {
+            "n": 288,
+            "both": 33,
+            "timely": 40,
+            "intact": 268
+          },
+          "half_draft": {
+            "n": 288,
+            "both": 34,
+            "timely": 34,
+            "intact": 281
+          },
+          "warm": {
+            "n": 288,
+            "both": 17,
+            "timely": 18,
+            "intact": 278
+          },
+          "no_wait": {
+            "n": 288,
+            "both": 36,
+            "timely": 41,
+            "intact": 273
+          },
+          "ordinary": {
+            "n": 288,
+            "both": 33,
+            "timely": 34,
+            "intact": 282
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "both": 31,
+            "timely": 32,
+            "intact": 281
+          },
+          "yoke_smart": {
+            "n": 288,
+            "both": 36,
+            "timely": 41,
+            "intact": 273
+          },
+          "yoke_random": {
+            "n": 288,
+            "both": 34,
+            "timely": 36,
+            "intact": 275
+          }
+        },
+        "outcomes": {
+          "served": {
+            "n": 288,
+            "strict_gain": 11,
+            "strict_loss": 11,
+            "trade": 2,
+            "same": 264,
+            "both_gained": 4,
+            "both_lost": 8,
+            "recoverable_roots": 28,
+            "actions": 183,
+            "acted_step_sum": 1454,
+            "acted_unchanged": 159,
+            "harmed_any": 13,
+            "acted_no_possible_rescue_in_episode": 157,
+            "at_rescuable_time": 20,
+            "at_rescuable_goal": 17,
+            "declared_goal_rescued": 11,
+            "other_strict_gain": 0,
+            "chosen_goal_not_actually_at_risk": 144,
+            "missed_without_acting": 2,
+            "missed_move_or_goal_at_right_time": 9,
+            "early_only_miss": 6
+          },
+          "draft": {
+            "n": 288,
+            "strict_gain": 12,
+            "strict_loss": 7,
+            "trade": 2,
+            "same": 267,
+            "both_gained": 4,
+            "both_lost": 5,
+            "recoverable_roots": 28,
+            "actions": 207,
+            "acted_step_sum": 1889,
+            "acted_unchanged": 186,
+            "harmed_any": 9,
+            "acted_no_possible_rescue_in_episode": 184,
+            "at_rescuable_time": 18,
+            "at_rescuable_goal": 17,
+            "declared_goal_rescued": 11,
+            "other_strict_gain": 1,
+            "chosen_goal_not_actually_at_risk": 176,
+            "missed_move_or_goal_at_right_time": 7,
+            "missed_without_acting": 5,
+            "early_only_miss": 5
+          },
+          "half_served": {
+            "n": 288,
+            "strict_gain": 11,
+            "strict_loss": 11,
+            "trade": 2,
+            "same": 264,
+            "both_gained": 4,
+            "both_lost": 8,
+            "recoverable_roots": 28,
+            "actions": 183,
+            "acted_step_sum": 1454,
+            "acted_unchanged": 159,
+            "harmed_any": 13,
+            "acted_no_possible_rescue_in_episode": 157,
+            "at_rescuable_time": 20,
+            "at_rescuable_goal": 17,
+            "declared_goal_rescued": 11,
+            "other_strict_gain": 0,
+            "chosen_goal_not_actually_at_risk": 144,
+            "missed_without_acting": 2,
+            "missed_move_or_goal_at_right_time": 9,
+            "early_only_miss": 6
+          },
+          "half_draft": {
+            "n": 288,
+            "strict_gain": 15,
+            "strict_loss": 8,
+            "trade": 0,
+            "same": 265,
+            "both_gained": 2,
+            "both_lost": 5,
+            "recoverable_roots": 28,
+            "actions": 261,
+            "acted_step_sum": 2461,
+            "acted_unchanged": 238,
+            "harmed_any": 8,
+            "acted_no_possible_rescue_in_episode": 235,
+            "at_rescuable_time": 18,
+            "at_rescuable_goal": 17,
+            "declared_goal_rescued": 14,
+            "other_strict_gain": 1,
+            "chosen_goal_not_actually_at_risk": 232,
+            "missed_without_acting": 2,
+            "missed_move_or_goal_at_right_time": 4,
+            "late_only_miss": 5,
+            "early_only_miss": 3
+          },
+          "warm": {
+            "n": 288,
+            "strict_gain": 16,
+            "strict_loss": 28,
+            "trade": 1,
+            "same": 243,
+            "both_gained": 4,
+            "both_lost": 24,
+            "recoverable_roots": 28,
+            "actions": 278,
+            "acted_step_sum": 2230,
+            "acted_unchanged": 233,
+            "harmed_any": 29,
+            "acted_no_possible_rescue_in_episode": 250,
+            "at_rescuable_time": 20,
+            "at_rescuable_goal": 12,
+            "declared_goal_rescued": 7,
+            "other_strict_gain": 9,
+            "chosen_goal_not_actually_at_risk": 183,
+            "missed_move_or_goal_at_right_time": 13,
+            "early_only_miss": 8,
+            "missed_without_acting": 0
+          },
+          "no_wait": {
+            "n": 288,
+            "strict_gain": 13,
+            "strict_loss": 8,
+            "trade": 2,
+            "same": 265,
+            "both_gained": 4,
+            "both_lost": 5,
+            "recoverable_roots": 28,
+            "actions": 262,
+            "acted_step_sum": 2342,
+            "acted_unchanged": 239,
+            "harmed_any": 10,
+            "acted_no_possible_rescue_in_episode": 236,
+            "at_rescuable_time": 19,
+            "at_rescuable_goal": 18,
+            "declared_goal_rescued": 12,
+            "other_strict_gain": 1,
+            "chosen_goal_not_actually_at_risk": 229,
+            "missed_move_or_goal_at_right_time": 7,
+            "missed_without_acting": 2,
+            "late_only_miss": 2,
+            "early_only_miss": 5
+          },
+          "ordinary": {
+            "n": 288,
+            "strict_gain": 15,
+            "strict_loss": 9,
+            "trade": 1,
+            "same": 263,
+            "both_gained": 4,
+            "both_lost": 8,
+            "recoverable_roots": 28,
+            "actions": 232,
+            "acted_step_sum": 2316,
+            "acted_unchanged": 207,
+            "harmed_any": 10,
+            "acted_no_possible_rescue_in_episode": 210,
+            "at_rescuable_time": 17,
+            "missed_without_acting": 6,
+            "missed_move_or_goal_at_right_time": 2,
+            "late_only_miss": 2,
+            "early_only_miss": 3
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 13,
+            "trade": 0,
+            "same": 258,
+            "both_gained": 3,
+            "both_lost": 9,
+            "recoverable_roots": 28,
+            "actions": 267,
+            "acted_step_sum": 2439,
+            "acted_unchanged": 237,
+            "harmed_any": 13,
+            "acted_no_possible_rescue_in_episode": 239,
+            "at_rescuable_time": 20,
+            "missed_without_acting": 0,
+            "early_only_miss": 7,
+            "missed_move_or_goal_at_right_time": 3,
+            "late_only_miss": 1
+          },
+          "yoke_smart": {
+            "n": 288,
+            "strict_gain": 12,
+            "strict_loss": 7,
+            "trade": 2,
+            "same": 267,
+            "both_gained": 4,
+            "both_lost": 5,
+            "recoverable_roots": 28,
+            "actions": 206,
+            "acted_step_sum": 1880,
+            "acted_unchanged": 185,
+            "harmed_any": 9,
+            "acted_no_possible_rescue_in_episode": 183,
+            "at_rescuable_time": 18,
+            "at_rescuable_goal": 17,
+            "declared_goal_rescued": 11,
+            "other_strict_gain": 1,
+            "chosen_goal_not_actually_at_risk": 175,
+            "missed_move_or_goal_at_right_time": 7,
+            "missed_without_acting": 5,
+            "early_only_miss": 5
+          },
+          "yoke_random": {
+            "n": 288,
+            "strict_gain": 12,
+            "strict_loss": 9,
+            "trade": 1,
+            "same": 266,
+            "both_gained": 4,
+            "both_lost": 7,
+            "recoverable_roots": 28,
+            "actions": 206,
+            "acted_step_sum": 1880,
+            "acted_unchanged": 184,
+            "harmed_any": 10,
+            "acted_no_possible_rescue_in_episode": 185,
+            "at_rescuable_time": 14,
+            "at_rescuable_goal": 11,
+            "declared_goal_rescued": 9,
+            "other_strict_gain": 3,
+            "chosen_goal_not_actually_at_risk": 179,
+            "missed_without_acting": 7,
+            "missed_move_or_goal_at_right_time": 5,
+            "late_only_miss": 3,
+            "early_only_miss": 4
+          }
+        },
+        "retrospective_uniform_time": {
+          "draft": {
+            "changed_roots": 207,
+            "uniform_expected_rescues": 10.05,
+            "model_actual_rescues": 11,
+            "uniform_expected_harm": 7.7976190476190474,
+            "model_actual_harm": 9
+          }
+        },
+        "paired": {
+          "yoke_random->yoke_smart": {
+            "n": 288,
+            "strict_gain": 8,
+            "strict_loss": 6,
+            "trade": 2,
+            "same": 272,
+            "both_gained": 6,
+            "both_lost": 4
+          },
+          "ordinary->served": {
+            "n": 288,
+            "strict_gain": 9,
+            "strict_loss": 16,
+            "trade": 4,
+            "same": 259,
+            "both_gained": 8,
+            "both_lost": 8
+          },
+          "warm->draft": {
+            "n": 288,
+            "strict_gain": 25,
+            "strict_loss": 8,
+            "trade": 4,
+            "same": 251,
+            "both_gained": 21,
+            "both_lost": 2
+          },
+          "no_wait->draft": {
+            "n": 288,
+            "strict_gain": 1,
+            "strict_loss": 1,
+            "trade": 0,
+            "same": 286,
+            "both_gained": 0,
+            "both_lost": 0
+          },
+          "half_draft->draft": {
+            "n": 288,
+            "strict_gain": 6,
+            "strict_loss": 7,
+            "trade": 3,
+            "same": 272,
+            "both_gained": 4,
+            "both_lost": 2
+          },
+          "half_served->served": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0
+          },
+          "parent->served": {
+            "n": 288,
+            "strict_gain": 11,
+            "strict_loss": 11,
+            "trade": 2,
+            "same": 264,
+            "both_gained": 4,
+            "both_lost": 8
+          }
+        },
+        "charges": {
+          "paired": {
+            "episodes": 4038,
+            "steps": 55774
+          },
+          "ordinary": {
+            "episodes": 4038,
+            "steps": 55898
+          }
+        },
+        "verified": {
+          "stored": {
+            "events": 20249,
+            "paths": 13551,
+            "steps": 187260,
+            "held_forecasts": 3563,
+            "unique_ordinary": 3174,
+            "native_held_roots": 288,
+            "warm_sites": 15
+          }
+        }
+      },
+      "whole": [
+        {
+          "seq": 1875,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "paired",
+          "old": null,
+          "draft": "p4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 1876,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -2
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 3668,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "paired",
+          "old": null,
+          "draft": "p8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 1
+          },
+          "winner": "draft",
+          "served": "p8"
+        },
+        {
+          "seq": 3669,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 5658,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "paired",
+          "old": "p8",
+          "draft": "p12",
+          "gains": {
+            "inc": 0,
+            "parent": -2,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": "p8"
+        },
+        {
+          "seq": 5659,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o12",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 4
+          },
+          "winner": "draft",
+          "served": "o12"
+        },
+        {
+          "seq": 7718,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "paired",
+          "old": "p8",
+          "draft": "p16",
+          "gains": {
+            "inc": 0,
+            "parent": -4,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": "p8"
+        },
+        {
+          "seq": 7719,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "ordinary",
+          "old": "o12",
+          "draft": "o16",
+          "gains": {
+            "inc": 0,
+            "parent": -4,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": "o12"
+        },
+        {
+          "seq": 9722,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "paired",
+          "old": "p8",
+          "draft": "p20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": "p8"
+        },
+        {
+          "seq": 9723,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "ordinary",
+          "old": "o12",
+          "draft": "o20",
+          "gains": {
+            "inc": 0,
+            "parent": -3,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": "o12"
+        },
+        {
+          "seq": 11740,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "paired",
+          "old": "p8",
+          "draft": "p24",
+          "gains": {
+            "inc": 0,
+            "parent": -1,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": "p8"
+        },
+        {
+          "seq": 11741,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "ordinary",
+          "old": "o12",
+          "draft": "o24",
+          "gains": {
+            "inc": 0,
+            "parent": -2,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": "o12"
+        }
+      ],
+      "examples": {
+        "served_harm": {
+          "source": 0,
+          "root": 61200009,
+          "t": 7,
+          "wanted": 2,
+          "from_action": 1,
+          "to_action": 0,
+          "native": 3,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            3,
+            3,
+            3
+          ],
+          "forecast": {
+            "b": 0,
+            "g": 2,
+            "adv": 0.18382302159443498,
+            "wait": 0.005174723919481039,
+            "now": 0.18899774551391602,
+            "risk": 0.24682557582855225,
+            "rescue": 0.22851912677288055,
+            "harm": 0.03952138498425484
+          },
+          "free_times": [
+            6,
+            7,
+            8,
+            11,
+            12
+          ]
+        },
+        "served_rescued": {
+          "source": 0,
+          "root": 61220012,
+          "t": 4,
+          "wanted": 1,
+          "from_action": 1,
+          "to_action": 3,
+          "native": 2,
+          "actual": 3,
+          "actual_at_same_time": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "forecast": {
+            "b": 3,
+            "g": 1,
+            "adv": 0.15566731989383698,
+            "wait": 0.23953978717327118,
+            "now": 0.39520710706710815,
+            "risk": 0.9846611618995667,
+            "rescue": 0.6359154582023621,
+            "harm": 0.2407083511352539
+          },
+          "free_times": [
+            4,
+            11,
+            12,
+            13
+          ]
+        },
+        "draft_rescued": {
+          "source": 0,
+          "root": 61220012,
+          "t": 4,
+          "wanted": 1,
+          "from_action": 1,
+          "to_action": 3,
+          "native": 2,
+          "actual": 3,
+          "actual_at_same_time": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "forecast": {
+            "b": 3,
+            "g": 1,
+            "adv": 0.23530611395835876,
+            "wait": 0.026035159826278687,
+            "now": 0.26134127378463745,
+            "risk": 0.9981598258018494,
+            "rescue": 0.40051206946372986,
+            "harm": 0.1391707956790924
+          },
+          "free_times": [
+            4,
+            11,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "source": 1,
+      "world": "thermal_change",
+      "parent": {
+        "decision": "draft",
+        "anchor": "path",
+        "inst": "prior",
+        "base": "context@7",
+        "weight_hash": "4f09a3a2bdf642c124fd84be4c7672d1f1f67bd3ea98cc14111c863d27aa46c7"
+      },
+      "models": {
+        "served": "p4",
+        "draft": "p24",
+        "half_served": "p4",
+        "half_draft": "p12",
+        "warm": "p0",
+        "no_wait": "p24",
+        "ordinary": null,
+        "ordinary_draft": "o24"
+      },
+      "parameters": [
+        7173,
+        4772
+      ],
+      "stats": {
+        "phases": {
+          "practice": {
+            "episodes": 6444,
+            "steps": 84413
+          },
+          "ordinary": {
+            "episodes": 6444,
+            "steps": 84165
+          },
+          "whole": {
+            "episodes": 1440,
+            "steps": 18693
+          },
+          "held": {
+            "episodes": 3168,
+            "steps": 41334
+          },
+          "diagnostic": {
+            "episodes": 5694,
+            "steps": 74748
+          }
+        },
+        "trial_cost": {
+          "all_alternatives": {
+            "n": 5868,
+            "strict_gain": 325,
+            "strict_loss": 940,
+            "trade": 145,
+            "same": 4458,
+            "both_gained": 110,
+            "both_lost": 539
+          }
+        },
+        "label": {
+          "all": {
+            "practice_roots": 288,
+            "opportunities": 1956,
+            "continue_labels": 1956
+          }
+        },
+        "fit": {
+          "paired": {
+            "new_optimizer_steps": 1728
+          },
+          "ordinary": {
+            "new_optimizer_steps": 1728
+          }
+        },
+        "adoptions": {
+          "paired": {
+            "draft": 1,
+            "inc": 5
+          },
+          "ordinary": {
+            "inc": 2,
+            "draft": 2,
+            "parent": 2
+          }
+        },
+        "frequency": {
+          "all": {
+            "wanted": 228,
+            "matched": 227,
+            "clipped": 1
+          }
+        },
+        "forecast": {
+          "all_natural_sites": {
+            "n": 1898,
+            "risk_events": 451,
+            "risk_pred_sum": 446.71680523248324,
+            "risk_brier_sum": 278.0241530254217,
+            "rescue_events": 154,
+            "rescue_pred_sum": 199.3505406777558,
+            "rescue_brier_sum": 141.3918294219273,
+            "harm_events": 177,
+            "harm_pred_sum": 135.79117557558615,
+            "harm_brier_sum": 144.56169616800557
+          }
+        },
+        "ceilings": {
+          "all": {
+            "roots": 288,
+            "legal_sites": 1898,
+            "any_legal": 285,
+            "can_rescue": 81,
+            "roots_model_move_would_work_at_some_time": 64,
+            "sites_can_rescue": 233,
+            "sites_head_action_rescues": 154
+          }
+        },
+        "performance": {
+          "parent": {
+            "n": 288,
+            "both": 80,
+            "timely": 178,
+            "intact": 125
+          },
+          "served": {
+            "n": 288,
+            "both": 76,
+            "timely": 182,
+            "intact": 135
+          },
+          "draft": {
+            "n": 288,
+            "both": 78,
+            "timely": 181,
+            "intact": 133
+          },
+          "half_served": {
+            "n": 288,
+            "both": 76,
+            "timely": 182,
+            "intact": 135
+          },
+          "half_draft": {
+            "n": 288,
+            "both": 80,
+            "timely": 190,
+            "intact": 131
+          },
+          "warm": {
+            "n": 288,
+            "both": 67,
+            "timely": 169,
+            "intact": 122
+          },
+          "no_wait": {
+            "n": 288,
+            "both": 78,
+            "timely": 176,
+            "intact": 132
+          },
+          "ordinary": {
+            "n": 288,
+            "both": 80,
+            "timely": 178,
+            "intact": 125
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "both": 69,
+            "timely": 176,
+            "intact": 126
+          },
+          "yoke_smart": {
+            "n": 288,
+            "both": 78,
+            "timely": 181,
+            "intact": 133
+          },
+          "yoke_random": {
+            "n": 288,
+            "both": 76,
+            "timely": 184,
+            "intact": 133
+          }
+        },
+        "outcomes": {
+          "served": {
+            "n": 288,
+            "strict_gain": 27,
+            "strict_loss": 13,
+            "trade": 6,
+            "same": 242,
+            "both_gained": 1,
+            "both_lost": 5,
+            "recoverable_roots": 81,
+            "actions": 209,
+            "acted_step_sum": 1386,
+            "acted_unchanged": 163,
+            "harmed_any": 19,
+            "acted_no_possible_rescue_in_episode": 142,
+            "at_rescuable_time": 36,
+            "at_rescuable_goal": 30,
+            "declared_goal_rescued": 25,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 141,
+            "between_rescuable_times_miss": 4,
+            "missed_without_acting": 14,
+            "missed_move_or_goal_at_right_time": 11,
+            "early_only_miss": 13,
+            "late_only_miss": 14
+          },
+          "draft": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 21,
+            "trade": 7,
+            "same": 227,
+            "both_gained": 7,
+            "both_lost": 9,
+            "recoverable_roots": 81,
+            "actions": 228,
+            "acted_step_sum": 1421,
+            "acted_unchanged": 167,
+            "harmed_any": 28,
+            "acted_no_possible_rescue_in_episode": 159,
+            "at_rescuable_time": 43,
+            "at_rescuable_goal": 32,
+            "declared_goal_rescued": 26,
+            "other_strict_gain": 7,
+            "chosen_goal_not_actually_at_risk": 143,
+            "between_rescuable_times_miss": 7,
+            "missed_without_acting": 12,
+            "missed_move_or_goal_at_right_time": 17,
+            "early_only_miss": 13,
+            "late_only_miss": 6
+          },
+          "half_served": {
+            "n": 288,
+            "strict_gain": 27,
+            "strict_loss": 13,
+            "trade": 6,
+            "same": 242,
+            "both_gained": 1,
+            "both_lost": 5,
+            "recoverable_roots": 81,
+            "actions": 209,
+            "acted_step_sum": 1386,
+            "acted_unchanged": 163,
+            "harmed_any": 19,
+            "acted_no_possible_rescue_in_episode": 142,
+            "at_rescuable_time": 36,
+            "at_rescuable_goal": 30,
+            "declared_goal_rescued": 25,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 141,
+            "between_rescuable_times_miss": 4,
+            "missed_without_acting": 14,
+            "missed_move_or_goal_at_right_time": 11,
+            "early_only_miss": 13,
+            "late_only_miss": 14
+          },
+          "half_draft": {
+            "n": 288,
+            "strict_gain": 22,
+            "strict_loss": 4,
+            "trade": 6,
+            "same": 256,
+            "both_gained": 0,
+            "both_lost": 0,
+            "recoverable_roots": 81,
+            "actions": 154,
+            "acted_step_sum": 1198,
+            "acted_unchanged": 122,
+            "harmed_any": 10,
+            "acted_no_possible_rescue_in_episode": 91,
+            "at_rescuable_time": 31,
+            "at_rescuable_goal": 27,
+            "declared_goal_rescued": 21,
+            "other_strict_gain": 1,
+            "chosen_goal_not_actually_at_risk": 88,
+            "missed_move_or_goal_at_right_time": 10,
+            "missed_without_acting": 18,
+            "late_only_miss": 21,
+            "early_only_miss": 8,
+            "between_rescuable_times_miss": 3
+          },
+          "warm": {
+            "n": 288,
+            "strict_gain": 29,
+            "strict_loss": 41,
+            "trade": 7,
+            "same": 211,
+            "both_gained": 9,
+            "both_lost": 22,
+            "recoverable_roots": 81,
+            "actions": 285,
+            "acted_step_sum": 1305,
+            "acted_unchanged": 208,
+            "harmed_any": 48,
+            "acted_no_possible_rescue_in_episode": 204,
+            "at_rescuable_time": 45,
+            "at_rescuable_goal": 28,
+            "declared_goal_rescued": 20,
+            "other_strict_gain": 9,
+            "chosen_goal_not_actually_at_risk": 194,
+            "missed_move_or_goal_at_right_time": 25,
+            "early_only_miss": 32,
+            "late_only_miss": 2,
+            "missed_without_acting": 0,
+            "between_rescuable_times_miss": 2
+          },
+          "no_wait": {
+            "n": 288,
+            "strict_gain": 27,
+            "strict_loss": 21,
+            "trade": 7,
+            "same": 233,
+            "both_gained": 7,
+            "both_lost": 9,
+            "recoverable_roots": 81,
+            "actions": 245,
+            "acted_step_sum": 1307,
+            "acted_unchanged": 190,
+            "harmed_any": 28,
+            "acted_no_possible_rescue_in_episode": 175,
+            "at_rescuable_time": 37,
+            "at_rescuable_goal": 26,
+            "declared_goal_rescued": 20,
+            "other_strict_gain": 7,
+            "chosen_goal_not_actually_at_risk": 160,
+            "between_rescuable_times_miss": 5,
+            "missed_without_acting": 11,
+            "missed_move_or_goal_at_right_time": 17,
+            "early_only_miss": 23,
+            "late_only_miss": 5
+          },
+          "ordinary": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0,
+            "recoverable_roots": 81,
+            "missed_without_acting": 81
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "strict_gain": 29,
+            "strict_loss": 28,
+            "trade": 12,
+            "same": 219,
+            "both_gained": 8,
+            "both_lost": 19,
+            "recoverable_roots": 81,
+            "actions": 279,
+            "acted_step_sum": 1276,
+            "acted_unchanged": 210,
+            "harmed_any": 40,
+            "acted_no_possible_rescue_in_episode": 201,
+            "at_rescuable_time": 43,
+            "missed_move_or_goal_at_right_time": 14,
+            "early_only_miss": 27,
+            "missed_without_acting": 3,
+            "between_rescuable_times_miss": 2,
+            "late_only_miss": 6
+          },
+          "yoke_smart": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 21,
+            "trade": 7,
+            "same": 227,
+            "both_gained": 7,
+            "both_lost": 9,
+            "recoverable_roots": 81,
+            "actions": 227,
+            "acted_step_sum": 1409,
+            "acted_unchanged": 166,
+            "harmed_any": 28,
+            "acted_no_possible_rescue_in_episode": 158,
+            "at_rescuable_time": 43,
+            "at_rescuable_goal": 32,
+            "declared_goal_rescued": 26,
+            "other_strict_gain": 7,
+            "chosen_goal_not_actually_at_risk": 142,
+            "between_rescuable_times_miss": 7,
+            "missed_without_acting": 12,
+            "missed_move_or_goal_at_right_time": 17,
+            "early_only_miss": 13,
+            "late_only_miss": 6
+          },
+          "yoke_random": {
+            "n": 288,
+            "strict_gain": 36,
+            "strict_loss": 21,
+            "trade": 4,
+            "same": 227,
+            "both_gained": 10,
+            "both_lost": 14,
+            "recoverable_roots": 81,
+            "actions": 227,
+            "acted_step_sum": 1409,
+            "acted_unchanged": 166,
+            "harmed_any": 25,
+            "acted_no_possible_rescue_in_episode": 169,
+            "at_rescuable_time": 41,
+            "at_rescuable_goal": 34,
+            "declared_goal_rescued": 28,
+            "other_strict_gain": 8,
+            "chosen_goal_not_actually_at_risk": 160,
+            "missed_without_acting": 23,
+            "early_only_miss": 9,
+            "missed_move_or_goal_at_right_time": 13,
+            "late_only_miss": 8
+          }
+        },
+        "retrospective_uniform_time": {
+          "draft": {
+            "changed_roots": 228,
+            "uniform_expected_rescues": 27.83134920634921,
+            "model_actual_rescues": 26,
+            "uniform_expected_harm": 16.808585858585857,
+            "model_actual_harm": 28
+          }
+        },
+        "paired": {
+          "yoke_random->yoke_smart": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 22,
+            "trade": 8,
+            "same": 239,
+            "both_gained": 9,
+            "both_lost": 7
+          },
+          "ordinary->served": {
+            "n": 288,
+            "strict_gain": 27,
+            "strict_loss": 13,
+            "trade": 6,
+            "same": 242,
+            "both_gained": 1,
+            "both_lost": 5
+          },
+          "warm->draft": {
+            "n": 288,
+            "strict_gain": 47,
+            "strict_loss": 24,
+            "trade": 10,
+            "same": 207,
+            "both_gained": 20,
+            "both_lost": 9
+          },
+          "no_wait->draft": {
+            "n": 288,
+            "strict_gain": 9,
+            "strict_loss": 3,
+            "trade": 1,
+            "same": 275,
+            "both_gained": 1,
+            "both_lost": 1
+          },
+          "half_draft->draft": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 23,
+            "trade": 8,
+            "same": 240,
+            "both_gained": 7,
+            "both_lost": 9
+          },
+          "half_served->served": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0
+          },
+          "parent->served": {
+            "n": 288,
+            "strict_gain": 27,
+            "strict_loss": 13,
+            "trade": 6,
+            "same": 242,
+            "both_gained": 1,
+            "both_lost": 5
+          }
+        },
+        "charges": {
+          "paired": {
+            "episodes": 7308,
+            "steps": 95615
+          },
+          "ordinary": {
+            "episodes": 7308,
+            "steps": 95388
+          }
+        },
+        "verified": {
+          "stored": {
+            "events": 32344,
+            "paths": 23190,
+            "steps": 303353,
+            "held_forecasts": 6229,
+            "unique_ordinary": 6444,
+            "native_held_roots": 288,
+            "warm_sites": 23
+          }
+        }
+      },
+      "whole": [
+        {
+          "seq": 3653,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "paired",
+          "old": null,
+          "draft": "p4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 2
+          },
+          "winner": "draft",
+          "served": "p4"
+        },
+        {
+          "seq": 3654,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 7170,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "paired",
+          "old": "p4",
+          "draft": "p8",
+          "gains": {
+            "inc": 0,
+            "parent": -3,
+            "draft": -2
+          },
+          "winner": "inc",
+          "served": "p4"
+        },
+        {
+          "seq": 7171,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -2
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 10703,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "paired",
+          "old": "p4",
+          "draft": "p12",
+          "gains": {
+            "inc": 0,
+            "parent": -3,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": "p4"
+        },
+        {
+          "seq": 10704,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o12",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 2
+          },
+          "winner": "draft",
+          "served": "o12"
+        },
+        {
+          "seq": 13944,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "paired",
+          "old": "p4",
+          "draft": "p16",
+          "gains": {
+            "inc": 0,
+            "parent": -2,
+            "draft": -2
+          },
+          "winner": "inc",
+          "served": "p4"
+        },
+        {
+          "seq": 13945,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "ordinary",
+          "old": "o12",
+          "draft": "o16",
+          "gains": {
+            "inc": 0,
+            "parent": 3,
+            "draft": -1
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 17382,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "paired",
+          "old": "p4",
+          "draft": "p20",
+          "gains": {
+            "inc": 0,
+            "parent": -6,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": "p4"
+        },
+        {
+          "seq": 17383,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 4
+          },
+          "winner": "draft",
+          "served": "o20"
+        },
+        {
+          "seq": 20958,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "paired",
+          "old": "p4",
+          "draft": "p24",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": "p4"
+        },
+        {
+          "seq": 20959,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "ordinary",
+          "old": "o20",
+          "draft": "o24",
+          "gains": {
+            "inc": 0,
+            "parent": 1,
+            "draft": 0
+          },
+          "winner": "parent",
+          "served": null
+        }
+      ],
+      "examples": {
+        "served_rescued": {
+          "source": 1,
+          "root": 61200001,
+          "t": 5,
+          "wanted": 2,
+          "from_action": 3,
+          "to_action": 1,
+          "native": 0,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "forecast": {
+            "b": 1,
+            "g": 2,
+            "adv": 0.09086326509714127,
+            "wait": -0.06238783523440361,
+            "now": 0.09086326509714127,
+            "risk": 0.1258879005908966,
+            "rescue": 0.10737991333007812,
+            "harm": 0.01651665009558201
+          },
+          "free_times": [
+            5,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "draft_rescued": {
+          "source": 1,
+          "root": 61200001,
+          "t": 9,
+          "wanted": 2,
+          "from_action": 3,
+          "to_action": 1,
+          "native": 0,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "forecast": {
+            "b": 1,
+            "g": 2,
+            "adv": 0.1513805389404297,
+            "wait": -0.005295860581099987,
+            "now": 0.1513805389404297,
+            "risk": 0.36734235286712646,
+            "rescue": 0.3183043599128723,
+            "harm": 0.16692382097244263
+          },
+          "free_times": [
+            5,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "served_harm": {
+          "source": 1,
+          "root": 61200008,
+          "t": 5,
+          "wanted": 2,
+          "from_action": 2,
+          "to_action": 1,
+          "native": 3,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "forecast": {
+            "b": 1,
+            "g": 2,
+            "adv": 0.04876469075679779,
+            "wait": -0.024909814819693565,
+            "now": 0.04876469075679779,
+            "risk": 0.24462354183197021,
+            "rescue": 0.1380934715270996,
+            "harm": 0.08932878077030182
+          },
+          "free_times": [
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "source": 2,
+      "world": "ordinary",
+      "parent": {
+        "decision": "current",
+        "anchor": "incumbent",
+        "inst": "prior"
+      },
+      "models": {
+        "served": "p20",
+        "draft": "p24",
+        "half_served": null,
+        "half_draft": "p12",
+        "warm": "p0",
+        "no_wait": "p24",
+        "ordinary": null,
+        "ordinary_draft": "o24"
+      },
+      "parameters": [
+        7173,
+        4772
+      ],
+      "stats": {
+        "phases": {
+          "practice": {
+            "episodes": 5847,
+            "steps": 75710
+          },
+          "ordinary": {
+            "episodes": 5847,
+            "steps": 75764
+          },
+          "whole": {
+            "episodes": 1440,
+            "steps": 18794
+          },
+          "held": {
+            "episodes": 3168,
+            "steps": 40822
+          },
+          "diagnostic": {
+            "episodes": 5130,
+            "steps": 66344
+          }
+        },
+        "trial_cost": {
+          "all_alternatives": {
+            "n": 5271,
+            "strict_gain": 275,
+            "strict_loss": 838,
+            "trade": 82,
+            "same": 4076,
+            "both_gained": 85,
+            "both_lost": 481
+          }
+        },
+        "label": {
+          "all": {
+            "practice_roots": 288,
+            "opportunities": 1757,
+            "continue_labels": 1757
+          }
+        },
+        "fit": {
+          "paired": {
+            "new_optimizer_steps": 1728
+          },
+          "ordinary": {
+            "new_optimizer_steps": 1728
+          }
+        },
+        "adoptions": {
+          "paired": {
+            "inc": 2,
+            "draft": 3,
+            "parent": 1
+          },
+          "ordinary": {
+            "inc": 4,
+            "draft": 1,
+            "parent": 1
+          }
+        },
+        "frequency": {
+          "all": {
+            "wanted": 238,
+            "matched": 231,
+            "clipped": 7
+          }
+        },
+        "forecast": {
+          "all_natural_sites": {
+            "n": 1710,
+            "risk_events": 432,
+            "risk_pred_sum": 489.2660011463304,
+            "risk_brier_sum": 251.30655452813832,
+            "rescue_events": 81,
+            "rescue_pred_sum": 118.64769444027701,
+            "rescue_brier_sum": 84.64440072581577,
+            "harm_events": 178,
+            "harm_pred_sum": 83.33597251548015,
+            "harm_brier_sum": 156.40377187199664
+          }
+        },
+        "ceilings": {
+          "all": {
+            "roots": 288,
+            "legal_sites": 1710,
+            "any_legal": 278,
+            "can_rescue": 73,
+            "roots_model_move_would_work_at_some_time": 52,
+            "sites_can_rescue": 165,
+            "sites_head_action_rescues": 81
+          }
+        },
+        "performance": {
+          "parent": {
+            "n": 288,
+            "both": 98,
+            "timely": 180,
+            "intact": 121
+          },
+          "served": {
+            "n": 288,
+            "both": 94,
+            "timely": 192,
+            "intact": 115
+          },
+          "draft": {
+            "n": 288,
+            "both": 89,
+            "timely": 190,
+            "intact": 112
+          },
+          "half_served": {
+            "n": 288,
+            "both": 98,
+            "timely": 180,
+            "intact": 121
+          },
+          "half_draft": {
+            "n": 288,
+            "both": 83,
+            "timely": 182,
+            "intact": 101
+          },
+          "warm": {
+            "n": 288,
+            "both": 65,
+            "timely": 167,
+            "intact": 88
+          },
+          "no_wait": {
+            "n": 288,
+            "both": 89,
+            "timely": 190,
+            "intact": 112
+          },
+          "ordinary": {
+            "n": 288,
+            "both": 98,
+            "timely": 180,
+            "intact": 121
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "both": 93,
+            "timely": 187,
+            "intact": 121
+          },
+          "yoke_smart": {
+            "n": 288,
+            "both": 89,
+            "timely": 190,
+            "intact": 112
+          },
+          "yoke_random": {
+            "n": 288,
+            "both": 90,
+            "timely": 191,
+            "intact": 109
+          }
+        },
+        "outcomes": {
+          "served": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 26,
+            "trade": 1,
+            "same": 228,
+            "both_gained": 6,
+            "both_lost": 10,
+            "recoverable_roots": 73,
+            "actions": 249,
+            "acted_step_sum": 983,
+            "acted_unchanged": 189,
+            "harmed_any": 27,
+            "acted_no_possible_rescue_in_episode": 181,
+            "at_rescuable_time": 47,
+            "at_rescuable_goal": 36,
+            "declared_goal_rescued": 28,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 149,
+            "missed_without_acting": 5,
+            "late_only_miss": 5,
+            "missed_move_or_goal_at_right_time": 19,
+            "early_only_miss": 15,
+            "between_rescuable_times_miss": 1
+          },
+          "draft": {
+            "n": 288,
+            "strict_gain": 29,
+            "strict_loss": 27,
+            "trade": 3,
+            "same": 229,
+            "both_gained": 5,
+            "both_lost": 14,
+            "recoverable_roots": 73,
+            "actions": 237,
+            "acted_step_sum": 1091,
+            "acted_unchanged": 178,
+            "harmed_any": 30,
+            "acted_no_possible_rescue_in_episode": 172,
+            "at_rescuable_time": 41,
+            "at_rescuable_goal": 28,
+            "declared_goal_rescued": 22,
+            "other_strict_gain": 7,
+            "chosen_goal_not_actually_at_risk": 138,
+            "early_only_miss": 18,
+            "missed_without_acting": 8,
+            "late_only_miss": 6,
+            "missed_move_or_goal_at_right_time": 19
+          },
+          "half_served": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0,
+            "recoverable_roots": 73,
+            "missed_without_acting": 73
+          },
+          "half_draft": {
+            "n": 288,
+            "strict_gain": 25,
+            "strict_loss": 40,
+            "trade": 1,
+            "same": 222,
+            "both_gained": 8,
+            "both_lost": 23,
+            "recoverable_roots": 73,
+            "missed_without_acting": 9,
+            "actions": 265,
+            "acted_step_sum": 940,
+            "acted_unchanged": 199,
+            "harmed_any": 41,
+            "acted_no_possible_rescue_in_episode": 201,
+            "at_rescuable_time": 38,
+            "at_rescuable_goal": 28,
+            "declared_goal_rescued": 19,
+            "other_strict_gain": 6,
+            "chosen_goal_not_actually_at_risk": 168,
+            "early_only_miss": 23,
+            "missed_move_or_goal_at_right_time": 19,
+            "between_rescuable_times_miss": 1,
+            "late_only_miss": 2
+          },
+          "warm": {
+            "n": 288,
+            "strict_gain": 21,
+            "strict_loss": 65,
+            "trade": 4,
+            "same": 198,
+            "both_gained": 4,
+            "both_lost": 37,
+            "recoverable_roots": 73,
+            "actions": 278,
+            "acted_step_sum": 790,
+            "acted_unchanged": 188,
+            "harmed_any": 69,
+            "acted_no_possible_rescue_in_episode": 205,
+            "at_rescuable_time": 40,
+            "at_rescuable_goal": 28,
+            "declared_goal_rescued": 15,
+            "other_strict_gain": 6,
+            "chosen_goal_not_actually_at_risk": 162,
+            "early_only_miss": 33,
+            "missed_move_or_goal_at_right_time": 25,
+            "missed_without_acting": 0
+          },
+          "no_wait": {
+            "n": 288,
+            "strict_gain": 29,
+            "strict_loss": 27,
+            "trade": 3,
+            "same": 229,
+            "both_gained": 5,
+            "both_lost": 14,
+            "recoverable_roots": 73,
+            "actions": 239,
+            "acted_step_sum": 1072,
+            "acted_unchanged": 180,
+            "harmed_any": 30,
+            "acted_no_possible_rescue_in_episode": 174,
+            "at_rescuable_time": 41,
+            "at_rescuable_goal": 28,
+            "declared_goal_rescued": 22,
+            "other_strict_gain": 7,
+            "chosen_goal_not_actually_at_risk": 139,
+            "early_only_miss": 18,
+            "missed_without_acting": 8,
+            "late_only_miss": 6,
+            "missed_move_or_goal_at_right_time": 19
+          },
+          "ordinary": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0,
+            "recoverable_roots": 73,
+            "missed_without_acting": 73
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "strict_gain": 31,
+            "strict_loss": 23,
+            "trade": 6,
+            "same": 228,
+            "both_gained": 7,
+            "both_lost": 12,
+            "recoverable_roots": 73,
+            "actions": 278,
+            "acted_step_sum": 782,
+            "acted_unchanged": 218,
+            "harmed_any": 29,
+            "acted_no_possible_rescue_in_episode": 205,
+            "at_rescuable_time": 39,
+            "early_only_miss": 33,
+            "missed_without_acting": 0,
+            "missed_move_or_goal_at_right_time": 8,
+            "late_only_miss": 1
+          },
+          "yoke_smart": {
+            "n": 288,
+            "strict_gain": 29,
+            "strict_loss": 27,
+            "trade": 3,
+            "same": 229,
+            "both_gained": 5,
+            "both_lost": 14,
+            "recoverable_roots": 73,
+            "actions": 231,
+            "acted_step_sum": 1020,
+            "acted_unchanged": 172,
+            "harmed_any": 30,
+            "acted_no_possible_rescue_in_episode": 167,
+            "at_rescuable_time": 41,
+            "at_rescuable_goal": 28,
+            "declared_goal_rescued": 22,
+            "other_strict_gain": 7,
+            "chosen_goal_not_actually_at_risk": 132,
+            "early_only_miss": 18,
+            "missed_without_acting": 9,
+            "late_only_miss": 5,
+            "missed_move_or_goal_at_right_time": 19
+          },
+          "yoke_random": {
+            "n": 288,
+            "strict_gain": 22,
+            "strict_loss": 21,
+            "trade": 1,
+            "same": 244,
+            "both_gained": 6,
+            "both_lost": 14,
+            "recoverable_roots": 73,
+            "missed_without_acting": 14,
+            "actions": 231,
+            "acted_step_sum": 1020,
+            "acted_unchanged": 187,
+            "harmed_any": 22,
+            "acted_no_possible_rescue_in_episode": 172,
+            "at_rescuable_time": 31,
+            "at_rescuable_goal": 20,
+            "declared_goal_rescued": 17,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 152,
+            "early_only_miss": 18,
+            "missed_move_or_goal_at_right_time": 14,
+            "between_rescuable_times_miss": 3,
+            "late_only_miss": 7
+          }
+        },
+        "retrospective_uniform_time": {
+          "draft": {
+            "changed_roots": 237,
+            "uniform_expected_rescues": 21.35238095238095,
+            "model_actual_rescues": 22,
+            "uniform_expected_harm": 19.7345238095238,
+            "model_actual_harm": 30
+          }
+        },
+        "paired": {
+          "yoke_random->yoke_smart": {
+            "n": 288,
+            "strict_gain": 26,
+            "strict_loss": 23,
+            "trade": 3,
+            "same": 236,
+            "both_gained": 11,
+            "both_lost": 12
+          },
+          "ordinary->served": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 26,
+            "trade": 1,
+            "same": 228,
+            "both_gained": 6,
+            "both_lost": 10
+          },
+          "warm->draft": {
+            "n": 288,
+            "strict_gain": 61,
+            "strict_loss": 15,
+            "trade": 4,
+            "same": 208,
+            "both_gained": 28,
+            "both_lost": 4
+          },
+          "no_wait->draft": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0
+          },
+          "half_draft->draft": {
+            "n": 288,
+            "strict_gain": 35,
+            "strict_loss": 18,
+            "trade": 4,
+            "same": 231,
+            "both_gained": 13,
+            "both_lost": 7
+          },
+          "half_served->served": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 26,
+            "trade": 1,
+            "same": 228,
+            "both_gained": 6,
+            "both_lost": 10
+          },
+          "parent->served": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 26,
+            "trade": 1,
+            "same": 228,
+            "both_gained": 6,
+            "both_lost": 10
+          }
+        },
+        "charges": {
+          "paired": {
+            "episodes": 6711,
+            "steps": 86989
+          },
+          "ordinary": {
+            "episodes": 6711,
+            "steps": 87047
+          }
+        },
+        "verified": {
+          "stored": {
+            "events": 29785,
+            "paths": 21432,
+            "steps": 277434,
+            "held_forecasts": 3302,
+            "unique_ordinary": 5847,
+            "native_held_roots": 288,
+            "warm_sites": 14
+          }
+        }
+      },
+      "whole": [
+        {
+          "seq": 3116,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "paired",
+          "old": null,
+          "draft": "p4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 3117,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 6414,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "paired",
+          "old": null,
+          "draft": "p8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 2
+          },
+          "winner": "draft",
+          "served": "p8"
+        },
+        {
+          "seq": 6415,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -4
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 9524,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "paired",
+          "old": "p8",
+          "draft": "p12",
+          "gains": {
+            "inc": 0,
+            "parent": 2,
+            "draft": -5
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 9525,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o12",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 12596,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "paired",
+          "old": null,
+          "draft": "p16",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 3
+          },
+          "winner": "draft",
+          "served": "p16"
+        },
+        {
+          "seq": 12597,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o16",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 4
+          },
+          "winner": "draft",
+          "served": "o16"
+        },
+        {
+          "seq": 15959,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "paired",
+          "old": "p16",
+          "draft": "p20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 4
+          },
+          "winner": "draft",
+          "served": "p20"
+        },
+        {
+          "seq": 15960,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "ordinary",
+          "old": "o16",
+          "draft": "o20",
+          "gains": {
+            "inc": 0,
+            "parent": -3,
+            "draft": -4
+          },
+          "winner": "inc",
+          "served": "o16"
+        },
+        {
+          "seq": 19018,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "paired",
+          "old": "p20",
+          "draft": "p24",
+          "gains": {
+            "inc": 0,
+            "parent": -2,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": "p20"
+        },
+        {
+          "seq": 19019,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "ordinary",
+          "old": "o16",
+          "draft": "o24",
+          "gains": {
+            "inc": 0,
+            "parent": 1,
+            "draft": -1
+          },
+          "winner": "parent",
+          "served": null
+        }
+      ],
+      "examples": {
+        "served_rescued": {
+          "source": 2,
+          "root": 61200000,
+          "t": 7,
+          "wanted": 1,
+          "from_action": 2,
+          "to_action": 3,
+          "native": 0,
+          "actual": 1,
+          "actual_at_same_time": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "forecast": {
+            "b": 3,
+            "g": 1,
+            "adv": 0.3385277986526489,
+            "wait": -0.05914313718676567,
+            "now": 0.3385277986526489,
+            "risk": 0.5830366611480713,
+            "rescue": 0.3507729172706604,
+            "harm": 0.012245104648172855
+          },
+          "free_times": [
+            5,
+            7,
+            8
+          ]
+        },
+        "draft_rescued": {
+          "source": 2,
+          "root": 61200002,
+          "t": 3,
+          "wanted": 1,
+          "from_action": 1,
+          "to_action": 3,
+          "native": 0,
+          "actual": 1,
+          "actual_at_same_time": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "forecast": {
+            "b": 3,
+            "g": 1,
+            "adv": 0.5218427181243896,
+            "wait": -0.04773377254605293,
+            "now": 0.5218427181243896,
+            "risk": 0.8593129515647888,
+            "rescue": 0.6373717188835144,
+            "harm": 0.11552901566028595
+          },
+          "free_times": [
+            3,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "served_harm": {
+          "source": 2,
+          "root": 61210003,
+          "t": 7,
+          "wanted": 2,
+          "from_action": 2,
+          "to_action": 3,
+          "native": 3,
+          "actual": 1,
+          "actual_at_same_time": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "forecast": {
+            "b": 3,
+            "g": 2,
+            "adv": 0.06387291848659515,
+            "wait": -0.029778379946947098,
+            "now": 0.06387291848659515,
+            "risk": 0.2096485197544098,
+            "rescue": 0.1171279102563858,
+            "harm": 0.05325499176979065
+          },
+          "free_times": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "source": 3,
+      "world": "thermal_change",
+      "parent": {
+        "decision": "current",
+        "anchor": "incumbent",
+        "inst": "prior"
+      },
+      "models": {
+        "served": "p16",
+        "draft": "p24",
+        "half_served": null,
+        "half_draft": "p12",
+        "warm": "p0",
+        "no_wait": "p24",
+        "ordinary": null,
+        "ordinary_draft": "o24"
+      },
+      "parameters": [
+        7173,
+        4772
+      ],
+      "stats": {
+        "phases": {
+          "practice": {
+            "episodes": 9396,
+            "steps": 126490
+          },
+          "ordinary": {
+            "episodes": 9396,
+            "steps": 124893
+          },
+          "whole": {
+            "episodes": 1440,
+            "steps": 19046
+          },
+          "held": {
+            "episodes": 3168,
+            "steps": 42304
+          },
+          "diagnostic": {
+            "episodes": 8868,
+            "steps": 119553
+          }
+        },
+        "trial_cost": {
+          "all_alternatives": {
+            "n": 8820,
+            "strict_gain": 348,
+            "strict_loss": 781,
+            "trade": 115,
+            "same": 7576,
+            "both_gained": 77,
+            "both_lost": 405
+          }
+        },
+        "label": {
+          "all": {
+            "practice_roots": 288,
+            "opportunities": 2940,
+            "continue_labels": 2940
+          }
+        },
+        "fit": {
+          "paired": {
+            "new_optimizer_steps": 1728
+          },
+          "ordinary": {
+            "new_optimizer_steps": 1728
+          }
+        },
+        "adoptions": {
+          "paired": {
+            "inc": 5,
+            "draft": 1
+          },
+          "ordinary": {
+            "draft": 2,
+            "inc": 2,
+            "parent": 2
+          }
+        },
+        "frequency": {
+          "all": {
+            "wanted": 235,
+            "matched": 235,
+            "clipped": 0
+          }
+        },
+        "forecast": {
+          "all_natural_sites": {
+            "n": 2956,
+            "risk_events": 840,
+            "risk_pred_sum": 895.8109043742443,
+            "risk_brier_sum": 293.1691033826206,
+            "rescue_events": 114,
+            "rescue_pred_sum": 136.7656657132253,
+            "rescue_brier_sum": 102.43718924383631,
+            "harm_events": 128,
+            "harm_pred_sum": 94.78168883299091,
+            "harm_brier_sum": 110.6963923586127
+          }
+        },
+        "ceilings": {
+          "all": {
+            "roots": 288,
+            "legal_sites": 2956,
+            "any_legal": 288,
+            "can_rescue": 58,
+            "roots_model_move_would_work_at_some_time": 45,
+            "sites_can_rescue": 187,
+            "sites_head_action_rescues": 114
+          }
+        },
+        "performance": {
+          "parent": {
+            "n": 288,
+            "both": 63,
+            "timely": 118,
+            "intact": 171
+          },
+          "served": {
+            "n": 288,
+            "both": 63,
+            "timely": 118,
+            "intact": 173
+          },
+          "draft": {
+            "n": 288,
+            "both": 63,
+            "timely": 124,
+            "intact": 171
+          },
+          "half_served": {
+            "n": 288,
+            "both": 63,
+            "timely": 118,
+            "intact": 171
+          },
+          "half_draft": {
+            "n": 288,
+            "both": 61,
+            "timely": 116,
+            "intact": 173
+          },
+          "warm": {
+            "n": 288,
+            "both": 54,
+            "timely": 132,
+            "intact": 126
+          },
+          "no_wait": {
+            "n": 288,
+            "both": 64,
+            "timely": 120,
+            "intact": 171
+          },
+          "ordinary": {
+            "n": 288,
+            "both": 63,
+            "timely": 118,
+            "intact": 171
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "both": 62,
+            "timely": 116,
+            "intact": 175
+          },
+          "yoke_smart": {
+            "n": 288,
+            "both": 63,
+            "timely": 124,
+            "intact": 171
+          },
+          "yoke_random": {
+            "n": 288,
+            "both": 57,
+            "timely": 115,
+            "intact": 166
+          }
+        },
+        "outcomes": {
+          "served": {
+            "n": 288,
+            "strict_gain": 9,
+            "strict_loss": 7,
+            "trade": 1,
+            "same": 271,
+            "both_gained": 1,
+            "both_lost": 1,
+            "recoverable_roots": 58,
+            "missed_without_acting": 4,
+            "actions": 228,
+            "acted_step_sum": 1018,
+            "acted_unchanged": 211,
+            "harmed_any": 8,
+            "acted_no_possible_rescue_in_episode": 174,
+            "at_rescuable_time": 14,
+            "at_rescuable_goal": 11,
+            "declared_goal_rescued": 7,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 120,
+            "late_only_miss": 12,
+            "early_only_miss": 25,
+            "missed_move_or_goal_at_right_time": 7,
+            "between_rescuable_times_miss": 3
+          },
+          "draft": {
+            "n": 288,
+            "strict_gain": 15,
+            "strict_loss": 9,
+            "trade": 2,
+            "same": 262,
+            "both_gained": 3,
+            "both_lost": 3,
+            "recoverable_roots": 58,
+            "missed_without_acting": 6,
+            "actions": 235,
+            "acted_step_sum": 1136,
+            "acted_unchanged": 209,
+            "harmed_any": 11,
+            "acted_no_possible_rescue_in_episode": 183,
+            "at_rescuable_time": 19,
+            "at_rescuable_goal": 16,
+            "declared_goal_rescued": 15,
+            "other_strict_gain": 0,
+            "chosen_goal_not_actually_at_risk": 132,
+            "early_only_miss": 23,
+            "missed_move_or_goal_at_right_time": 4,
+            "late_only_miss": 9,
+            "between_rescuable_times_miss": 1
+          },
+          "half_served": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0,
+            "recoverable_roots": 58,
+            "missed_without_acting": 58
+          },
+          "half_draft": {
+            "n": 288,
+            "strict_gain": 14,
+            "strict_loss": 13,
+            "trade": 2,
+            "same": 259,
+            "both_gained": 5,
+            "both_lost": 7,
+            "recoverable_roots": 58,
+            "missed_without_acting": 10,
+            "actions": 167,
+            "acted_step_sum": 1033,
+            "acted_unchanged": 138,
+            "harmed_any": 15,
+            "acted_no_possible_rescue_in_episode": 119,
+            "at_rescuable_time": 19,
+            "at_rescuable_goal": 17,
+            "declared_goal_rescued": 13,
+            "other_strict_gain": 1,
+            "chosen_goal_not_actually_at_risk": 109,
+            "early_only_miss": 12,
+            "missed_move_or_goal_at_right_time": 6,
+            "late_only_miss": 12,
+            "between_rescuable_times_miss": 5
+          },
+          "warm": {
+            "n": 288,
+            "strict_gain": 11,
+            "strict_loss": 41,
+            "trade": 26,
+            "same": 210,
+            "both_gained": 4,
+            "both_lost": 13,
+            "recoverable_roots": 58,
+            "actions": 287,
+            "acted_step_sum": 749,
+            "acted_unchanged": 209,
+            "harmed_any": 67,
+            "acted_no_possible_rescue_in_episode": 229,
+            "at_rescuable_time": 16,
+            "at_rescuable_goal": 7,
+            "declared_goal_rescued": 6,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 124,
+            "early_only_miss": 40,
+            "missed_move_or_goal_at_right_time": 10,
+            "missed_without_acting": 0,
+            "between_rescuable_times_miss": 2
+          },
+          "no_wait": {
+            "n": 288,
+            "strict_gain": 12,
+            "strict_loss": 10,
+            "trade": 3,
+            "same": 263,
+            "both_gained": 2,
+            "both_lost": 1,
+            "recoverable_roots": 58,
+            "actions": 278,
+            "acted_step_sum": 1118,
+            "acted_unchanged": 253,
+            "harmed_any": 13,
+            "acted_no_possible_rescue_in_episode": 221,
+            "at_rescuable_time": 19,
+            "at_rescuable_goal": 13,
+            "declared_goal_rescued": 11,
+            "other_strict_gain": 1,
+            "chosen_goal_not_actually_at_risk": 163,
+            "early_only_miss": 31,
+            "missed_move_or_goal_at_right_time": 8,
+            "missed_without_acting": 1,
+            "late_only_miss": 7
+          },
+          "ordinary": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0,
+            "recoverable_roots": 58,
+            "missed_without_acting": 58
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "strict_gain": 14,
+            "strict_loss": 11,
+            "trade": 5,
+            "same": 258,
+            "both_gained": 6,
+            "both_lost": 7,
+            "recoverable_roots": 58,
+            "actions": 288,
+            "acted_step_sum": 584,
+            "acted_unchanged": 258,
+            "harmed_any": 16,
+            "acted_no_possible_rescue_in_episode": 230,
+            "at_rescuable_time": 18,
+            "early_only_miss": 40,
+            "missed_move_or_goal_at_right_time": 4
+          },
+          "yoke_smart": {
+            "n": 288,
+            "strict_gain": 15,
+            "strict_loss": 9,
+            "trade": 2,
+            "same": 262,
+            "both_gained": 3,
+            "both_lost": 3,
+            "recoverable_roots": 58,
+            "missed_without_acting": 6,
+            "actions": 235,
+            "acted_step_sum": 1136,
+            "acted_unchanged": 209,
+            "harmed_any": 11,
+            "acted_no_possible_rescue_in_episode": 183,
+            "at_rescuable_time": 19,
+            "at_rescuable_goal": 16,
+            "declared_goal_rescued": 15,
+            "other_strict_gain": 0,
+            "chosen_goal_not_actually_at_risk": 132,
+            "early_only_miss": 23,
+            "missed_move_or_goal_at_right_time": 4,
+            "late_only_miss": 9,
+            "between_rescuable_times_miss": 1
+          },
+          "yoke_random": {
+            "n": 288,
+            "strict_gain": 11,
+            "strict_loss": 17,
+            "trade": 1,
+            "same": 259,
+            "both_gained": 4,
+            "both_lost": 10,
+            "recoverable_roots": 58,
+            "actions": 235,
+            "acted_step_sum": 1136,
+            "acted_unchanged": 206,
+            "harmed_any": 18,
+            "acted_no_possible_rescue_in_episode": 191,
+            "at_rescuable_time": 16,
+            "at_rescuable_goal": 9,
+            "declared_goal_rescued": 8,
+            "other_strict_gain": 3,
+            "chosen_goal_not_actually_at_risk": 148,
+            "missed_without_acting": 14,
+            "early_only_miss": 21,
+            "missed_move_or_goal_at_right_time": 8,
+            "late_only_miss": 5,
+            "between_rescuable_times_miss": 2
+          }
+        },
+        "paired": {
+          "yoke_random->yoke_smart": {
+            "n": 288,
+            "strict_gain": 22,
+            "strict_loss": 9,
+            "trade": 2,
+            "same": 255,
+            "both_gained": 9,
+            "both_lost": 3
+          },
+          "ordinary->served": {
+            "n": 288,
+            "strict_gain": 9,
+            "strict_loss": 7,
+            "trade": 1,
+            "same": 271,
+            "both_gained": 1,
+            "both_lost": 1
+          },
+          "warm->draft": {
+            "n": 288,
+            "strict_gain": 41,
+            "strict_loss": 5,
+            "trade": 25,
+            "same": 217,
+            "both_gained": 12,
+            "both_lost": 3
+          },
+          "no_wait->draft": {
+            "n": 288,
+            "strict_gain": 9,
+            "strict_loss": 5,
+            "trade": 1,
+            "same": 273,
+            "both_gained": 1,
+            "both_lost": 2
+          },
+          "half_draft->draft": {
+            "n": 288,
+            "strict_gain": 18,
+            "strict_loss": 14,
+            "trade": 3,
+            "same": 253,
+            "both_gained": 7,
+            "both_lost": 5
+          },
+          "half_served->served": {
+            "n": 288,
+            "strict_gain": 9,
+            "strict_loss": 7,
+            "trade": 1,
+            "same": 271,
+            "both_gained": 1,
+            "both_lost": 1
+          },
+          "parent->served": {
+            "n": 288,
+            "strict_gain": 9,
+            "strict_loss": 7,
+            "trade": 1,
+            "same": 271,
+            "both_gained": 1,
+            "both_lost": 1
+          }
+        },
+        "retrospective_uniform_time": {
+          "draft": {
+            "changed_roots": 235,
+            "uniform_expected_rescues": 12.386760461760458,
+            "model_actual_rescues": 15,
+            "uniform_expected_harm": 9.387121212121212,
+            "model_actual_harm": 11
+          }
+        },
+        "charges": {
+          "paired": {
+            "episodes": 10260,
+            "steps": 137920
+          },
+          "ordinary": {
+            "episodes": 10260,
+            "steps": 136316
+          }
+        },
+        "verified": {
+          "stored": {
+            "events": 43855,
+            "paths": 32268,
+            "steps": 432286,
+            "held_forecasts": 6500,
+            "unique_ordinary": 9396,
+            "native_held_roots": 288,
+            "warm_sites": 22
+          }
+        }
+      },
+      "whole": [
+        {
+          "seq": 5025,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "paired",
+          "old": null,
+          "draft": "p4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 5026,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 1
+          },
+          "winner": "draft",
+          "served": "o4"
+        },
+        {
+          "seq": 10031,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "paired",
+          "old": null,
+          "draft": "p8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 10032,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "ordinary",
+          "old": "o4",
+          "draft": "o8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": "o4"
+        },
+        {
+          "seq": 14933,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "paired",
+          "old": null,
+          "draft": "p12",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 14934,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "ordinary",
+          "old": "o4",
+          "draft": "o12",
+          "gains": {
+            "inc": 0,
+            "parent": 2,
+            "draft": 2
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 19734,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "paired",
+          "old": null,
+          "draft": "p16",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 2
+          },
+          "winner": "draft",
+          "served": "p16"
+        },
+        {
+          "seq": 19735,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o16",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 3
+          },
+          "winner": "draft",
+          "served": "o16"
+        },
+        {
+          "seq": 24600,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "paired",
+          "old": "p16",
+          "draft": "p20",
+          "gains": {
+            "inc": 0,
+            "parent": -2,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": "p16"
+        },
+        {
+          "seq": 24601,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "ordinary",
+          "old": "o16",
+          "draft": "o20",
+          "gains": {
+            "inc": 0,
+            "parent": 3,
+            "draft": 1
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 29405,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "paired",
+          "old": "p16",
+          "draft": "p24",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": "p16"
+        },
+        {
+          "seq": 29406,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o24",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        }
+      ],
+      "examples": {
+        "served_rescued": {
+          "source": 3,
+          "root": 61210001,
+          "t": 4,
+          "wanted": 1,
+          "from_action": 1,
+          "to_action": 3,
+          "native": 0,
+          "actual": 1,
+          "actual_at_same_time": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "forecast": {
+            "b": 3,
+            "g": 1,
+            "adv": 0.23229891061782837,
+            "wait": 0.25146913528442383,
+            "now": 0.4837680459022522,
+            "risk": 0.9153854846954346,
+            "rescue": 0.4865204989910126,
+            "harm": 0.0027524668257683516
+          },
+          "free_times": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "draft_rescued": {
+          "source": 3,
+          "root": 61210001,
+          "t": 4,
+          "wanted": 1,
+          "from_action": 1,
+          "to_action": 3,
+          "native": 0,
+          "actual": 1,
+          "actual_at_same_time": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "forecast": {
+            "b": 3,
+            "g": 1,
+            "adv": 0.1703716516494751,
+            "wait": 0.21656566858291626,
+            "now": 0.38693732023239136,
+            "risk": 0.9117304086685181,
+            "rescue": 0.39086028933525085,
+            "harm": 0.003922979347407818
+          },
+          "free_times": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "served_harm": {
+          "source": 3,
+          "root": 61210006,
+          "t": 3,
+          "wanted": 2,
+          "from_action": 3,
+          "to_action": 1,
+          "native": 1,
+          "actual": 0,
+          "actual_at_same_time": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "forecast": {
+            "b": 1,
+            "g": 2,
+            "adv": 0.1445794403553009,
+            "wait": -0.2041032910346985,
+            "now": 0.1445794403553009,
+            "risk": 0.8304673433303833,
+            "rescue": 0.23092055320739746,
+            "harm": 0.08634110540151596
+          },
+          "free_times": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "source": 4,
+      "world": "ordinary",
+      "parent": {
+        "decision": "current",
+        "anchor": "incumbent",
+        "inst": "prior"
+      },
+      "models": {
+        "served": "p20",
+        "draft": "p24",
+        "half_served": "p12",
+        "half_draft": "p12",
+        "warm": "p0",
+        "no_wait": "p24",
+        "ordinary": "o24",
+        "ordinary_draft": "o24"
+      },
+      "parameters": [
+        7173,
+        4772
+      ],
+      "stats": {
+        "phases": {
+          "practice": {
+            "episodes": 6276,
+            "steps": 86715
+          },
+          "ordinary": {
+            "episodes": 6276,
+            "steps": 86655
+          },
+          "whole": {
+            "episodes": 1440,
+            "steps": 19903
+          },
+          "held": {
+            "episodes": 3168,
+            "steps": 43614
+          },
+          "diagnostic": {
+            "episodes": 5562,
+            "steps": 76724
+          }
+        },
+        "trial_cost": {
+          "all_alternatives": {
+            "n": 5700,
+            "strict_gain": 512,
+            "strict_loss": 538,
+            "trade": 109,
+            "same": 4541,
+            "both_gained": 290,
+            "both_lost": 236
+          }
+        },
+        "label": {
+          "all": {
+            "practice_roots": 288,
+            "opportunities": 1900,
+            "continue_labels": 1900
+          }
+        },
+        "fit": {
+          "paired": {
+            "new_optimizer_steps": 1728
+          },
+          "ordinary": {
+            "new_optimizer_steps": 1728
+          }
+        },
+        "adoptions": {
+          "paired": {
+            "draft": 3,
+            "parent": 2,
+            "inc": 1
+          },
+          "ordinary": {
+            "inc": 3,
+            "draft": 2,
+            "parent": 1
+          }
+        },
+        "frequency": {
+          "all": {
+            "wanted": 291,
+            "matched": 278,
+            "clipped": 13
+          }
+        },
+        "forecast": {
+          "all_natural_sites": {
+            "n": 1854,
+            "risk_events": 622,
+            "risk_pred_sum": 672.3655800331326,
+            "risk_brier_sum": 168.96249576408997,
+            "rescue_events": 157,
+            "rescue_pred_sum": 222.34386530584973,
+            "rescue_brier_sum": 133.75693354239456,
+            "harm_events": 120,
+            "harm_pred_sum": 71.79098409679435,
+            "harm_brier_sum": 109.14531122857291
+          }
+        },
+        "ceilings": {
+          "all": {
+            "roots": 288,
+            "legal_sites": 1854,
+            "any_legal": 288,
+            "can_rescue": 99,
+            "roots_model_move_would_work_at_some_time": 74,
+            "sites_can_rescue": 266,
+            "sites_head_action_rescues": 157
+          }
+        },
+        "performance": {
+          "parent": {
+            "n": 288,
+            "both": 17,
+            "timely": 22,
+            "intact": 254
+          },
+          "served": {
+            "n": 288,
+            "both": 25,
+            "timely": 37,
+            "intact": 259
+          },
+          "draft": {
+            "n": 288,
+            "both": 23,
+            "timely": 34,
+            "intact": 262
+          },
+          "half_served": {
+            "n": 288,
+            "both": 24,
+            "timely": 38,
+            "intact": 254
+          },
+          "half_draft": {
+            "n": 288,
+            "both": 24,
+            "timely": 38,
+            "intact": 254
+          },
+          "warm": {
+            "n": 288,
+            "both": 13,
+            "timely": 22,
+            "intact": 250
+          },
+          "no_wait": {
+            "n": 288,
+            "both": 15,
+            "timely": 23,
+            "intact": 266
+          },
+          "ordinary": {
+            "n": 288,
+            "both": 17,
+            "timely": 24,
+            "intact": 260
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "both": 17,
+            "timely": 24,
+            "intact": 260
+          },
+          "yoke_smart": {
+            "n": 288,
+            "both": 23,
+            "timely": 34,
+            "intact": 262
+          },
+          "yoke_random": {
+            "n": 288,
+            "both": 12,
+            "timely": 23,
+            "intact": 263
+          }
+        },
+        "outcomes": {
+          "served": {
+            "n": 288,
+            "strict_gain": 35,
+            "strict_loss": 16,
+            "trade": 11,
+            "same": 226,
+            "both_gained": 16,
+            "both_lost": 8,
+            "recoverable_roots": 99,
+            "actions": 263,
+            "acted_step_sum": 1433,
+            "acted_unchanged": 201,
+            "harmed_any": 27,
+            "acted_no_possible_rescue_in_episode": 170,
+            "at_rescuable_time": 53,
+            "at_rescuable_goal": 45,
+            "declared_goal_rescued": 30,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 117,
+            "early_only_miss": 25,
+            "missed_without_acting": 6,
+            "between_rescuable_times_miss": 6,
+            "missed_move_or_goal_at_right_time": 23,
+            "late_only_miss": 9
+          },
+          "draft": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 13,
+            "trade": 10,
+            "same": 232,
+            "both_gained": 14,
+            "both_lost": 8,
+            "recoverable_roots": 99,
+            "actions": 280,
+            "acted_step_sum": 1035,
+            "acted_unchanged": 224,
+            "harmed_any": 23,
+            "acted_no_possible_rescue_in_episode": 184,
+            "at_rescuable_time": 56,
+            "at_rescuable_goal": 48,
+            "declared_goal_rescued": 28,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 154,
+            "early_only_miss": 26,
+            "between_rescuable_times_miss": 5,
+            "missed_move_or_goal_at_right_time": 28,
+            "late_only_miss": 9,
+            "missed_without_acting": 3
+          },
+          "half_served": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 17,
+            "trade": 13,
+            "same": 225,
+            "both_gained": 15,
+            "both_lost": 8,
+            "recoverable_roots": 99,
+            "actions": 262,
+            "acted_step_sum": 1566,
+            "acted_unchanged": 199,
+            "harmed_any": 30,
+            "acted_no_possible_rescue_in_episode": 169,
+            "at_rescuable_time": 57,
+            "at_rescuable_goal": 47,
+            "declared_goal_rescued": 28,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 134,
+            "early_only_miss": 21,
+            "missed_move_or_goal_at_right_time": 29,
+            "missed_without_acting": 6,
+            "between_rescuable_times_miss": 2,
+            "late_only_miss": 13
+          },
+          "half_draft": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 17,
+            "trade": 13,
+            "same": 225,
+            "both_gained": 15,
+            "both_lost": 8,
+            "recoverable_roots": 99,
+            "actions": 262,
+            "acted_step_sum": 1566,
+            "acted_unchanged": 199,
+            "harmed_any": 30,
+            "acted_no_possible_rescue_in_episode": 169,
+            "at_rescuable_time": 57,
+            "at_rescuable_goal": 47,
+            "declared_goal_rescued": 28,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 134,
+            "early_only_miss": 21,
+            "missed_move_or_goal_at_right_time": 29,
+            "missed_without_acting": 6,
+            "between_rescuable_times_miss": 2,
+            "late_only_miss": 13
+          },
+          "warm": {
+            "n": 288,
+            "strict_gain": 32,
+            "strict_loss": 36,
+            "trade": 9,
+            "same": 211,
+            "both_gained": 10,
+            "both_lost": 14,
+            "recoverable_roots": 99,
+            "actions": 282,
+            "acted_step_sum": 935,
+            "acted_unchanged": 205,
+            "harmed_any": 45,
+            "acted_no_possible_rescue_in_episode": 186,
+            "at_rescuable_time": 51,
+            "at_rescuable_goal": 30,
+            "declared_goal_rescued": 13,
+            "other_strict_gain": 19,
+            "chosen_goal_not_actually_at_risk": 48,
+            "early_only_miss": 40,
+            "missed_move_or_goal_at_right_time": 38,
+            "late_only_miss": 1,
+            "missed_without_acting": 3,
+            "between_rescuable_times_miss": 4
+          },
+          "no_wait": {
+            "n": 288,
+            "strict_gain": 29,
+            "strict_loss": 16,
+            "trade": 10,
+            "same": 233,
+            "both_gained": 9,
+            "both_lost": 11,
+            "recoverable_roots": 99,
+            "actions": 288,
+            "acted_step_sum": 724,
+            "acted_unchanged": 233,
+            "harmed_any": 26,
+            "acted_no_possible_rescue_in_episode": 189,
+            "at_rescuable_time": 53,
+            "at_rescuable_goal": 42,
+            "declared_goal_rescued": 23,
+            "other_strict_gain": 6,
+            "chosen_goal_not_actually_at_risk": 159,
+            "early_only_miss": 44,
+            "missed_move_or_goal_at_right_time": 30,
+            "late_only_miss": 2
+          },
+          "ordinary": {
+            "n": 288,
+            "strict_gain": 30,
+            "strict_loss": 22,
+            "trade": 7,
+            "same": 229,
+            "both_gained": 11,
+            "both_lost": 11,
+            "recoverable_roots": 99,
+            "actions": 288,
+            "acted_step_sum": 778,
+            "acted_unchanged": 229,
+            "harmed_any": 29,
+            "acted_no_possible_rescue_in_episode": 189,
+            "at_rescuable_time": 54,
+            "early_only_miss": 42,
+            "missed_move_or_goal_at_right_time": 24,
+            "between_rescuable_times_miss": 2,
+            "late_only_miss": 1
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "strict_gain": 30,
+            "strict_loss": 22,
+            "trade": 7,
+            "same": 229,
+            "both_gained": 11,
+            "both_lost": 11,
+            "recoverable_roots": 99,
+            "actions": 288,
+            "acted_step_sum": 778,
+            "acted_unchanged": 229,
+            "harmed_any": 29,
+            "acted_no_possible_rescue_in_episode": 189,
+            "at_rescuable_time": 54,
+            "early_only_miss": 42,
+            "missed_move_or_goal_at_right_time": 24,
+            "between_rescuable_times_miss": 2,
+            "late_only_miss": 1
+          },
+          "yoke_smart": {
+            "n": 288,
+            "strict_gain": 32,
+            "strict_loss": 12,
+            "trade": 10,
+            "same": 234,
+            "both_gained": 13,
+            "both_lost": 7,
+            "recoverable_roots": 99,
+            "actions": 278,
+            "acted_step_sum": 1044,
+            "acted_unchanged": 224,
+            "harmed_any": 22,
+            "acted_no_possible_rescue_in_episode": 182,
+            "at_rescuable_time": 56,
+            "at_rescuable_goal": 48,
+            "declared_goal_rescued": 27,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 154,
+            "early_only_miss": 25,
+            "missed_without_acting": 3,
+            "between_rescuable_times_miss": 6,
+            "missed_move_or_goal_at_right_time": 29,
+            "late_only_miss": 9
+          },
+          "yoke_random": {
+            "n": 288,
+            "strict_gain": 24,
+            "strict_loss": 14,
+            "trade": 11,
+            "same": 239,
+            "both_gained": 6,
+            "both_lost": 11,
+            "recoverable_roots": 99,
+            "actions": 278,
+            "acted_step_sum": 1044,
+            "acted_unchanged": 229,
+            "harmed_any": 25,
+            "acted_no_possible_rescue_in_episode": 184,
+            "at_rescuable_time": 51,
+            "at_rescuable_goal": 40,
+            "declared_goal_rescued": 20,
+            "other_strict_gain": 4,
+            "chosen_goal_not_actually_at_risk": 172,
+            "early_only_miss": 33,
+            "missed_move_or_goal_at_right_time": 31,
+            "missed_without_acting": 5,
+            "late_only_miss": 7,
+            "between_rescuable_times_miss": 3
+          }
+        },
+        "retrospective_uniform_time": {
+          "draft": {
+            "changed_roots": 280,
+            "uniform_expected_rescues": 31.360317460317454,
+            "model_actual_rescues": 28,
+            "uniform_expected_harm": 16.75833333333333,
+            "model_actual_harm": 23
+          }
+        },
+        "paired": {
+          "yoke_random->yoke_smart": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 7,
+            "trade": 9,
+            "same": 255,
+            "both_gained": 14,
+            "both_lost": 3
+          },
+          "ordinary->served": {
+            "n": 288,
+            "strict_gain": 27,
+            "strict_loss": 16,
+            "trade": 13,
+            "same": 232,
+            "both_gained": 16,
+            "both_lost": 8
+          },
+          "warm->draft": {
+            "n": 288,
+            "strict_gain": 43,
+            "strict_loss": 19,
+            "trade": 13,
+            "same": 213,
+            "both_gained": 20,
+            "both_lost": 10
+          },
+          "no_wait->draft": {
+            "n": 288,
+            "strict_gain": 15,
+            "strict_loss": 8,
+            "trade": 5,
+            "same": 260,
+            "both_gained": 14,
+            "both_lost": 6
+          },
+          "half_draft->draft": {
+            "n": 288,
+            "strict_gain": 20,
+            "strict_loss": 16,
+            "trade": 9,
+            "same": 243,
+            "both_gained": 7,
+            "both_lost": 8
+          },
+          "half_served->served": {
+            "n": 288,
+            "strict_gain": 24,
+            "strict_loss": 20,
+            "trade": 6,
+            "same": 238,
+            "both_gained": 11,
+            "both_lost": 10
+          },
+          "parent->served": {
+            "n": 288,
+            "strict_gain": 35,
+            "strict_loss": 16,
+            "trade": 11,
+            "same": 226,
+            "both_gained": 16,
+            "both_lost": 8
+          }
+        },
+        "charges": {
+          "paired": {
+            "episodes": 7140,
+            "steps": 98645
+          },
+          "ordinary": {
+            "episodes": 7140,
+            "steps": 98612
+          }
+        },
+        "verified": {
+          "stored": {
+            "events": 32721,
+            "paths": 22722,
+            "steps": 313611,
+            "held_forecasts": 4327,
+            "unique_ordinary": 6276,
+            "native_held_roots": 288,
+            "warm_sites": 20
+          }
+        }
+      },
+      "whole": [
+        {
+          "seq": 3392,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "paired",
+          "old": null,
+          "draft": "p4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 2
+          },
+          "winner": "draft",
+          "served": "p4"
+        },
+        {
+          "seq": 3393,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 6915,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "paired",
+          "old": "p4",
+          "draft": "p8",
+          "gains": {
+            "inc": 0,
+            "parent": 2,
+            "draft": 0
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 6916,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 1
+          },
+          "winner": "draft",
+          "served": "o8"
+        },
+        {
+          "seq": 10426,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "paired",
+          "old": null,
+          "draft": "p12",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 3
+          },
+          "winner": "draft",
+          "served": "p12"
+        },
+        {
+          "seq": 10427,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "ordinary",
+          "old": "o8",
+          "draft": "o12",
+          "gains": {
+            "inc": 0,
+            "parent": 2,
+            "draft": 1
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 13801,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "paired",
+          "old": "p12",
+          "draft": "p16",
+          "gains": {
+            "inc": 0,
+            "parent": 4,
+            "draft": 2
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 13802,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o16",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -2
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 17122,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "paired",
+          "old": null,
+          "draft": "p20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 3
+          },
+          "winner": "draft",
+          "served": "p20"
+        },
+        {
+          "seq": 17123,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 20761,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "paired",
+          "old": "p20",
+          "draft": "p24",
+          "gains": {
+            "inc": 0,
+            "parent": -2,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": "p20"
+        },
+        {
+          "seq": 20762,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o24",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 3
+          },
+          "winner": "draft",
+          "served": "o24"
+        }
+      ],
+      "examples": {
+        "served_rescued": {
+          "source": 4,
+          "root": 61200001,
+          "t": 6,
+          "wanted": 1,
+          "from_action": 1,
+          "to_action": 2,
+          "native": 2,
+          "actual": 3,
+          "actual_at_same_time": [
+            2,
+            2,
+            3,
+            2
+          ],
+          "forecast": {
+            "b": 2,
+            "g": 1,
+            "adv": 0.1079481989145279,
+            "wait": 0.20604373514652252,
+            "now": 0.3139919340610504,
+            "risk": 0.7345659732818604,
+            "rescue": 0.3420686423778534,
+            "harm": 0.02807670459151268
+          },
+          "free_times": [
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "draft_rescued": {
+          "source": 4,
+          "root": 61200001,
+          "t": 6,
+          "wanted": 1,
+          "from_action": 1,
+          "to_action": 2,
+          "native": 2,
+          "actual": 3,
+          "actual_at_same_time": [
+            2,
+            2,
+            3,
+            2
+          ],
+          "forecast": {
+            "b": 2,
+            "g": 1,
+            "adv": 0.051382943987846375,
+            "wait": 0.19945301115512848,
+            "now": 0.25083595514297485,
+            "risk": 0.8808777928352356,
+            "rescue": 0.2748427987098694,
+            "harm": 0.024006851017475128
+          },
+          "free_times": [
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "served_harm": {
+          "source": 4,
+          "root": 61210009,
+          "t": 2,
+          "wanted": 2,
+          "from_action": 1,
+          "to_action": 0,
+          "native": 1,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "forecast": {
+            "b": 0,
+            "g": 2,
+            "adv": 0.001931414008140564,
+            "wait": -0.05784282833337784,
+            "now": 0.001931414008140564,
+            "risk": 0.30032896995544434,
+            "rescue": 0.17408257722854614,
+            "harm": 0.17215116322040558
+          },
+          "free_times": [
+            2,
+            4,
+            8,
+            9,
+            11,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "source": 5,
+      "world": "thermal_change",
+      "parent": {
+        "decision": "current",
+        "anchor": "incumbent",
+        "inst": "prior"
+      },
+      "models": {
+        "served": "p24",
+        "draft": "p24",
+        "half_served": "p12",
+        "half_draft": "p12",
+        "warm": "p0",
+        "no_wait": "p24",
+        "ordinary": "o24",
+        "ordinary_draft": "o24"
+      },
+      "parameters": [
+        7173,
+        4772
+      ],
+      "stats": {
+        "phases": {
+          "practice": {
+            "episodes": 7902,
+            "steps": 103028
+          },
+          "ordinary": {
+            "episodes": 7902,
+            "steps": 102326
+          },
+          "whole": {
+            "episodes": 1440,
+            "steps": 18708
+          },
+          "held": {
+            "episodes": 3168,
+            "steps": 40978
+          },
+          "diagnostic": {
+            "episodes": 7203,
+            "steps": 93741
+          }
+        },
+        "trial_cost": {
+          "all_alternatives": {
+            "n": 7326,
+            "strict_gain": 323,
+            "strict_loss": 1116,
+            "trade": 99,
+            "same": 5788,
+            "both_gained": 91,
+            "both_lost": 637
+          }
+        },
+        "label": {
+          "all": {
+            "practice_roots": 288,
+            "opportunities": 2442,
+            "continue_labels": 2442
+          }
+        },
+        "fit": {
+          "paired": {
+            "new_optimizer_steps": 1728
+          },
+          "ordinary": {
+            "new_optimizer_steps": 1728
+          }
+        },
+        "adoptions": {
+          "paired": {
+            "inc": 1,
+            "draft": 5
+          },
+          "ordinary": {
+            "inc": 2,
+            "draft": 3,
+            "parent": 1
+          }
+        },
+        "frequency": {
+          "all": {
+            "wanted": 189,
+            "matched": 189,
+            "clipped": 0
+          }
+        },
+        "forecast": {
+          "all_natural_sites": {
+            "n": 2401,
+            "risk_events": 508,
+            "risk_pred_sum": 579.2124298071112,
+            "risk_brier_sum": 337.5736671517089,
+            "rescue_events": 141,
+            "rescue_pred_sum": 163.22924227121945,
+            "rescue_brier_sum": 137.0146104371123,
+            "harm_events": 144,
+            "harm_pred_sum": 112.77759941320357,
+            "harm_brier_sum": 133.50814582379203
+          }
+        },
+        "ceilings": {
+          "all": {
+            "roots": 288,
+            "legal_sites": 2401,
+            "any_legal": 284,
+            "can_rescue": 67,
+            "roots_model_move_would_work_at_some_time": 56,
+            "sites_can_rescue": 217,
+            "sites_head_action_rescues": 141
+          }
+        },
+        "performance": {
+          "parent": {
+            "n": 288,
+            "both": 99,
+            "timely": 191,
+            "intact": 129
+          },
+          "served": {
+            "n": 288,
+            "both": 98,
+            "timely": 192,
+            "intact": 138
+          },
+          "draft": {
+            "n": 288,
+            "both": 98,
+            "timely": 192,
+            "intact": 138
+          },
+          "half_served": {
+            "n": 288,
+            "both": 104,
+            "timely": 193,
+            "intact": 136
+          },
+          "half_draft": {
+            "n": 288,
+            "both": 104,
+            "timely": 193,
+            "intact": 136
+          },
+          "warm": {
+            "n": 288,
+            "both": 86,
+            "timely": 187,
+            "intact": 117
+          },
+          "no_wait": {
+            "n": 288,
+            "both": 97,
+            "timely": 191,
+            "intact": 138
+          },
+          "ordinary": {
+            "n": 288,
+            "both": 95,
+            "timely": 186,
+            "intact": 129
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "both": 95,
+            "timely": 186,
+            "intact": 129
+          },
+          "yoke_smart": {
+            "n": 288,
+            "both": 98,
+            "timely": 192,
+            "intact": 138
+          },
+          "yoke_random": {
+            "n": 288,
+            "both": 96,
+            "timely": 190,
+            "intact": 132
+          }
+        },
+        "outcomes": {
+          "served": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 9,
+            "trade": 4,
+            "same": 256,
+            "both_gained": 6,
+            "both_lost": 7,
+            "recoverable_roots": 67,
+            "missed_without_acting": 11,
+            "actions": 189,
+            "acted_step_sum": 1022,
+            "acted_unchanged": 157,
+            "harmed_any": 13,
+            "acted_no_possible_rescue_in_episode": 133,
+            "at_rescuable_time": 32,
+            "at_rescuable_goal": 24,
+            "declared_goal_rescued": 17,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 130,
+            "missed_move_or_goal_at_right_time": 15,
+            "early_only_miss": 10,
+            "between_rescuable_times_miss": 3,
+            "late_only_miss": 11
+          },
+          "draft": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 9,
+            "trade": 4,
+            "same": 256,
+            "both_gained": 6,
+            "both_lost": 7,
+            "recoverable_roots": 67,
+            "missed_without_acting": 11,
+            "actions": 189,
+            "acted_step_sum": 1022,
+            "acted_unchanged": 157,
+            "harmed_any": 13,
+            "acted_no_possible_rescue_in_episode": 133,
+            "at_rescuable_time": 32,
+            "at_rescuable_goal": 24,
+            "declared_goal_rescued": 17,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 130,
+            "missed_move_or_goal_at_right_time": 15,
+            "early_only_miss": 10,
+            "between_rescuable_times_miss": 3,
+            "late_only_miss": 11
+          },
+          "half_served": {
+            "n": 288,
+            "strict_gain": 20,
+            "strict_loss": 11,
+            "trade": 3,
+            "same": 254,
+            "both_gained": 6,
+            "both_lost": 1,
+            "recoverable_roots": 67,
+            "actions": 207,
+            "acted_step_sum": 1153,
+            "acted_unchanged": 173,
+            "harmed_any": 14,
+            "acted_no_possible_rescue_in_episode": 151,
+            "at_rescuable_time": 23,
+            "at_rescuable_goal": 17,
+            "declared_goal_rescued": 16,
+            "other_strict_gain": 4,
+            "chosen_goal_not_actually_at_risk": 134,
+            "missed_without_acting": 11,
+            "late_only_miss": 13,
+            "early_only_miss": 17,
+            "missed_move_or_goal_at_right_time": 7,
+            "between_rescuable_times_miss": 3
+          },
+          "half_draft": {
+            "n": 288,
+            "strict_gain": 20,
+            "strict_loss": 11,
+            "trade": 3,
+            "same": 254,
+            "both_gained": 6,
+            "both_lost": 1,
+            "recoverable_roots": 67,
+            "actions": 207,
+            "acted_step_sum": 1153,
+            "acted_unchanged": 173,
+            "harmed_any": 14,
+            "acted_no_possible_rescue_in_episode": 151,
+            "at_rescuable_time": 23,
+            "at_rescuable_goal": 17,
+            "declared_goal_rescued": 16,
+            "other_strict_gain": 4,
+            "chosen_goal_not_actually_at_risk": 134,
+            "missed_without_acting": 11,
+            "late_only_miss": 13,
+            "early_only_miss": 17,
+            "missed_move_or_goal_at_right_time": 7,
+            "between_rescuable_times_miss": 3
+          },
+          "warm": {
+            "n": 288,
+            "strict_gain": 15,
+            "strict_loss": 31,
+            "trade": 3,
+            "same": 239,
+            "both_gained": 2,
+            "both_lost": 15,
+            "recoverable_roots": 67,
+            "actions": 281,
+            "acted_step_sum": 1067,
+            "acted_unchanged": 232,
+            "harmed_any": 34,
+            "acted_no_possible_rescue_in_episode": 214,
+            "at_rescuable_time": 28,
+            "at_rescuable_goal": 18,
+            "declared_goal_rescued": 8,
+            "other_strict_gain": 7,
+            "chosen_goal_not_actually_at_risk": 190,
+            "missed_move_or_goal_at_right_time": 20,
+            "early_only_miss": 32,
+            "late_only_miss": 3,
+            "between_rescuable_times_miss": 4,
+            "missed_without_acting": 0
+          },
+          "no_wait": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 10,
+            "trade": 5,
+            "same": 254,
+            "both_gained": 6,
+            "both_lost": 8,
+            "recoverable_roots": 67,
+            "missed_without_acting": 3,
+            "actions": 207,
+            "acted_step_sum": 1028,
+            "acted_unchanged": 173,
+            "harmed_any": 15,
+            "acted_no_possible_rescue_in_episode": 143,
+            "at_rescuable_time": 32,
+            "at_rescuable_goal": 26,
+            "declared_goal_rescued": 17,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 131,
+            "missed_move_or_goal_at_right_time": 15,
+            "early_only_miss": 16,
+            "late_only_miss": 13,
+            "between_rescuable_times_miss": 3
+          },
+          "ordinary": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 22,
+            "trade": 6,
+            "same": 243,
+            "both_gained": 5,
+            "both_lost": 9,
+            "recoverable_roots": 67,
+            "actions": 277,
+            "acted_step_sum": 879,
+            "acted_unchanged": 232,
+            "harmed_any": 28,
+            "acted_no_possible_rescue_in_episode": 210,
+            "at_rescuable_time": 27,
+            "early_only_miss": 33,
+            "missed_move_or_goal_at_right_time": 10,
+            "late_only_miss": 3,
+            "missed_without_acting": 0,
+            "between_rescuable_times_miss": 4
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 22,
+            "trade": 6,
+            "same": 243,
+            "both_gained": 5,
+            "both_lost": 9,
+            "recoverable_roots": 67,
+            "actions": 277,
+            "acted_step_sum": 879,
+            "acted_unchanged": 232,
+            "harmed_any": 28,
+            "acted_no_possible_rescue_in_episode": 210,
+            "at_rescuable_time": 27,
+            "early_only_miss": 33,
+            "missed_move_or_goal_at_right_time": 10,
+            "late_only_miss": 3,
+            "missed_without_acting": 0,
+            "between_rescuable_times_miss": 4
+          },
+          "yoke_smart": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 9,
+            "trade": 4,
+            "same": 256,
+            "both_gained": 6,
+            "both_lost": 7,
+            "recoverable_roots": 67,
+            "missed_without_acting": 11,
+            "actions": 189,
+            "acted_step_sum": 1022,
+            "acted_unchanged": 157,
+            "harmed_any": 13,
+            "acted_no_possible_rescue_in_episode": 133,
+            "at_rescuable_time": 32,
+            "at_rescuable_goal": 24,
+            "declared_goal_rescued": 17,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 130,
+            "missed_move_or_goal_at_right_time": 15,
+            "early_only_miss": 10,
+            "between_rescuable_times_miss": 3,
+            "late_only_miss": 11
+          },
+          "yoke_random": {
+            "n": 288,
+            "strict_gain": 13,
+            "strict_loss": 11,
+            "trade": 3,
+            "same": 261,
+            "both_gained": 4,
+            "both_lost": 7,
+            "recoverable_roots": 67,
+            "actions": 189,
+            "acted_step_sum": 1022,
+            "acted_unchanged": 162,
+            "harmed_any": 14,
+            "acted_no_possible_rescue_in_episode": 143,
+            "at_rescuable_time": 21,
+            "at_rescuable_goal": 17,
+            "declared_goal_rescued": 12,
+            "other_strict_gain": 1,
+            "chosen_goal_not_actually_at_risk": 135,
+            "missed_move_or_goal_at_right_time": 9,
+            "early_only_miss": 16,
+            "missed_without_acting": 21,
+            "between_rescuable_times_miss": 7,
+            "late_only_miss": 2
+          }
+        },
+        "paired": {
+          "yoke_random->yoke_smart": {
+            "n": 288,
+            "strict_gain": 18,
+            "strict_loss": 10,
+            "trade": 5,
+            "same": 255,
+            "both_gained": 9,
+            "both_lost": 7
+          },
+          "ordinary->served": {
+            "n": 288,
+            "strict_gain": 31,
+            "strict_loss": 16,
+            "trade": 7,
+            "same": 234,
+            "both_gained": 12,
+            "both_lost": 9
+          },
+          "warm->draft": {
+            "n": 288,
+            "strict_gain": 40,
+            "strict_loss": 15,
+            "trade": 6,
+            "same": 227,
+            "both_gained": 20,
+            "both_lost": 8
+          },
+          "no_wait->draft": {
+            "n": 288,
+            "strict_gain": 6,
+            "strict_loss": 5,
+            "trade": 4,
+            "same": 273,
+            "both_gained": 2,
+            "both_lost": 1
+          },
+          "half_draft->draft": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 18,
+            "trade": 7,
+            "same": 244,
+            "both_gained": 4,
+            "both_lost": 10
+          },
+          "half_served->served": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 18,
+            "trade": 7,
+            "same": 244,
+            "both_gained": 4,
+            "both_lost": 10
+          },
+          "parent->served": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 9,
+            "trade": 4,
+            "same": 256,
+            "both_gained": 6,
+            "both_lost": 7
+          }
+        },
+        "retrospective_uniform_time": {
+          "draft": {
+            "changed_roots": 189,
+            "uniform_expected_rescues": 18.696176046176042,
+            "model_actual_rescues": 17,
+            "uniform_expected_harm": 10.299386724386723,
+            "model_actual_harm": 13
+          }
+        },
+        "charges": {
+          "paired": {
+            "episodes": 8766,
+            "steps": 114227
+          },
+          "ordinary": {
+            "episodes": 8766,
+            "steps": 113576
+          }
+        },
+        "verified": {
+          "stored": {
+            "events": 37991,
+            "paths": 27615,
+            "steps": 358781,
+            "held_forecasts": 8454,
+            "unique_ordinary": 7902,
+            "native_held_roots": 288,
+            "warm_sites": 23
+          }
+        }
+      },
+      "whole": [
+        {
+          "seq": 4101,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "paired",
+          "old": null,
+          "draft": "p4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 4102,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -5
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 8300,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "paired",
+          "old": null,
+          "draft": "p8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 4
+          },
+          "winner": "draft",
+          "served": "p8"
+        },
+        {
+          "seq": 8301,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 12473,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "paired",
+          "old": "p8",
+          "draft": "p12",
+          "gains": {
+            "inc": 0,
+            "parent": -3,
+            "draft": 4
+          },
+          "winner": "draft",
+          "served": "p12"
+        },
+        {
+          "seq": 12474,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o12",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 1
+          },
+          "winner": "draft",
+          "served": "o12"
+        },
+        {
+          "seq": 16535,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "paired",
+          "old": "p12",
+          "draft": "p16",
+          "gains": {
+            "inc": 0,
+            "parent": 1,
+            "draft": 3
+          },
+          "winner": "draft",
+          "served": "p16"
+        },
+        {
+          "seq": 16536,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "ordinary",
+          "old": "o12",
+          "draft": "o16",
+          "gains": {
+            "inc": 0,
+            "parent": 4,
+            "draft": 0
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 20831,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "paired",
+          "old": "p16",
+          "draft": "p20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 3
+          },
+          "winner": "draft",
+          "served": "p20"
+        },
+        {
+          "seq": 20832,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 2
+          },
+          "winner": "draft",
+          "served": "o20"
+        },
+        {
+          "seq": 24947,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "paired",
+          "old": "p20",
+          "draft": "p24",
+          "gains": {
+            "inc": 0,
+            "parent": -2,
+            "draft": 1
+          },
+          "winner": "draft",
+          "served": "p24"
+        },
+        {
+          "seq": 24948,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "ordinary",
+          "old": "o20",
+          "draft": "o24",
+          "gains": {
+            "inc": 0,
+            "parent": 1,
+            "draft": 2
+          },
+          "winner": "draft",
+          "served": "o24"
+        }
+      ],
+      "examples": {
+        "served_rescued": {
+          "source": 5,
+          "root": 61220000,
+          "t": 1,
+          "wanted": 2,
+          "from_action": 2,
+          "to_action": 0,
+          "native": 0,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            2,
+            0,
+            1
+          ],
+          "forecast": {
+            "b": 0,
+            "g": 2,
+            "adv": 0.19117052853107452,
+            "wait": 0.09510712325572968,
+            "now": 0.2862776517868042,
+            "risk": 0.916682243347168,
+            "rescue": 0.3313335180282593,
+            "harm": 0.045055877417325974
+          },
+          "free_times": [
+            1,
+            2,
+            4
+          ]
+        },
+        "draft_rescued": {
+          "source": 5,
+          "root": 61220000,
+          "t": 1,
+          "wanted": 2,
+          "from_action": 2,
+          "to_action": 0,
+          "native": 0,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            2,
+            0,
+            1
+          ],
+          "forecast": {
+            "b": 0,
+            "g": 2,
+            "adv": 0.19117052853107452,
+            "wait": 0.09510712325572968,
+            "now": 0.2862776517868042,
+            "risk": 0.916682243347168,
+            "rescue": 0.3313335180282593,
+            "harm": 0.045055877417325974
+          },
+          "free_times": [
+            1,
+            2,
+            4
+          ]
+        },
+        "served_harm": {
+          "source": 5,
+          "root": 61220005,
+          "t": 4,
+          "wanted": 2,
+          "from_action": 3,
+          "to_action": 0,
+          "native": 3,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "forecast": {
+            "b": 0,
+            "g": 2,
+            "adv": 0.20341986790299416,
+            "wait": 0.020052697509527206,
+            "now": 0.22347256541252136,
+            "risk": 0.6570857763290405,
+            "rescue": 0.4034162759780884,
+            "harm": 0.17994371056556702
+          },
+          "free_times": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "source": 6,
+      "world": "ordinary",
+      "parent": {
+        "decision": "draft",
+        "anchor": "incumbent",
+        "inst": "prior",
+        "base": "context@8",
+        "weight_hash": "727a2cbf8e3f22f2878e74da7162406196ade0ea26a02d930031bc7d17742fc6"
+      },
+      "models": {
+        "served": "p20",
+        "draft": "p24",
+        "half_served": null,
+        "half_draft": "p12",
+        "warm": "p0",
+        "no_wait": "p24",
+        "ordinary": null,
+        "ordinary_draft": "o24"
+      },
+      "parameters": [
+        7173,
+        4772
+      ],
+      "stats": {
+        "phases": {
+          "practice": {
+            "episodes": 7650,
+            "steps": 100649
+          },
+          "ordinary": {
+            "episodes": 7650,
+            "steps": 101376
+          },
+          "whole": {
+            "episodes": 1440,
+            "steps": 19028
+          },
+          "held": {
+            "episodes": 3168,
+            "steps": 42095
+          },
+          "diagnostic": {
+            "episodes": 7053,
+            "steps": 94115
+          }
+        },
+        "trial_cost": {
+          "all_alternatives": {
+            "n": 7074,
+            "strict_gain": 505,
+            "strict_loss": 1079,
+            "trade": 140,
+            "same": 5350,
+            "both_gained": 109,
+            "both_lost": 736
+          }
+        },
+        "label": {
+          "all": {
+            "practice_roots": 288,
+            "opportunities": 2358,
+            "continue_labels": 2358
+          }
+        },
+        "fit": {
+          "paired": {
+            "new_optimizer_steps": 1728
+          },
+          "ordinary": {
+            "new_optimizer_steps": 1728
+          }
+        },
+        "adoptions": {
+          "paired": {
+            "inc": 3,
+            "draft": 2,
+            "parent": 1
+          },
+          "ordinary": {
+            "inc": 6
+          }
+        },
+        "frequency": {
+          "all": {
+            "wanted": 232,
+            "matched": 232,
+            "clipped": 0
+          }
+        },
+        "forecast": {
+          "all_natural_sites": {
+            "n": 2351,
+            "risk_events": 533,
+            "risk_pred_sum": 774.3766379124136,
+            "risk_brier_sum": 382.8996351845245,
+            "rescue_events": 151,
+            "rescue_pred_sum": 268.3182969115774,
+            "rescue_brier_sum": 142.87077194082372,
+            "harm_events": 262,
+            "harm_pred_sum": 190.7388175618989,
+            "harm_brier_sum": 215.52275973893177
+          }
+        },
+        "ceilings": {
+          "all": {
+            "roots": 288,
+            "legal_sites": 2351,
+            "any_legal": 285,
+            "can_rescue": 75,
+            "roots_model_move_would_work_at_some_time": 69,
+            "sites_can_rescue": 256,
+            "sites_head_action_rescues": 151
+          }
+        },
+        "performance": {
+          "parent": {
+            "n": 288,
+            "both": 109,
+            "timely": 145,
+            "intact": 200
+          },
+          "served": {
+            "n": 288,
+            "both": 106,
+            "timely": 140,
+            "intact": 209
+          },
+          "draft": {
+            "n": 288,
+            "both": 95,
+            "timely": 135,
+            "intact": 200
+          },
+          "half_served": {
+            "n": 288,
+            "both": 109,
+            "timely": 145,
+            "intact": 200
+          },
+          "half_draft": {
+            "n": 288,
+            "both": 104,
+            "timely": 146,
+            "intact": 198
+          },
+          "warm": {
+            "n": 288,
+            "both": 76,
+            "timely": 117,
+            "intact": 181
+          },
+          "no_wait": {
+            "n": 288,
+            "both": 91,
+            "timely": 133,
+            "intact": 187
+          },
+          "ordinary": {
+            "n": 288,
+            "both": 109,
+            "timely": 145,
+            "intact": 200
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "both": 94,
+            "timely": 147,
+            "intact": 176
+          },
+          "yoke_smart": {
+            "n": 288,
+            "both": 95,
+            "timely": 135,
+            "intact": 200
+          },
+          "yoke_random": {
+            "n": 288,
+            "both": 95,
+            "timely": 140,
+            "intact": 187
+          }
+        },
+        "outcomes": {
+          "served": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 13,
+            "trade": 1,
+            "same": 257,
+            "both_gained": 3,
+            "both_lost": 6,
+            "recoverable_roots": 75,
+            "actions": 180,
+            "acted_step_sum": 1090,
+            "acted_unchanged": 149,
+            "harmed_any": 14,
+            "acted_no_possible_rescue_in_episode": 114,
+            "at_rescuable_time": 27,
+            "at_rescuable_goal": 21,
+            "declared_goal_rescued": 14,
+            "other_strict_gain": 3,
+            "chosen_goal_not_actually_at_risk": 120,
+            "missed_move_or_goal_at_right_time": 13,
+            "missed_without_acting": 9,
+            "late_only_miss": 17,
+            "early_only_miss": 21,
+            "between_rescuable_times_miss": 1
+          },
+          "draft": {
+            "n": 288,
+            "strict_gain": 22,
+            "strict_loss": 30,
+            "trade": 2,
+            "same": 234,
+            "both_gained": 4,
+            "both_lost": 18,
+            "recoverable_roots": 75,
+            "actions": 232,
+            "acted_step_sum": 1136,
+            "acted_unchanged": 178,
+            "harmed_any": 32,
+            "acted_no_possible_rescue_in_episode": 160,
+            "at_rescuable_time": 28,
+            "at_rescuable_goal": 23,
+            "declared_goal_rescued": 20,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 151,
+            "late_only_miss": 14,
+            "missed_without_acting": 3,
+            "early_only_miss": 26,
+            "missed_move_or_goal_at_right_time": 8,
+            "between_rescuable_times_miss": 4
+          },
+          "half_served": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0,
+            "recoverable_roots": 75,
+            "missed_without_acting": 75
+          },
+          "half_draft": {
+            "n": 288,
+            "strict_gain": 13,
+            "strict_loss": 13,
+            "trade": 2,
+            "same": 260,
+            "both_gained": 1,
+            "both_lost": 6,
+            "recoverable_roots": 75,
+            "missed_without_acting": 13,
+            "actions": 171,
+            "acted_step_sum": 1160,
+            "acted_unchanged": 143,
+            "harmed_any": 15,
+            "acted_no_possible_rescue_in_episode": 109,
+            "at_rescuable_time": 20,
+            "at_rescuable_goal": 18,
+            "declared_goal_rescued": 13,
+            "other_strict_gain": 0,
+            "chosen_goal_not_actually_at_risk": 114,
+            "late_only_miss": 23,
+            "missed_move_or_goal_at_right_time": 7,
+            "early_only_miss": 14,
+            "between_rescuable_times_miss": 5
+          },
+          "warm": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 63,
+            "trade": 2,
+            "same": 204,
+            "both_gained": 11,
+            "both_lost": 44,
+            "recoverable_roots": 75,
+            "actions": 284,
+            "acted_step_sum": 858,
+            "acted_unchanged": 200,
+            "harmed_any": 65,
+            "acted_no_possible_rescue_in_episode": 209,
+            "at_rescuable_time": 35,
+            "at_rescuable_goal": 21,
+            "declared_goal_rescued": 12,
+            "other_strict_gain": 7,
+            "chosen_goal_not_actually_at_risk": 183,
+            "missed_move_or_goal_at_right_time": 23,
+            "early_only_miss": 39,
+            "missed_without_acting": 0,
+            "between_rescuable_times_miss": 1
+          },
+          "no_wait": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 41,
+            "trade": 4,
+            "same": 226,
+            "both_gained": 6,
+            "both_lost": 24,
+            "recoverable_roots": 75,
+            "actions": 262,
+            "acted_step_sum": 985,
+            "acted_unchanged": 200,
+            "harmed_any": 45,
+            "acted_no_possible_rescue_in_episode": 187,
+            "at_rescuable_time": 30,
+            "at_rescuable_goal": 22,
+            "declared_goal_rescued": 16,
+            "other_strict_gain": 1,
+            "chosen_goal_not_actually_at_risk": 167,
+            "late_only_miss": 6,
+            "missed_without_acting": 0,
+            "early_only_miss": 37,
+            "missed_move_or_goal_at_right_time": 14,
+            "between_rescuable_times_miss": 2
+          },
+          "ordinary": {
+            "n": 288,
+            "strict_gain": 0,
+            "strict_loss": 0,
+            "trade": 0,
+            "same": 288,
+            "both_gained": 0,
+            "both_lost": 0,
+            "recoverable_roots": 75,
+            "missed_without_acting": 75
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "strict_gain": 20,
+            "strict_loss": 40,
+            "trade": 5,
+            "same": 223,
+            "both_gained": 9,
+            "both_lost": 24,
+            "recoverable_roots": 75,
+            "actions": 284,
+            "acted_step_sum": 851,
+            "acted_unchanged": 219,
+            "harmed_any": 45,
+            "acted_no_possible_rescue_in_episode": 209,
+            "at_rescuable_time": 35,
+            "early_only_miss": 39,
+            "missed_move_or_goal_at_right_time": 15,
+            "missed_without_acting": 0,
+            "late_only_miss": 1
+          },
+          "yoke_smart": {
+            "n": 288,
+            "strict_gain": 22,
+            "strict_loss": 30,
+            "trade": 2,
+            "same": 234,
+            "both_gained": 4,
+            "both_lost": 18,
+            "recoverable_roots": 75,
+            "actions": 232,
+            "acted_step_sum": 1136,
+            "acted_unchanged": 178,
+            "harmed_any": 32,
+            "acted_no_possible_rescue_in_episode": 160,
+            "at_rescuable_time": 28,
+            "at_rescuable_goal": 23,
+            "declared_goal_rescued": 20,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 151,
+            "late_only_miss": 14,
+            "missed_without_acting": 3,
+            "early_only_miss": 26,
+            "missed_move_or_goal_at_right_time": 8,
+            "between_rescuable_times_miss": 4
+          },
+          "yoke_random": {
+            "n": 288,
+            "strict_gain": 15,
+            "strict_loss": 31,
+            "trade": 5,
+            "same": 237,
+            "both_gained": 5,
+            "both_lost": 19,
+            "recoverable_roots": 75,
+            "actions": 232,
+            "acted_step_sum": 1136,
+            "acted_unchanged": 181,
+            "harmed_any": 36,
+            "acted_no_possible_rescue_in_episode": 177,
+            "at_rescuable_time": 25,
+            "at_rescuable_goal": 20,
+            "declared_goal_rescued": 13,
+            "other_strict_gain": 2,
+            "chosen_goal_not_actually_at_risk": 162,
+            "missed_move_or_goal_at_right_time": 12,
+            "missed_without_acting": 20,
+            "early_only_miss": 25,
+            "late_only_miss": 2,
+            "between_rescuable_times_miss": 3
+          }
+        },
+        "retrospective_uniform_time": {
+          "draft": {
+            "changed_roots": 232,
+            "uniform_expected_rescues": 23.204617604617603,
+            "model_actual_rescues": 20,
+            "uniform_expected_harm": 23.47431457431458,
+            "model_actual_harm": 32
+          }
+        },
+        "paired": {
+          "yoke_random->yoke_smart": {
+            "n": 288,
+            "strict_gain": 26,
+            "strict_loss": 19,
+            "trade": 6,
+            "same": 237,
+            "both_gained": 8,
+            "both_lost": 8
+          },
+          "ordinary->served": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 13,
+            "trade": 1,
+            "same": 257,
+            "both_gained": 3,
+            "both_lost": 6
+          },
+          "warm->draft": {
+            "n": 288,
+            "strict_gain": 53,
+            "strict_loss": 17,
+            "trade": 6,
+            "same": 212,
+            "both_gained": 31,
+            "both_lost": 12
+          },
+          "no_wait->draft": {
+            "n": 288,
+            "strict_gain": 24,
+            "strict_loss": 9,
+            "trade": 2,
+            "same": 253,
+            "both_gained": 7,
+            "both_lost": 3
+          },
+          "half_draft->draft": {
+            "n": 288,
+            "strict_gain": 19,
+            "strict_loss": 25,
+            "trade": 4,
+            "same": 240,
+            "both_gained": 5,
+            "both_lost": 14
+          },
+          "half_served->served": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 13,
+            "trade": 1,
+            "same": 257,
+            "both_gained": 3,
+            "both_lost": 6
+          },
+          "parent->served": {
+            "n": 288,
+            "strict_gain": 17,
+            "strict_loss": 13,
+            "trade": 1,
+            "same": 257,
+            "both_gained": 3,
+            "both_lost": 6
+          }
+        },
+        "charges": {
+          "paired": {
+            "episodes": 8514,
+            "steps": 112067
+          },
+          "ordinary": {
+            "episodes": 8514,
+            "steps": 112786
+          }
+        },
+        "verified": {
+          "stored": {
+            "events": 36828,
+            "paths": 26961,
+            "steps": 357263,
+            "held_forecasts": 5964,
+            "unique_ordinary": 7650,
+            "native_held_roots": 288,
+            "warm_sites": 19
+          }
+        }
+      },
+      "whole": [
+        {
+          "seq": 4074,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "paired",
+          "old": null,
+          "draft": "p4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 4075,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 8025,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "paired",
+          "old": null,
+          "draft": "p8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 1
+          },
+          "winner": "draft",
+          "served": "p8"
+        },
+        {
+          "seq": 8026,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -5
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 12047,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "paired",
+          "old": "p8",
+          "draft": "p12",
+          "gains": {
+            "inc": 0,
+            "parent": 1,
+            "draft": 1
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 12048,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o12",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 16193,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "paired",
+          "old": null,
+          "draft": "p16",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 16194,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o16",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 20195,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "paired",
+          "old": null,
+          "draft": "p20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 3
+          },
+          "winner": "draft",
+          "served": "p20"
+        },
+        {
+          "seq": 20196,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -1
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 24269,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "paired",
+          "old": "p20",
+          "draft": "p24",
+          "gains": {
+            "inc": 0,
+            "parent": -2,
+            "draft": -2
+          },
+          "winner": "inc",
+          "served": "p20"
+        },
+        {
+          "seq": 24270,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o24",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": null
+        }
+      ],
+      "examples": {
+        "served_rescued": {
+          "source": 6,
+          "root": 61210003,
+          "t": 6,
+          "wanted": 2,
+          "from_action": 3,
+          "to_action": 0,
+          "native": 0,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "forecast": {
+            "b": 0,
+            "g": 2,
+            "adv": 0.08496621251106262,
+            "wait": 0.3428058326244354,
+            "now": 0.42777204513549805,
+            "risk": 0.843396008014679,
+            "rescue": 0.43868860602378845,
+            "harm": 0.010916550643742085
+          },
+          "free_times": [
+            6,
+            7,
+            8
+          ]
+        },
+        "draft_rescued": {
+          "source": 6,
+          "root": 61210003,
+          "t": 7,
+          "wanted": 2,
+          "from_action": 2,
+          "to_action": 0,
+          "native": 0,
+          "actual": 2,
+          "actual_at_same_time": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "forecast": {
+            "b": 0,
+            "g": 2,
+            "adv": 0.20322778820991516,
+            "wait": 0.25832507014274597,
+            "now": 0.46155285835266113,
+            "risk": 0.8267099857330322,
+            "rescue": 0.46699365973472595,
+            "harm": 0.005440793465822935
+          },
+          "free_times": [
+            6,
+            7,
+            8
+          ]
+        },
+        "served_harm": {
+          "source": 6,
+          "root": 61210010,
+          "t": 8,
+          "wanted": 2,
+          "from_action": 3,
+          "to_action": 2,
+          "native": 2,
+          "actual": 0,
+          "actual_at_same_time": [
+            2,
+            2,
+            0,
+            2
+          ],
+          "forecast": {
+            "b": 2,
+            "g": 2,
+            "adv": 0.09659606218338013,
+            "wait": 0.2602798640727997,
+            "now": 0.3568759262561798,
+            "risk": 0.5799054503440857,
+            "rescue": 0.36292925477027893,
+            "harm": 0.006053335033357143
+          },
+          "free_times": [
+            5,
+            8,
+            9,
+            11,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "source": 7,
+      "world": "thermal_change",
+      "parent": {
+        "decision": "current",
+        "anchor": "incumbent",
+        "inst": "calibrated"
+      },
+      "models": {
+        "served": "p24",
+        "draft": "p24",
+        "half_served": "p12",
+        "half_draft": "p12",
+        "warm": "p0",
+        "no_wait": "p24",
+        "ordinary": "o24",
+        "ordinary_draft": "o24"
+      },
+      "parameters": [
+        7173,
+        4772
+      ],
+      "stats": {
+        "phases": {
+          "practice": {
+            "episodes": 6702,
+            "steps": 88221
+          },
+          "ordinary": {
+            "episodes": 6702,
+            "steps": 87772
+          },
+          "whole": {
+            "episodes": 1440,
+            "steps": 18666
+          },
+          "held": {
+            "episodes": 3168,
+            "steps": 41558
+          },
+          "diagnostic": {
+            "episodes": 6207,
+            "steps": 81829
+          }
+        },
+        "trial_cost": {
+          "all_alternatives": {
+            "n": 6126,
+            "strict_gain": 340,
+            "strict_loss": 1030,
+            "trade": 85,
+            "same": 4671,
+            "both_gained": 100,
+            "both_lost": 583
+          }
+        },
+        "label": {
+          "all": {
+            "practice_roots": 288,
+            "opportunities": 2042,
+            "continue_labels": 2042
+          }
+        },
+        "fit": {
+          "paired": {
+            "new_optimizer_steps": 1728
+          },
+          "ordinary": {
+            "new_optimizer_steps": 1728
+          }
+        },
+        "adoptions": {
+          "paired": {
+            "inc": 3,
+            "draft": 2,
+            "parent": 1
+          },
+          "ordinary": {
+            "inc": 3,
+            "draft": 2,
+            "parent": 1
+          }
+        },
+        "frequency": {
+          "all": {
+            "wanted": 263,
+            "matched": 260,
+            "clipped": 3
+          }
+        },
+        "forecast": {
+          "all_natural_sites": {
+            "n": 2069,
+            "risk_events": 588,
+            "risk_pred_sum": 691.9556030782442,
+            "risk_brier_sum": 376.4123183478345,
+            "rescue_events": 200,
+            "rescue_pred_sum": 311.1701348114655,
+            "rescue_brier_sum": 198.8175662109438,
+            "harm_events": 149,
+            "harm_pred_sum": 100.51751197101375,
+            "harm_brier_sum": 128.45720375804189
+          }
+        },
+        "ceilings": {
+          "all": {
+            "roots": 288,
+            "legal_sites": 2069,
+            "any_legal": 286,
+            "can_rescue": 93,
+            "roots_model_move_would_work_at_some_time": 70,
+            "sites_can_rescue": 316,
+            "sites_head_action_rescues": 200
+          }
+        },
+        "performance": {
+          "parent": {
+            "n": 288,
+            "both": 72,
+            "timely": 154,
+            "intact": 120
+          },
+          "served": {
+            "n": 288,
+            "both": 71,
+            "timely": 161,
+            "intact": 130
+          },
+          "draft": {
+            "n": 288,
+            "both": 71,
+            "timely": 161,
+            "intact": 130
+          },
+          "half_served": {
+            "n": 288,
+            "both": 71,
+            "timely": 162,
+            "intact": 126
+          },
+          "half_draft": {
+            "n": 288,
+            "both": 71,
+            "timely": 162,
+            "intact": 126
+          },
+          "warm": {
+            "n": 288,
+            "both": 60,
+            "timely": 124,
+            "intact": 125
+          },
+          "no_wait": {
+            "n": 288,
+            "both": 74,
+            "timely": 158,
+            "intact": 131
+          },
+          "ordinary": {
+            "n": 288,
+            "both": 72,
+            "timely": 146,
+            "intact": 133
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "both": 72,
+            "timely": 146,
+            "intact": 133
+          },
+          "yoke_smart": {
+            "n": 288,
+            "both": 71,
+            "timely": 161,
+            "intact": 130
+          },
+          "yoke_random": {
+            "n": 288,
+            "both": 76,
+            "timely": 160,
+            "intact": 132
+          }
+        },
+        "outcomes": {
+          "served": {
+            "n": 288,
+            "strict_gain": 30,
+            "strict_loss": 14,
+            "trade": 2,
+            "same": 242,
+            "both_gained": 5,
+            "both_lost": 6,
+            "recoverable_roots": 93,
+            "actions": 263,
+            "acted_step_sum": 1251,
+            "acted_unchanged": 217,
+            "harmed_any": 16,
+            "acted_no_possible_rescue_in_episode": 173,
+            "at_rescuable_time": 46,
+            "at_rescuable_goal": 35,
+            "declared_goal_rescued": 22,
+            "other_strict_gain": 8,
+            "chosen_goal_not_actually_at_risk": 162,
+            "missed_move_or_goal_at_right_time": 24,
+            "missed_without_acting": 3,
+            "late_only_miss": 9,
+            "early_only_miss": 31,
+            "between_rescuable_times_miss": 4
+          },
+          "draft": {
+            "n": 288,
+            "strict_gain": 30,
+            "strict_loss": 14,
+            "trade": 2,
+            "same": 242,
+            "both_gained": 5,
+            "both_lost": 6,
+            "recoverable_roots": 93,
+            "actions": 263,
+            "acted_step_sum": 1251,
+            "acted_unchanged": 217,
+            "harmed_any": 16,
+            "acted_no_possible_rescue_in_episode": 173,
+            "at_rescuable_time": 46,
+            "at_rescuable_goal": 35,
+            "declared_goal_rescued": 22,
+            "other_strict_gain": 8,
+            "chosen_goal_not_actually_at_risk": 162,
+            "missed_move_or_goal_at_right_time": 24,
+            "missed_without_acting": 3,
+            "late_only_miss": 9,
+            "early_only_miss": 31,
+            "between_rescuable_times_miss": 4
+          },
+          "half_served": {
+            "n": 288,
+            "strict_gain": 26,
+            "strict_loss": 12,
+            "trade": 2,
+            "same": 248,
+            "both_gained": 2,
+            "both_lost": 3,
+            "recoverable_roots": 93,
+            "missed_without_acting": 13,
+            "actions": 205,
+            "acted_step_sum": 1303,
+            "acted_unchanged": 165,
+            "harmed_any": 14,
+            "acted_no_possible_rescue_in_episode": 125,
+            "at_rescuable_time": 34,
+            "at_rescuable_goal": 27,
+            "declared_goal_rescued": 21,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 123,
+            "missed_move_or_goal_at_right_time": 13,
+            "between_rescuable_times_miss": 8,
+            "late_only_miss": 24,
+            "early_only_miss": 14
+          },
+          "half_draft": {
+            "n": 288,
+            "strict_gain": 26,
+            "strict_loss": 12,
+            "trade": 2,
+            "same": 248,
+            "both_gained": 2,
+            "both_lost": 3,
+            "recoverable_roots": 93,
+            "missed_without_acting": 13,
+            "actions": 205,
+            "acted_step_sum": 1303,
+            "acted_unchanged": 165,
+            "harmed_any": 14,
+            "acted_no_possible_rescue_in_episode": 125,
+            "at_rescuable_time": 34,
+            "at_rescuable_goal": 27,
+            "declared_goal_rescued": 21,
+            "other_strict_gain": 5,
+            "chosen_goal_not_actually_at_risk": 123,
+            "missed_move_or_goal_at_right_time": 13,
+            "between_rescuable_times_miss": 8,
+            "late_only_miss": 24,
+            "early_only_miss": 14
+          },
+          "warm": {
+            "n": 288,
+            "strict_gain": 21,
+            "strict_loss": 46,
+            "trade": 5,
+            "same": 216,
+            "both_gained": 6,
+            "both_lost": 18,
+            "recoverable_roots": 93,
+            "actions": 279,
+            "acted_step_sum": 1321,
+            "acted_unchanged": 207,
+            "harmed_any": 51,
+            "acted_no_possible_rescue_in_episode": 189,
+            "at_rescuable_time": 43,
+            "at_rescuable_goal": 23,
+            "declared_goal_rescued": 12,
+            "other_strict_gain": 9,
+            "chosen_goal_not_actually_at_risk": 156,
+            "late_only_miss": 9,
+            "missed_move_or_goal_at_right_time": 31,
+            "between_rescuable_times_miss": 6,
+            "missed_without_acting": 3,
+            "early_only_miss": 32
+          },
+          "no_wait": {
+            "n": 288,
+            "strict_gain": 32,
+            "strict_loss": 18,
+            "trade": 2,
+            "same": 236,
+            "both_gained": 9,
+            "both_lost": 7,
+            "recoverable_roots": 93,
+            "actions": 280,
+            "acted_step_sum": 1207,
+            "acted_unchanged": 228,
+            "harmed_any": 20,
+            "acted_no_possible_rescue_in_episode": 188,
+            "at_rescuable_time": 49,
+            "at_rescuable_goal": 32,
+            "declared_goal_rescued": 18,
+            "other_strict_gain": 14,
+            "chosen_goal_not_actually_at_risk": 172,
+            "missed_move_or_goal_at_right_time": 31,
+            "late_only_miss": 4,
+            "early_only_miss": 35,
+            "missed_without_acting": 1,
+            "between_rescuable_times_miss": 4
+          },
+          "ordinary": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 28,
+            "trade": 3,
+            "same": 224,
+            "both_gained": 10,
+            "both_lost": 10,
+            "recoverable_roots": 93,
+            "actions": 285,
+            "acted_step_sum": 1030,
+            "acted_unchanged": 221,
+            "harmed_any": 31,
+            "acted_no_possible_rescue_in_episode": 193,
+            "at_rescuable_time": 48,
+            "early_only_miss": 41,
+            "missed_move_or_goal_at_right_time": 15,
+            "late_only_miss": 2,
+            "missed_without_acting": 1,
+            "between_rescuable_times_miss": 1
+          },
+          "ordinary_draft": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 28,
+            "trade": 3,
+            "same": 224,
+            "both_gained": 10,
+            "both_lost": 10,
+            "recoverable_roots": 93,
+            "actions": 285,
+            "acted_step_sum": 1030,
+            "acted_unchanged": 221,
+            "harmed_any": 31,
+            "acted_no_possible_rescue_in_episode": 193,
+            "at_rescuable_time": 48,
+            "early_only_miss": 41,
+            "missed_move_or_goal_at_right_time": 15,
+            "late_only_miss": 2,
+            "missed_without_acting": 1,
+            "between_rescuable_times_miss": 1
+          },
+          "yoke_smart": {
+            "n": 288,
+            "strict_gain": 30,
+            "strict_loss": 14,
+            "trade": 2,
+            "same": 242,
+            "both_gained": 5,
+            "both_lost": 6,
+            "recoverable_roots": 93,
+            "actions": 260,
+            "acted_step_sum": 1230,
+            "acted_unchanged": 214,
+            "harmed_any": 16,
+            "acted_no_possible_rescue_in_episode": 170,
+            "at_rescuable_time": 46,
+            "at_rescuable_goal": 35,
+            "declared_goal_rescued": 22,
+            "other_strict_gain": 8,
+            "chosen_goal_not_actually_at_risk": 159,
+            "missed_move_or_goal_at_right_time": 24,
+            "missed_without_acting": 3,
+            "late_only_miss": 9,
+            "early_only_miss": 31,
+            "between_rescuable_times_miss": 4
+          },
+          "yoke_random": {
+            "n": 288,
+            "strict_gain": 33,
+            "strict_loss": 16,
+            "trade": 2,
+            "same": 237,
+            "both_gained": 10,
+            "both_lost": 6,
+            "recoverable_roots": 93,
+            "actions": 260,
+            "acted_step_sum": 1230,
+            "acted_unchanged": 209,
+            "harmed_any": 18,
+            "acted_no_possible_rescue_in_episode": 176,
+            "at_rescuable_time": 46,
+            "at_rescuable_goal": 32,
+            "declared_goal_rescued": 22,
+            "other_strict_gain": 11,
+            "chosen_goal_not_actually_at_risk": 163,
+            "early_only_miss": 27,
+            "missed_without_acting": 9,
+            "missed_move_or_goal_at_right_time": 24,
+            "late_only_miss": 8,
+            "between_rescuable_times_miss": 3
+          }
+        },
+        "retrospective_uniform_time": {
+          "draft": {
+            "changed_roots": 263,
+            "uniform_expected_rescues": 29.51547619047619,
+            "model_actual_rescues": 22,
+            "uniform_expected_harm": 14.90761183261183,
+            "model_actual_harm": 16
+          }
+        },
+        "paired": {
+          "yoke_random->yoke_smart": {
+            "n": 288,
+            "strict_gain": 16,
+            "strict_loss": 17,
+            "trade": 5,
+            "same": 250,
+            "both_gained": 4,
+            "both_lost": 9
+          },
+          "ordinary->served": {
+            "n": 288,
+            "strict_gain": 30,
+            "strict_loss": 18,
+            "trade": 6,
+            "same": 234,
+            "both_gained": 8,
+            "both_lost": 9
+          },
+          "warm->draft": {
+            "n": 288,
+            "strict_gain": 57,
+            "strict_loss": 15,
+            "trade": 7,
+            "same": 209,
+            "both_gained": 19,
+            "both_lost": 8
+          },
+          "no_wait->draft": {
+            "n": 288,
+            "strict_gain": 10,
+            "strict_loss": 8,
+            "trade": 1,
+            "same": 269,
+            "both_gained": 2,
+            "both_lost": 5
+          },
+          "half_draft->draft": {
+            "n": 288,
+            "strict_gain": 22,
+            "strict_loss": 20,
+            "trade": 3,
+            "same": 243,
+            "both_gained": 7,
+            "both_lost": 7
+          },
+          "half_served->served": {
+            "n": 288,
+            "strict_gain": 22,
+            "strict_loss": 20,
+            "trade": 3,
+            "same": 243,
+            "both_gained": 7,
+            "both_lost": 7
+          },
+          "parent->served": {
+            "n": 288,
+            "strict_gain": 30,
+            "strict_loss": 14,
+            "trade": 2,
+            "same": 242,
+            "both_gained": 5,
+            "both_lost": 6
+          }
+        },
+        "charges": {
+          "paired": {
+            "episodes": 7566,
+            "steps": 99411
+          },
+          "ordinary": {
+            "episodes": 7566,
+            "steps": 98981
+          }
+        },
+        "verified": {
+          "stored": {
+            "events": 33797,
+            "paths": 24219,
+            "steps": 318046,
+            "held_forecasts": 5315,
+            "unique_ordinary": 6702,
+            "native_held_roots": 288,
+            "warm_sites": 22
+          }
+        }
+      },
+      "whole": [
+        {
+          "seq": 3362,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "paired",
+          "old": null,
+          "draft": "p4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 3363,
+          "event": "inherit",
+          "cycle": 1,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o4",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 0
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 6823,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "paired",
+          "old": null,
+          "draft": "p8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -4
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 6824,
+          "event": "inherit",
+          "cycle": 2,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o8",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 1
+          },
+          "winner": "draft",
+          "served": "o8"
+        },
+        {
+          "seq": 10543,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "paired",
+          "old": null,
+          "draft": "p12",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 3
+          },
+          "winner": "draft",
+          "served": "p12"
+        },
+        {
+          "seq": 10544,
+          "event": "inherit",
+          "cycle": 3,
+          "arm": "ordinary",
+          "old": "o8",
+          "draft": "o12",
+          "gains": {
+            "inc": 0,
+            "parent": 2,
+            "draft": -2
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 14058,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "paired",
+          "old": "p12",
+          "draft": "p16",
+          "gains": {
+            "inc": 0,
+            "parent": 3,
+            "draft": 0
+          },
+          "winner": "parent",
+          "served": null
+        },
+        {
+          "seq": 14059,
+          "event": "inherit",
+          "cycle": 4,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o16",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -5
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 17715,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "paired",
+          "old": null,
+          "draft": "p20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -3
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 17716,
+          "event": "inherit",
+          "cycle": 5,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o20",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": -7
+          },
+          "winner": "inc",
+          "served": null
+        },
+        {
+          "seq": 21376,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "paired",
+          "old": null,
+          "draft": "p24",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 1
+          },
+          "winner": "draft",
+          "served": "p24"
+        },
+        {
+          "seq": 21377,
+          "event": "inherit",
+          "cycle": 6,
+          "arm": "ordinary",
+          "old": null,
+          "draft": "o24",
+          "gains": {
+            "inc": 0,
+            "parent": 0,
+            "draft": 1
+          },
+          "winner": "draft",
+          "served": "o24"
+        }
+      ],
+      "examples": {
+        "served_rescued": {
+          "source": 7,
+          "root": 61210002,
+          "t": 4,
+          "wanted": 1,
+          "from_action": 2,
+          "to_action": 3,
+          "native": 0,
+          "actual": 1,
+          "actual_at_same_time": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "forecast": {
+            "b": 3,
+            "g": 1,
+            "adv": 0.31467100977897644,
+            "wait": 0.31815478205680847,
+            "now": 0.6328257918357849,
+            "risk": 0.8738731741905212,
+            "rescue": 0.6743070483207703,
+            "harm": 0.04148126766085625
+          },
+          "free_times": [
+            4,
+            6,
+            7,
+            8
+          ]
+        },
+        "draft_rescued": {
+          "source": 7,
+          "root": 61210002,
+          "t": 4,
+          "wanted": 1,
+          "from_action": 2,
+          "to_action": 3,
+          "native": 0,
+          "actual": 1,
+          "actual_at_same_time": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "forecast": {
+            "b": 3,
+            "g": 1,
+            "adv": 0.31467100977897644,
+            "wait": 0.31815478205680847,
+            "now": 0.6328257918357849,
+            "risk": 0.8738731741905212,
+            "rescue": 0.6743070483207703,
+            "harm": 0.04148126766085625
+          },
+          "free_times": [
+            4,
+            6,
+            7,
+            8
+          ]
+        },
+        "served_harm": {
+          "source": 7,
+          "root": 61200010,
+          "t": 3,
+          "wanted": 1,
+          "from_action": 1,
+          "to_action": 0,
+          "native": 1,
+          "actual": 0,
+          "actual_at_same_time": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "forecast": {
+            "b": 0,
+            "g": 1,
+            "adv": 0.2503037452697754,
+            "wait": -0.07862431555986404,
+            "now": 0.2503037452697754,
+            "risk": 0.7290723323822021,
+            "rescue": 0.3434850573539734,
+            "harm": 0.09318132698535919
+          },
+          "free_times": [
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

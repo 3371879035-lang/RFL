@@ -1,0 +1,16 @@
+{
+  "version":"trajectory_credit_v244",
+  "seeds":[941,947,953,967,971,977,983,991],
+  "tasks":["delayed","rule_reversal","stochastic_reversal","nuisance_shift"],
+  "variants":["v235_age","v241_outcome","v243_mean","episode_step","episode_path"],
+  "episodes_per_run":128,"actual_episode_budget":20480,"actual_action_budget":25600,
+  "model":{"observation_dim":5,"actions":3,"outcomes":2,"distance_scale":4.0,"memory_time_constant":32.0,"prior_mass":0.1,"discount":0.95,"depth":4,"temperature":0.15,"exploration":0.15},
+  "adaptation":{"time_constants":[4.0,32.0,128.0],"error_time_constant":12.0,"eta":24.0},
+  "shared_strength":1.0,"reference_index":1,"workers":4,"torch_threads_per_worker":1,
+  "run_directory":"run1","parameter_updates":0,"wall_time_budget_seconds":900,
+  "retry_policy":"One fixed fresh comparison; retain first failure/partial, no automatic native retry or effect-driven tuning.",
+  "unit_scope":"Six new formula/chronology/equivalence tests with manual events; no old experiment rerun.",
+  "primary_question":"Does actual sequential prediction error credited to completed-episode prefixes improve multi-step history applicability?",
+  "controls":"episode_step matches termination timing and per-episode unit mass. The three single-step tasks must reduce to v243_mean without task-specific routing.",
+  "interpretation":"Retrospective prequential trajectory validation, not a forecast made before the episode or an expert-policy counterfactual evaluation."
+}

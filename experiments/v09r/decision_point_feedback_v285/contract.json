@@ -1,0 +1,78 @@
+{
+  "version": 285,
+  "seeds": [
+    28575100,
+    28575101,
+    28575102,
+    28575103,
+    28575104,
+    28575105,
+    28575106,
+    28575107,
+    28575108,
+    28575109,
+    28575110,
+    28575111,
+    28575112,
+    28575113,
+    28575114,
+    28575115,
+    28575116,
+    28575117,
+    28575118,
+    28575119,
+    28575120,
+    28575121,
+    28575122,
+    28575123
+  ],
+  "workers": 8,
+  "arms": [
+    "opening_directed",
+    "all_uniform",
+    "all_directed_pooled",
+    "all_directed"
+  ],
+  "regions": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "ordinary": 8,
+  "early": 4,
+  "early_diagnostic": 2,
+  "practice": 4,
+  "prospective": 2,
+  "panel": 8,
+  "held_regions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "held_each": 8,
+  "held_rounds": [
+    0,
+    4,
+    8,
+    12
+  ],
+  "step_landmarks": [
+    400,
+    800,
+    1200,
+    1500
+  ],
+  "maximum_steps": 580608,
+  "parameter_updates": 0,
+  "goal": "Learn where to test a different action from real reached decisions, distinguish source feedback and hypotheses, and physically retain the complete compiled policy only after fresh start-to-finish pairs.",
+  "budget_note": "Every additional trial is a real restart from the episode beginning (including reproduction of the original prefix). The full panel physically runs both policies when they differ; equal opportunity caps, not matched actual paid steps. The opening ablation allows positions 0 and 1; uniform and directed late arms share all actual reached sites and alternatives. The pooled-directed arm lacks the learned context partition only. No prior run reruns."
+}

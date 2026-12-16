@@ -1,0 +1,57 @@
+{
+  "version": "V252",
+  "date_user_timezone": "2026-11-27",
+  "question": "Does proposing a real trial via possible decision regret, instead of the static V250 alternative, improve task success when both sides subsequently learn?",
+  "worlds": [
+    "single",
+    "either",
+    "joint",
+    "null_noise",
+    "parity"
+  ],
+  "n_per_family": 192,
+  "fresh_seed_formula": "25240001 + 10000*family_index + index [0,191]",
+  "replicas": 8,
+  "horizon": 32,
+  "prefix": "16 common real history + 7 actual ordinary, 1 practice decision + 32 normally learning menus; no prefix fail implies g only",
+  "workloads": [
+    "uniform (unchanged primary)",
+    "repeat (1/2 independent public common pair + 1/2 uniform; paired secondary, not pooled)"
+  ],
+  "selectors": [
+    "old: best V250 q-adjusted static32 alternative",
+    "relevant: best I/Rho^2 alternative",
+    "balanced: first shuffled half-fraction plan !=g",
+    "cost: randomly chosen alternative at the exact rounded immediate posterior mean of relevant, using common tie draw",
+    "blind: relevant alternative under uniform menus; same correctly informed continuation evaluator"
+  ],
+  "policies": [
+    "ordinary",
+    "old_static8",
+    "old_static32",
+    "direct_relevant",
+    "force_old",
+    "force_relevant",
+    "force_balanced",
+    "force_cost",
+    "force_blind",
+    "route_old",
+    "route_relevant",
+    "route_balanced",
+    "route_cost",
+    "route_blind"
+  ],
+  "comparison": "First: force_relevant vs force_old, force_balanced, force_cost measures proposer. Second: route_relevant vs route_old, route_balanced, route_cost, ordinary and old_static8 measures task effect. direct_relevant no future sampling is a named low-compute alternative. Repeat vs blind tests the public context; no retaining a successful family only.",
+  "timing": "Lock decisions before any external fork outcome. Future continuation common draws for compared candidates, 2 independent batches of 256 latent worlds on each workload; chance ties default to ordinary. Full roots actually executed if nominated even if the scheduled policy declines. No freeze runs, no hidden effects in policy.",
+  "numeric": "rank merit and means to 12 decimals; proposal merit ties higher mean then same scalar uniform over sorted peer actions. Zero-information all tied choose by mean. No effectiveness threshold.",
+  "metrics": "Actual 1+32 paid success counts and rates, 1 and 32 separately. Paired difference 95% descriptive intervals world-stratified 6000 draws; unit=world, not two workloads/8 copies/episodes. Candidate changes, symmetry equivalence, exact cost match, relevant-vs-blind, selected probe rates, downstream consequence changes and local repair hit/MAE secondary. Report per family and both workloads. Negative + null results retained; not a confirmatory PASS.",
+  "legacy": "Frozen V235, short4 and V249 complete normal actions on first 24 seeds per family and replica0 for both workloads. Only compare same 120 worlds and replica0.",
+  "resources": {
+    "workers": 6,
+    "threads": 1,
+    "max_core_real_episodes": 2809920,
+    "max_legacy_real_episodes": 40320,
+    "gradient_updates": 0
+  },
+  "rule": "Do not displace ordinary default for an improvement over only the forced old proposal or an exploratory secondary slice; report both old and ordinary, plus cheap static8. No tuning using V252 outcomes."
+}

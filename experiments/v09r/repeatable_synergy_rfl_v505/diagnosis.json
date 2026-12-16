@@ -1,0 +1,533 @@
+{
+  "ledger": "T, post-audit descriptive only",
+  "flow": {
+    "r": {
+      "rounds": 13839,
+      "mixed": 127,
+      "O": 10,
+      "A": 45,
+      "AB": 49,
+      "B": 23
+    },
+    "s": {
+      "rounds": 13660,
+      "mixed": 12,
+      "A": 10,
+      "AB": 2
+    }
+  },
+  "split": {
+    "raw1_post1": {
+      "n": 44,
+      "rescue": 58,
+      "harm": 26,
+      "strict_roots": 3,
+      "strict": 3
+    },
+    "raw1_post0": {
+      "n": 17,
+      "rescue": 23,
+      "harm": 34,
+      "strict_roots": 0,
+      "strict": 0
+    },
+    "raw0_post1": {
+      "n": 7,
+      "rescue": 7,
+      "harm": 1,
+      "strict_roots": 0,
+      "strict": 0
+    },
+    "raw0_post0": {
+      "n": 10,
+      "rescue": 2,
+      "harm": 11,
+      "strict_roots": 0,
+      "strict": 0
+    }
+  },
+  "events": {
+    "other": {
+      "n": 19,
+      "rescue": 27,
+      "harm": 9,
+      "strict_roots": 0,
+      "3to2": 4,
+      "3to1": 4,
+      "3to0": 1
+    },
+    "1->2": {
+      "n": 18,
+      "rescue": 5,
+      "harm": 13,
+      "strict_roots": 1,
+      "3to1": 11,
+      "3to2": 2
+    },
+    "2->1": {
+      "n": 9,
+      "rescue": 17,
+      "harm": 2,
+      "strict_roots": 2,
+      "3to2": 2
+    },
+    "3->2": {
+      "n": 5,
+      "rescue": 16,
+      "harm": 3,
+      "strict_roots": 0,
+      "3to2": 3
+    }
+  },
+  "compare": {
+    "summary": {
+      "same": {
+        "n": 66,
+        "net": 0,
+        "same_q": 60
+      },
+      "full_only_leaves": {
+        "n": 6,
+        "net": 7,
+        "same_q": 1
+      },
+      "other_only_leaves": {
+        "n": 4,
+        "net": -4,
+        "same_q": 1
+      },
+      "different_changes": {
+        "n": 2,
+        "net": 4,
+        "same_q": 0
+      }
+    },
+    "ordinary": {
+      "same": {
+        "n": 23,
+        "net": 0,
+        "same_q": 7
+      },
+      "different_changes": {
+        "n": 25,
+        "net": 1,
+        "same_q": 0
+      },
+      "full_only_leaves": {
+        "n": 21,
+        "net": 27,
+        "same_q": 9
+      },
+      "other_only_leaves": {
+        "n": 9,
+        "net": 1,
+        "same_q": 4
+      }
+    }
+  },
+  "rawpos_net": 21,
+  "extra": {
+    "n": 78,
+    "mean": 0.006810897435897436,
+    "sd": 0.04925568043412156,
+    "lo": -0.004294542537713521,
+    "hi": 0.017916337409508393
+  },
+  "missed": [
+    8925000000000575,
+    8925000000000643,
+    8925000000000731,
+    8925000000001034
+  ],
+  "veto": [],
+  "hit": [
+    [
+      8925000000000298,
+      1,
+      0.0382807565181959,
+      3
+    ],
+    [
+      8925000000000972,
+      1,
+      0.07611176407036406,
+      6
+    ],
+    [
+      8925000000001516,
+      1,
+      0.00441122775129009,
+      1
+    ]
+  ],
+  "mean_gate": [
+    0.5947463453465177,
+    0.09054259960980501
+  ],
+  "view": {
+    "summary": {
+      "brier": [
+        0.028867670757640036,
+        0.09760696128909775
+      ],
+      "strict": 3,
+      "tapes": 3,
+      "gain": 12
+    },
+    "proc": {
+      "brier": [
+        0.028247018675403118,
+        0.11372780849868726
+      ],
+      "strict": 1,
+      "tapes": 1,
+      "gain": 44
+    },
+    "full": {
+      "brier": [
+        0.02827810811099466,
+        0.09911909767729138
+      ],
+      "strict": 3,
+      "tapes": 3,
+      "gain": 18
+    }
+  },
+  "full_vs_summary_head_ci": [
+    {
+      "n": 78,
+      "mean": 0.0005895626466453673,
+      "sd": 0.002004779911427416,
+      "lo": 0.00013755461893299325,
+      "hi": 0.0010415706743577414
+    },
+    {
+      "n": 78,
+      "mean": -0.0015121363881936078,
+      "sd": 0.003529021923837911,
+      "lo": -0.002307807888319498,
+      "hi": -0.0007164648880677172
+    }
+  ],
+  "auxiliary_only_roots": 3,
+  "actual_band_net_vs_A": {
+    "positive": 6,
+    "negative": 1
+  },
+  "lost": {
+    "8925000000000575": {
+      "best_strict_vs_A": 11,
+      "best_strict_vs_selected": 5,
+      "challenger_vs_A": 6,
+      "selected_vs_A": 6,
+      "challenger_kind": "AB",
+      "best_slot": 3
+    },
+    "8925000000000643": {
+      "best_strict_vs_A": 4,
+      "best_strict_vs_selected": -1,
+      "challenger_vs_A": 5,
+      "selected_vs_A": 5,
+      "challenger_kind": "B",
+      "best_slot": 4
+    },
+    "8925000000000731": {
+      "best_strict_vs_A": -1,
+      "best_strict_vs_selected": 0,
+      "challenger_vs_A": -1,
+      "selected_vs_A": -1,
+      "challenger_kind": "AB",
+      "best_slot": 2
+    },
+    "8925000000001034": {
+      "best_strict_vs_A": 1,
+      "best_strict_vs_selected": 1,
+      "challenger_vs_A": 0,
+      "selected_vs_A": 0,
+      "challenger_kind": "AB",
+      "best_slot": 4
+    }
+  },
+  "by_nomination": {
+    "same_nomination": {
+      "n": 62,
+      "forced": 0,
+      "accepted": 0,
+      "changed": 2
+    },
+    "different_nomination": {
+      "n": 16,
+      "forced": 6,
+      "accepted": 7,
+      "changed": 10
+    }
+  },
+  "missed_counts": {
+    "kinds": {
+      "AB": 3,
+      "B": 1
+    },
+    "beats_A": 3,
+    "beats_selected": 2
+  },
+  "split_tapes": {
+    "slots": {
+      "any_roots": 7,
+      "any_slots": 13,
+      "D_roots": 7,
+      "D_slots": 12,
+      "pos_roots": 5,
+      "pos_slots": 7,
+      "all_gain_roots": 6,
+      "all_gain_slots": 11,
+      "tie_roots": 4,
+      "tie_slots": 5,
+      "R_roots": 2,
+      "R_slots": 2,
+      "DR_roots": 1,
+      "DR_slots": 1,
+      "repeat_pos_roots": 1,
+      "repeat_pos_slots": 1,
+      "all_loss_roots": 1,
+      "all_loss_slots": 1
+    },
+    "nominee": {
+      "any_roots": 3,
+      "any_slots": 3,
+      "D_roots": 3,
+      "D_slots": 3,
+      "pos_roots": 2,
+      "pos_slots": 2,
+      "all_gain_roots": 3,
+      "all_gain_slots": 3,
+      "tie_roots": 1,
+      "tie_slots": 1
+    },
+    "full": {
+      "any_roots": 3,
+      "any_slots": 3,
+      "D_roots": 3,
+      "D_slots": 3,
+      "pos_roots": 2,
+      "pos_slots": 2,
+      "all_gain_roots": 3,
+      "all_gain_slots": 3,
+      "tie_roots": 1,
+      "tie_slots": 1
+    },
+    "summary": {
+      "any_roots": 3,
+      "any_slots": 3,
+      "D_roots": 3,
+      "D_slots": 3,
+      "pos_roots": 2,
+      "pos_slots": 2,
+      "all_gain_roots": 3,
+      "all_gain_slots": 3,
+      "tie_roots": 1,
+      "tie_slots": 1
+    },
+    "ref": {}
+  },
+  "witness_detail": [
+    {
+      "root": 8925000000000298,
+      "arm": "slots",
+      "index": 3,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 2,
+      "net": 3
+    },
+    {
+      "root": 8925000000000298,
+      "arm": "slots",
+      "index": 5,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 0,
+      "net": 1
+    },
+    {
+      "root": 8925000000000298,
+      "arm": "slots",
+      "index": 9,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 1,
+      "net": 1
+    },
+    {
+      "root": 8925000000000298,
+      "arm": "slots",
+      "index": 15,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 0,
+      "net": 0
+    },
+    {
+      "root": 8925000000000298,
+      "arm": "nominee",
+      "index": 3,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 2,
+      "net": 3
+    },
+    {
+      "root": 8925000000000298,
+      "arm": "full",
+      "index": 3,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 2,
+      "net": 3
+    },
+    {
+      "root": 8925000000000298,
+      "arm": "summary",
+      "index": 3,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 2,
+      "net": 3
+    },
+    {
+      "root": 8925000000000575,
+      "arm": "slots",
+      "index": 7,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 4,
+      "net": 11
+    },
+    {
+      "root": 8925000000000575,
+      "arm": "slots",
+      "index": 15,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 0,
+      "net": 3
+    },
+    {
+      "root": 8925000000000643,
+      "arm": "slots",
+      "index": 9,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 2,
+      "net": 4
+    },
+    {
+      "root": 8925000000000643,
+      "arm": "slots",
+      "index": 15,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 1,
+      "net": 3
+    },
+    {
+      "root": 8925000000000731,
+      "arm": "slots",
+      "index": 5,
+      "D": 1,
+      "R": 1,
+      "confirm_net": 1,
+      "net": -1
+    },
+    {
+      "root": 8925000000000972,
+      "arm": "slots",
+      "index": 3,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 4,
+      "net": 6
+    },
+    {
+      "root": 8925000000000972,
+      "arm": "nominee",
+      "index": 3,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 4,
+      "net": 6
+    },
+    {
+      "root": 8925000000000972,
+      "arm": "full",
+      "index": 3,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 4,
+      "net": 6
+    },
+    {
+      "root": 8925000000000972,
+      "arm": "summary",
+      "index": 3,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 4,
+      "net": 6
+    },
+    {
+      "root": 8925000000001034,
+      "arm": "slots",
+      "index": 9,
+      "D": 0,
+      "R": 1,
+      "confirm_net": 0,
+      "net": 1
+    },
+    {
+      "root": 8925000000001034,
+      "arm": "slots",
+      "index": 11,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 0,
+      "net": 1
+    },
+    {
+      "root": 8925000000001516,
+      "arm": "slots",
+      "index": 5,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 0,
+      "net": 1
+    },
+    {
+      "root": 8925000000001516,
+      "arm": "nominee",
+      "index": 5,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 0,
+      "net": 1
+    },
+    {
+      "root": 8925000000001516,
+      "arm": "full",
+      "index": 5,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 0,
+      "net": 1
+    },
+    {
+      "root": 8925000000001516,
+      "arm": "summary",
+      "index": 5,
+      "D": 1,
+      "R": 0,
+      "confirm_net": 0,
+      "net": 1
+    }
+  ],
+  "hash": "f9ef57cded24f0d1586f0f9727737a776fcfd9c93ca89e8bd37301d08c70a4a4"
+}

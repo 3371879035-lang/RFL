@@ -1,0 +1,210 @@
+from core502 import *
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+torch.set_num_threads(3)
+class Model(nn.Module):
+ def __init__(self):
+  super().__init__()
+  def tower(n):return nn.Sequential(nn.Linear(n,144),nn.ReLU(),nn.Linear(144,144),nn.ReLU())
+  self.ev=tower(WID);self.op=tower(X)
+  self.query=nn.Linear(144,144);self.kv=nn.Linear(144,288)
+  self.mix=nn.Sequential(nn.Linear(432,144),nn.ReLU(),nn.Linear(144,144),nn.ReLU(),nn.Linear(144,16))
+ def branch(self,m,x):
+  a=self.ev(m);b=self.op(x)
+  k,v=self.kv(a).chunk(2,-1)
+  dots=(self.query(b)@k.transpose(1,2))/12
+  att=dots.masked_fill((m[:,:,41]==0)[:,None,:],-1e4).softmax(-1)
+  u=att@v
+  raw=self.mix(torch.cat((u,b,u*b),-1))
+  valid=(x[:,:,76:77]>0).float()
+  def avg(v):return (v*valid).sum(1,keepdim=True)/valid.sum(1,keepdim=True)
+  g=avg(raw[:,:,11:14]);mu=g[:,:,:1].sigmoid()
+  d=raw[:,:,2:3].sigmoid();d=(d-avg(d))*valid
+  alpha=torch.minimum(mu/(-d.amin(1,keepdim=True)).clamp(min=1e-6),(1-mu)/d.amax(1,keepdim=True).clamp(min=1e-6)).clamp(max=1.)
+  escape=torch.logit(mu+d*alpha,eps=1.e-6)
+  h=raw[:,:,9:11]
+  return torch.cat([raw[:,:,:2],escape,raw[:,:,3:9],g[:,:,1:]+h-avg(h),raw[:,:,15:16]],2),raw[:,:,14:15]
+ def forward(self,m,x,views=False):
+  ids=torch.arange(len(m))
+  j=(m[:,:,41]>0).sum(1)-1
+  on=((j>0)&(m[ids,j,-1]==m[ids,j-1,-1]))[:,None,None]
+  sm=m.clone();sm[ids,j,42:CUT]=0
+  sx=torch.cat((x[:,:,:BASE],x[:,:,X:]),-1)
+  full,g=self.branch(m,x[:,:,:X]);summ,_=self.branch(sm,sx)
+  out=torch.where(on,summ+g.sigmoid()*(full-summ),full)
+  if views:return out,summ
+  return out
+def data(k):
+ rows=[p for j in range(k+1) for b in raw('fit%d.pkl'%j) for p in b['pts']]
+ # Both views have one target, not outcome differences between unrelated tapes
+ n=len(rows);m=np.array([[p['pre'],p['post']] for p in rows])
+ x=np.zeros((n,2,MAXQ,X+WIDTH),'f');t=np.zeros((n,MAXQ,11),'f');a=np.zeros_like(t);u=np.zeros((n,MAXQ,1),'f')
+ for l,p in enumerate(rows):
+  h=len(p['Q']);x[l,0,:h]=p['x'];x[l,1,:h]=p['xpost'];u[l,p['free']]=1
+  y=p['y'];mask=y>=0
+  t[l,:h,:9]=(y*mask).sum(0)/mask.sum(0).clip(1)
+  a[l,:h,:9]=mask.mean(0)
+  z=np.mean(p['losses'],0);ix=p['js']
+  t[l,ix,9]=z[0]-z[:3];a[l,ix,9]=1
+  if len(z)==5:t[l,ix[1:],10]=z[0]-z[3:];a[l,ix[1:],10]=1
+ return [torch.from_numpy(v) for v in (m,x,t,a,u)]
+snr=dict(direct=dict(weight=.2),pair=dict(weight=.2),relative=dict(reliability=1.),contrast=1.)
+scale=torch.tensor([snr[key]['weight'] for key in ('direct','pair')])
+def loss(raw,t,a,u,rfl):
+ logits=raw[:,:,:,:9];b=t[:,None,:,:9].expand_as(logits);w=a[:,None,:,:9]
+ abs_loss=(F.binary_cross_entropy_with_logits(logits,b,reduction='none')*w).sum((0,1,2))/(3*w.sum((0,1,2))).clamp(min=1)
+ hv=raw[:,:,:,9:11]-t[:,None,:,9:];hw=a[:,None,:,9:]
+
+ base=abs_loss.mean()+(((hv.square()*hw).sum((0,1,2))/(3*hw.sum((0,1,2))).clamp(min=1))*scale).mean()
+ if not rfl:return base
+ # Center residuals over untouched actions. No pseudo-label from different rolls.
+ # Hinge uses read-before only as a comparator; it cannot reward degrading that view.
+ e=logits.sigmoid()[:,:,:,2]-b[:,:,:,2];m=u[:,:,0];n=m.sum(1)
+ ctr=(e*m[:,None,:]).sum(-1)/n[:,None]
+ centered=((e-ctr[:,:,None]).square()*m[:,None,:]).sum(-1)/n[:,None]
+ # order: pre, full, summary. Mean squared paired net rescue-harm
+ # errors equal twice centered error (ordered distinct pairs).
+ post=centered[:,1];summ=centered[:,2]
+ pair=(2*n/(n-1)*post).mean()
+ def improve(t):
+  with torch.no_grad():ref=t[:,2].clone()
+  return (t[:,1]+F.relu(t[:,1]-ref)).mean()
+ pe=(logits[:,1].sigmoid()-t[:,:,:9]).square();pw=a[:,:,:9]*u
+ process=(pe*pw).sum()/pw.sum().clamp(min=1)
+ # Extra supervision for active corrections vs erroneous overrides: relative
+ # to the untouched action ranked first by the summary, on identical tapes.
+ sel=logits[:,2,:,2].masked_fill(m==0,-1e6).argmax(-1)
+ e1=e[:,1]-e[:,1].gather(1,sel[:,None])
+ correct=(((F.relu(-e1).square()+F.relu(e1).square())*m).sum(1)/n).mean()
+ step=e[:,1]-e[:,2];step=step-(step*m).sum(1,keepdim=True)/n[:,None]
+ shrink=((step.square()*m).sum(-1)/n).mean()
+ vh=hv[:,:,:,0];mask=(a*u)[:,:,9];gap=((vh*mask[:,None,:]).sum(-1)/2)
+ rel=(((vh-gap[:,:,None]).square()*mask[:,None,:]).sum(-1)/2)
+ # Union of the live Summary and Full top-3 competitors. Penalize paired gain errors, not absolute ranking labels.
+ order=logits[:,:,:,2].masked_fill(m[:,None,:]==0,-1e6)
+ front=torch.zeros_like(m)
+ for k in (1,2):front.scatter_(1,order[:,k].topk(3,-1).indices,1.)
+ front=front*m
+ mass=front.sum(1)
+ ve=e[:,1]-(e[:,1]*front).sum(1,keepdim=True)/mass[:,None]
+ contest=((ve.square()*front).sum(1)*2/(mass-1)).mean()
+ return base+contest+process+ctr.square().mean()+pair+improve(centered)+summ.mean()+correct+.25*shrink+.2*improve(rel)
+def other(k):
+ bids=[v for j in range(k+1) for z in raw('fit%d.pkl'%j) for v in z['paid']]
+ def canvas(n):return np.zeros((n,16,WID),'f'),np.zeros((n,MAXQ,X+WIDTH),'f'),np.zeros((n,MAXQ),'f'),np.zeros((n,MAXQ),'f')
+ m,x,y,w=canvas(len(bids))
+ for i,p in enumerate(bids):
+  m[i]=p['m'];x[i,:len(p['q'])]=p['x']
+  v=np.mean(p['y'],0)
+  y[i,p['idx']]=v[0]-v[1:];w[i,p['idx']]=1
+ sup=[v for r,rows in raw('support.pkl') for v in rows]
+ h,q,b,axes=canvas(len(sup))
+ for i,(o,v,actions,axis,label) in enumerate(sup):
+  z=State(0,[],None);z.observe((),o,False)
+  if v:z.observe(actions[0][:1],v,False)
+  h[i]=history(z.M,0);q[i]=z.query(actions,z.left);b[i]=label;axes[i]=axis
+ return [torch.from_numpy(t) for t in (m,x,y,w,h,q,b,axes)]
+def mixed():
+ rows=[(g,t) for g,t in zip(raw('mix.plan'),raw('mix.grade'),strict=True) if t is not None]
+ m,x,y=zip(*[(g['m'],g['x'],t[0]==3) for g,t in rows])
+ y=np.array(y)
+ # On every common tape the two discordant outcomes are mutually exclusive
+ def net(a,b):return ((a&~b).mean(1)-(~a&b).mean(1)).astype('f')
+ labels=[net(y,y[:,:,:1]),net(y[:,:,3::2],y[:,:,1:2]),net(y[:,:,3::2],y[:,:,2::2])]
+ # Counterexamples nominated on one half, scored only on the other half.
+ halves=(y[:,:,1].astype('f')-y[:,:,0].astype('f')).reshape(-1,2,16).mean(2)
+ freq=(halves>0).mean()
+ weights=1+.25*(halves>0)*np.sqrt((1-freq)/max(freq,1./halves.size))
+ return [torch.from_numpy(np.array(v,dtype='f')) for v in [m,x,y.mean(1),*labels,halves,weights[:,::-1].copy()]]
+def anchored(model,items,idx):
+ m,x,truth,qa,abo,abb,parts,weights=[z[idx] for z in items]
+ logits=model(m,x)[:,:,2]
+ p=logits.sigmoid();rel=p-p[:,:1];ab=p[:,3::2]
+ # A-vs-O is an explicit contrast, not diluted by 7 near-duplicate B's.
+ error=(rel-qa).square()
+ rollback=((rel[:,1:2]-parts).square()*weights).sum()/weights.sum()
+ contrasts=rollback+error[:,2::2].mean()+error[:,3::2].mean()
+ contrasts+=(ab-p[:,1:2]-abo).square().mean()+(ab-p[:,2::2]-abb).square().mean()
+ return contrasts+.25*F.binary_cross_entropy_with_logits(logits,truth)
+def train(k):
+ if k==2:batch=mixed()
+ bm,bx,by,bw,hm,hx,hy,axes=other(k)
+ freq=torch.stack([(axes==j).sum() for j in (1,2)]).float()
+ bal=(((axes>=0).sum()-freq)/freq.clamp(min=1)).sqrt()
+ ratio=float((((axes==2)*hy).sum()/((axes==1)*hy).sum().clamp(min=1)).sqrt())
+ mats=data(k);n=len(mats[0]);print('samples',n,flush=True)
+ stats=[]
+ for arm in ['s','r']:
+  torch.manual_seed(501);model=Model()
+  opt=torch.optim.AdamW(model.parameters(),lr=.0008,weight_decay=.01)
+  rng=np.random.default_rng(903);updates=[400,800,1250][k]
+  for step in range(updates):
+   idx=rng.integers(n,size=32)
+   m,x,t,a,u=[v[idx] for v in mats]
+   out,summ=model(m.flatten(0,1),x.flatten(0,1),True)
+   raw=torch.cat([out.view(32,2,MAXQ,12),summ.view(32,2,MAXQ,12)[:,1:]],1)
+   L=loss(raw,t,a,u,arm=='r')
+   # Relative to the incumbent, pay attention to the most recent evidence
+   # for that program, including mixed results. No policy threshold.
+   matches=(m[:,1,:,:38]==x[:,1,0,None,38:76]).all(-1)&(m[:,1,:,41]>0)
+   recent=matches.float()/(1+m[:,1,:,-1]*8)
+   success=m[:,1,:,38]*m[:,1,:,39]
+   wins=(recent*success).sum(1);miss=(recent*(1-success)).sum(1)
+   importance=1+(wins+2*torch.minimum(wins,miss))/(1+wins+miss)
+   err=raw[:,1,:,2].sigmoid()-t[:,:,2]
+   L=L+.15*((err-err[:,:1]).square()*importance[:,None]*a[:,:,2]).sum()/a[:,:,2].sum()
+   take=rng.integers(len(bm),size=16)
+   pv=model(bm[take],bx[take])[:,:,10]
+   costloss=(((pv-by[take]).square()*bw[take]).sum(1)/bw[take].sum(1)).mean()
+   hit=rng.integers(len(hm),size=8)
+   support=model(hm[hit],hx[hit])
+   evidence=support[:,:,11]
+   # A-only channels 5 and 6 otherwise used just for AB. Empirical inverse-frequency
+   # weighting balances axis credit during training, never during candidate choice.
+   label=axes[hit];mask=label>=0
+   target=torch.stack((label==1,label==2),dim=-1).float()
+   part=F.binary_cross_entropy_with_logits(support[:,:,5:7],target,pos_weight=bal,reduction='none')
+   local=(part*mask[:,:,None]).sum()/(2*mask.sum().clamp(min=1))
+   weights_y=torch.where((hy[hit]>0)&(label==1),ratio,1.)
+
+   # binary support under 32 common futures (case-enriched); used as retrieval score, never a calibrated probability.
+   opportunity=F.binary_cross_entropy_with_logits(evidence,hy[hit],weight=weights_y)
+   pairs=hy[hit,:,None]*(1-hy[hit,None,:])*weights_y[:,:,None]
+   rank=(F.softplus(evidence[:,None,:]-evidence[:,:,None])*pairs).sum()/pairs.sum().clamp(min=1)
+   L=L+.06*rank+.12*costloss+.10*opportunity+.04*local
+   if k==2:
+    # Identical index schedule for both arms. No support factor in deployment value.
+    L=L+anchored(model,batch,rng.integers(len(batch[0]),size=12))
+   opt.zero_grad();L.backward()
+   if step==0:
+    g=float(model.ev[0].weight.grad.norm());assert g>0
+   nn.utils.clip_grad_norm_(model.parameters(),1.)
+   opt.step()
+   if step==int(.80*updates):opt.param_groups[0]['lr']=.00025
+  with torch.no_grad():
+   weights={a:t.numpy().copy() for a,t in model.state_dict().items()}
+   if arm=='s':ref=weights
+   model.eval()
+   count=int((x[0,1,:,76]>0).sum())
+   gap=float(abs(head(weights,m[0,1].numpy(),x[0,1,:count].numpy())-model(m[:1,1],x[:1,1])[0,:count].numpy()).max())
+   unscaled=gap
+   xx=x[0,1,:count].numpy();mm=m[0,1].numpy()
+   y=head(weights,mm,xx)
+   v=model(m[:1,1],x[:1,1,:count])[0].numpy()
+   output_gap=max(abs(prob(y[:,:9])-prob(v[:,:9])).max(),abs(y[:,9:]-v[:,9:]).max())
+   model.double()
+   double=head({j:v.astype('d') for j,v in weights.items()},mm.astype('d'),xx.astype('d'))
+   gap=float(abs(double-model(m[:1,1].double(),x[:1,1,:count].double())[0].numpy()).max())
+   assert gap<.0001 and output_gap<.00001
+   eq=sum((ref[a]==v).sum().item() for a,v in weights.items())
+   row=dict(arm=arm,params=sum(z.numel() for z in model.parameters()),updates=updates,seed=501,n=n,gradient=g,identical=eq,gap=gap,raw32gap=unscaled,prob_cost_gap=float(output_gap),loss=L.item())
+   print(row,flush=True);stats.append(row)
+   name=arm+str(k)+'.npz'
+   if Path(name).exists():
+    old=np.load(name)
+    assert all(np.array_equal(v,old[j]) for j,v in weights.items())
+    continue
+   np.savez(name,**weights,temp=np.float32(1))
+ put('training%d.json'%k,stats)
+if __name__=='__main__':train(int(sys.argv[1]))
